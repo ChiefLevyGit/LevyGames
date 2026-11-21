@@ -1,0 +1,176 @@
+#!/usr/bin/env node
+/**
+ * בדיקת עשן בדפדפן אמיתי, במסך טלפון (390×844, מגע):
+ *   npm run dev            (בטרמינל אחר; ברירת מחדל http://127.0.0.1:5173)
+ *   node scripts/smoke.mjs [url]
+ *
+ * מוכיח:
+ *   - המשחק עולה בלי שגיאות קונסול, כותרת → בחירת שלב → שלב
+ *   - גרירה אמיתית במגע מזיזה את הדמות
+ *   - דריכה על קובייה שגויה: 3 קוביות, לב ירד; שנייה: 2 קוביות
+ *   - טעות שלישית: מסך "ננסה שוב", ואיפוס מלא
+ *   - 5 נכונות: מסך סיום, כוכבים נשמרים ומוצגים בבחירת שלב
+ * צילומי מסך: Design.info/shots/
+ */
+import { chromium } from 'playwright-core';
+import { mkdirSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const SHOTS = join(ROOT, 'Design.info', 'shots');
+mkdirSync(SHOTS, { recursive: true });
+const URL = process.argv[2] ?? 'http://127.0.0.1:5173/';
+const EXE = process.env.CHROMIUM ?? join(process.env.LOCALAPPDATA ?? '', 'ms-playwright', 'chromium-1243', 'chrome-win64', 'chrome.exe');
+
+const pass = [];
+const fail = [];
+const ok = (name, cond, extra = '') => (cond ? pass : fail).push(`${name}${extra ? ` — ${extra}` : ''}`);
+
+const browser = await chromium.launch({ executablePath: EXE, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: 'he-IL' });
+const page = await ctx.newPage();
+const errors = [];
+// בזמן dev אין גשר פורטל (../../js/levygames-bridge.js) - 404 צפוי, לא באג
+page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && errors.push(m.text()));
+page.on('response', (r) => r.status() >= 400 && !/levygames-bridge/.test(r.url()) && errors.push(`${r.status()} ${r.url()}`));
+page.on('pageerror', (e) => errors.push(String(e)));
+const shot = (n) => page.screenshot({ path: join(SHOTS, `${n}.png`) });
+const pause = (ms) => page.waitForTimeout(ms);
+const dt = (fn, ...a) => page.evaluate(([f, args]) => window.doubleTrouble[f](...args), [fn, a]);
+
+await page.goto(URL, { waitUntil: 'networkidle' });
+await page.waitForFunction(() => !!window.doubleTrouble, null, { timeout: 15000 });
+const fps = await page.evaluate(
+  () => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 1000) requestAnimationFrame(f); else res(n); }; requestAnimationFrame(f); }),
+);
+console.log(`FPS בדפדפן הבדיקה (SwiftShader, לא מייצג טלפון): ${fps}`);
+await pause(500);
+await shot('01-title');
+await page.getByRole('button', { name: 'יוצאים להרפתקה' }).click();
+await pause(400);
+await shot('02-select');
+ok('5 שלבים בבחירה', (await page.locator('.stage-card').count()) === 5);
+await page.locator('[data-stage="run-2"]').click();
+await pause(1000);
+await shot('03-play');
+ok('מצב play', (await dt('mode')) === 'play');
+let snap = await dt('snapshot');
+ok('4 קוביות', (await dt('cubes')).length === 4);
+ok('הבועה מציגה תרגיל', /×/.test(await page.locator('.bubble-text').textContent()), await page.locator('.bubble-text').textContent());
+
+// ── גרירה אמיתית במגע (CDP) ───────────────────────────────────────────────
+const before = await dt('player');
+const cdp = await ctx.newCDPSession(page);
+const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
+await touch('touchStart', 200, 600);
+for (let i = 1; i <= 8; i++) {
+  await touch('touchMove', 200 - i * 6, 600);
+  await pause(16);
+}
+await shot('04-joystick');
+await pause(500);
+await touch('touchEnd', 0, 0);
+await pause(300);
+const after = await dt('player');
+ok('גרירה שמאלה מזיזה את הדמות שמאלה', after.x < before.x - 0.5, `${before.x.toFixed(2)} → ${after.x.toFixed(2)}`);
+
+// ── עזר: לדרוך על קובייה לפי ערך ─────────────────────────────────────────
+async function stepOn(pickValue) {
+  try {
+    await page.waitForFunction(() => window.doubleTrouble.mode() === 'play' && window.doubleTrouble.cubes().every((c) => c.hittable), null, { timeout: 20000 });
+  } catch (e) {
+    console.error('stepOn timeout', await dt('mode'), JSON.stringify(await dt('cubes')), JSON.stringify(await dt('snapshot')));
+    await shot('xx-timeout');
+    throw e;
+  }
+  const value = await pickValue();
+  const cubes = await dt('cubes');
+  const c = cubes.find((q) => q.value === value);
+  if (!c) throw new Error(`אין קובייה ${value} בלוח: ${JSON.stringify(cubes)} / ${JSON.stringify(await dt('snapshot'))}`);
+  await dt('teleport', c.x, c.z);
+  // ב-8 FPS הפגיעה נבדקת רק בפריים הבא - מחכים שהמשחק באמת קלט אותה
+  await page.waitForFunction(() => window.doubleTrouble.mode() !== 'play', null, { timeout: 5000 });
+}
+/** מחכה שהפידבק ייגמר: חזרה למשחק (כל הקוביות במקום) או מסך */
+const settle = () =>
+  page.waitForFunction(
+    () => {
+      const d = window.doubleTrouble;
+      return d.mode() === 'modal' || (d.mode() === 'play' && d.cubes().every((c) => c.hittable));
+    },
+    null,
+    { timeout: 20000 },
+  );
+const wrongValue = async () => {
+  const s = await dt('snapshot');
+  return s.active.find((v) => v !== s.exercise.answer);
+};
+
+// טעות 1
+await stepOn(wrongValue);
+await pause(250);
+await shot('05-wrong');
+ok('אחרי טעות: מצב feedback', (await dt('mode')) === 'feedback');
+await settle();
+ok('טעות 1 → 3 קוביות', (await dt('cubes')).length === 3);
+ok('לב אחד ירד', (await page.locator('.heart.lost').count()) === 1);
+// טעות 2
+await stepOn(wrongValue);
+await settle();
+ok('טעות 2 → 2 קוביות', (await dt('cubes')).length === 2);
+snap = await dt('snapshot');
+ok('הנכונה עדיין על הלוח', snap.active.includes(snap.exercise.answer));
+// טעות 3
+await stepOn(wrongValue);
+await settle();
+await shot('06-failed');
+ok('מסך ננסה שוב', await page.getByRole('heading', { name: /ננסה שוב/ }).isVisible());
+await page.getByRole('button', { name: 'מתחילים מחדש' }).click();
+await pause(900);
+snap = await dt('snapshot');
+ok('איפוס מלא', snap.correct === 0 && snap.mistakes === 0 && (await dt('cubes')).length === 4);
+
+// ── 5 נכונות, אחת עם טעות ───────────────────────────────────────────────
+await stepOn(wrongValue);
+await settle();
+for (let i = 0; i < 5; i++) {
+  await stepOn(async () => (await dt('snapshot')).exercise.answer);
+  if (i === 0) {
+    await pause(200);
+    await shot('07-correct');
+  }
+  await settle();
+}
+await pause(400);
+await shot('08-complete');
+ok('מסך סיום', await page.getByRole('heading', { name: 'כל הכבוד!' }).isVisible());
+ok('2 כוכבים (טעות אחת)', (await page.locator('.rstar.on').count()) === 2);
+await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
+await pause(400);
+const stars = await page.locator('[data-stage="run-2"] .stage-stars').textContent();
+ok('הכוכבים נשמרו בבחירת שלב', stars === '★★☆', stars);
+await page.reload({ waitUntil: 'networkidle' });
+await page.waitForFunction(() => !!window.doubleTrouble);
+await page.getByRole('button', { name: 'יוצאים להרפתקה' }).click();
+ok('הכוכבים שורדים רענון', (await page.locator('[data-stage="run-2"] .stage-stars').textContent()) === '★★☆');
+
+// ── שאר הזירות: צילום ─────────────────────────────────────────────────
+for (const id of ['run-5', 'run-10', 'run-3', 'run-4']) {
+  await page.locator(`[data-stage="${id}"]`).click();
+  await pause(900);
+  await shot(`09-${id}`);
+  await page.getByRole('button', { name: 'חזרה לבחירת שלב' }).click();
+  await pause(300);
+}
+
+const hScroll = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+ok('בלי גלילה אופקית', !hScroll);
+ok('בלי שגיאות קונסול', errors.length === 0, errors.slice(0, 3).join(' | '));
+
+await browser.close();
+console.log(`✓ ${pass.length}\n  ${pass.join('\n  ')}`);
+if (fail.length) {
+  console.error(`✗ ${fail.length}\n  ${fail.join('\n  ')}`);
+  process.exit(1);
+}
