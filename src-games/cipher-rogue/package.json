@@ -12,6 +12,9 @@
     "deploy": "node scripts/deploy.mjs",
     "e2e": "node scripts/e2e.mjs"
   },
+  "dependencies": {
+    "@levygames/game-kit": "*"
+  },
   "devDependencies": {
     "@types/node": "^24.13.3",
     "playwright-core": "^1.63.0",

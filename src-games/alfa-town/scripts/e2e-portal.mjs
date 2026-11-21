@@ -96,7 +96,7 @@ ok('ההתקדמות שורדת רענון בתוך הפורטל',
   `${savedAfter?.solved?.length ?? 0} מילים שמורות`);
 
 // ── הכרטיס בדף הבית ───────────────────────────────────────────────────────
-await page.goto(`${BASE}/index.html`, { waitUntil: 'networkidle' });
+await page.goto(`${BASE}/games.html`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(1200);
 
 // הפורטל חוסם את דף הבית עד שנבחר פרופיל. יצירת הפרופיל הראשון גם גוררת

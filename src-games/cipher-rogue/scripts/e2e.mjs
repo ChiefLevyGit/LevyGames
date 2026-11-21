@@ -306,7 +306,8 @@ await page.reload({ waitUntil: 'networkidle' });
 await pause(1100);
 ok('ההתקדמות שורדת רענון', (await page.getByRole('button', { name: /להמשיך במסע/ }).count()) === 1);
 
-await page.goto(`${BASE}/index.html`, { waitUntil: 'networkidle' });
+// הכרטיסים יושבים ב-games.html מאז עיצוב דף הבית מחדש (index.html הוא כבר לא רשימת המשחקים)
+await page.goto(`${BASE}/games.html`, { waitUntil: 'networkidle' });
 await pause(1500);
 const card = await page.evaluate(() => {
   const host = document.querySelector('[data-game-id="cipher-rogue"]');

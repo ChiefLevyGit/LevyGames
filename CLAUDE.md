@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Levy Games — הנחיות פיתוח
 
 פורטל משחקים משפחתי בעברית (RTL). **הפורטל עצמו ורוב המשחקים סטטיים טהורים:**
@@ -6,6 +10,36 @@
 לחשבון משפחתי, והוא מראה של המקומי ולא תחליף לו. ראו "חשבונות וסנכרון" למטה.
 
 משחק שכן דורש build (React/Vite) מקבל טיפול נפרד — ראו "משחק עם build" למטה.
+
+אתר חי: GitHub Pages (`chieflevygit.github.io/LevyGames/`) — נפרס מה-push, אין CI.
+
+## פקודות
+
+| מה | פקודה (מהשורש של הריפו, אלא אם צוין) |
+|---|---|
+| שרת מקומי לפורטל | `python -m http.server 8000` |
+| התקנה למשחקי build | `cd src-games && npm install` (רק כאן) |
+| build לכולם | `cd src-games && npm run build:all` |
+| dev / build למשחק אחד | `cd src-games/<id> && npm run dev` / `npm run build` |
+| פריסת cipher-rogue | `cd src-games/cipher-rogue && npm run build && npm run deploy` |
+| lint | `npm run lint` (oxlint; קיים ב-`alfa-town`, `code-a-bot`) |
+| ולידציית שלבים | `cd src-games/<id> && npm run validate` (בכל שלושת משחקי ה-build) |
+| e2e | `npm run e2e` ב-`alfa-town`/`cipher-rogue`; `npm run e2e:portal` ב-`alfa-town` |
+| ולידציית math-tower | `node scripts/validate-math-tower.mjs` (1000 seeds לכל קומה/מכונה) |
+| בניית נתוני הפודקאסטים | `python scripts/podcasts/build_podcasts.py` → `podcasts/data/podcasts.json` |
+| יצירת סאונד (ElevenLabs) | `node scripts/generate-sound.mjs --only a,b --out <dir>` — מפתח ב-`.env.local` |
+
+אין framework בדיקות: "בדיקה" = סקריפט ולידציה או e2e של המשחק הרלוונטי.
+`scripts/` בשורש = כלי נכסים אופליין (תמונות/סאונד/פודקאסטים), לא נטען באתר.
+
+**math-tower** הוא משחק סטטי (בלי build) עם לוגיקה כבדה: `games/math-tower/js/floors.js`
+מגדיר את הקומות לפי מסלול (`little`/`g3`), `generate.js` מחולל חידות מ-seed, ו-`machines/`
+מצייר כל סוג מכונה. אחרי כל שינוי בקומות או במחולל — להריץ את הוולידציה. מפרט:
+`Design.info/math-tower-gdd.md`.
+
+**פינת הפודקאסטים ("Big Ears")** — `podcasts/` בשורש, דף סטטי שקורא את
+`podcasts/data/podcasts.json`. הבחירה והקטגוריות ב-`PODCASTS` בתוך `build_podcasts.py`;
+עטיפה מקומית ב-`podcasts/img/<id>.webp` גוברת על זו של ה-RSS.
 
 ---
 
@@ -195,6 +229,32 @@ games/<id>/         תוצר ה-build — עולה לגיט, זה מה שמוג�
 
 כרגע שלושה כאלה: `code-a-bot`, `alfa-town` ו-`cipher-rogue` (לאחרון יש `npm run deploy`
 שמבצע את המחיקה וההעתקה בפקודה אחת).
+
+### workspace אחד + `game-kit`
+
+`src-games/` הוא שורש npm workspace. **התקנה אחת בלבד, מתוך `src-games/`:**
+```bash
+cd src-games && npm install      # לא בתוך תת-פרויקט - שם זה יוצר node_modules כפול
+```
+יש `node_modules` ו-`package-lock.json` יחידים ב-`src-games/`. כל משחק עדיין נבנה
+ונפרס בנפרד (`cd src-games/<id> && npm run build`), ו-`npm run build:all` בונה את כולם.
+משחק חדש נוצר כתיקייה ב-`src-games/<id>/` ונקלט אוטומטית (הגלוב `*`).
+
+**`src-games/packages/game-kit`** (`@levygames/game-kit`) - קוד משותף למשחקי ה-build.
+מקור TS בלבד, בלי build משלו; כל משחק מקמפל אותו עם ה-tsconfig שלו, ולכן הקוד שם
+חייב לעבור `strict`, בלי `enum`, עם `import type`, ובלי סיומות בייבוא יחסי.
+כרגע בפנים: **מתאם הפורטל** (`createSaveStore`, `createMuteStore`) - הגשר, ה-fallback
+ל-localStorage, דיווח ההתקדמות והשתקה. הוולידציה (`sanitize`) נשארת של כל משחק.
+```ts
+import { createSaveStore } from '@levygames/game-kit';
+```
+ב-`package.json` של המשחק: `"dependencies": { "@levygames/game-kit": "*" }` (בלי
+`workspace:*` - npm לא תומך). אל תוסיפו לקיט משהו עד שהכפילות הופיעה בפועל בשני
+משחקים. **מפתחות האחסון (`namespace`, `fallbackKey`) הם חוזה מול מה שכבר שמור אצל
+הילדות - לא משנים בלי מיגרציה.**
+
+בדיקות e2e של המשחקים מצפות ל-`chromium-1243`; אם חסר, `CHROMIUM=<path-to-chrome.exe>`.
+הכרטיסים בפורטל נמצאים ב-`games.html` ולא ב-`index.html`.
 
 `node_modules/` ו-`dist/` של תת-הפרויקט מוחרגים ב-`.gitignore`.
 **התוצר שנפרס ל-`games/<id>/` כן עולה לגיט** — הוא מה שהאתר מגיש.

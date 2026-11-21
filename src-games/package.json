@@ -1,0 +1,12 @@
+{
+  "name": "levygames-src-games",
+  "private": true,
+  "description": "שורש ה-workspace של משחקי ה-build. התקנה אחת כאן: npm install",
+  "workspaces": [
+    "*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:all": "npm run build --workspaces --if-present"
+  }
+}

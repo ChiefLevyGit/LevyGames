@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createSaveStore } from '@levygames/game-kit'
 import type {
   CommandType,
   CrashCause,
@@ -21,12 +22,6 @@ const PROGRESS_KEY = 'code-a-bot-progress'
 const STORE_NS = 'codeABot.v1'
 const GAME_ID = 'code-a-bot' // חייב להיות זהה ל-id ב-js/games-data.js
 
-type LevyStorage = {
-  read: (ns: string, fallback?: unknown) => Promise<unknown>
-  write: (ns: string, data: unknown) => Promise<unknown>
-  reportProgress: (gameId: string, record: Record<string, unknown>) => Promise<unknown>
-}
-
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
 const startStateOf = (level: LevelConfig): RobotState => ({
@@ -35,42 +30,21 @@ const startStateOf = (level: LevelConfig): RobotState => ({
   heading: level.robotStart.dir * 90,
 })
 
-/** מחזיר את שכבת האחסון של הפורטל, או null אם המשחק רץ לבד */
-const getPortalStorage = async (): Promise<LevyStorage | null> => {
-  const bridge = (window as unknown as { LevyGames?: { ready?: Promise<{ storage?: LevyStorage } | null> } }).LevyGames
-  if (!bridge?.ready) return null
-  const api = await bridge.ready
-  return api?.storage ?? null
-}
-
 const onlyNumbers = (value: unknown): number[] =>
   Array.isArray(value) ? value.filter((n): n is number => typeof n === 'number') : []
 
-const loadProgress = async (): Promise<number[]> => {
-  const storage = await getPortalStorage()
-  if (storage) return onlyNumbers(await storage.read(STORE_NS, []))
-  try {
-    const raw = localStorage.getItem(PROGRESS_KEY)
-    return onlyNumbers(raw ? JSON.parse(raw) : [])
-  } catch {
-    return []
-  }
-}
+const progressStore = createSaveStore<number[]>({
+  gameId: GAME_ID,
+  namespace: STORE_NS,
+  fallbackKey: PROGRESS_KEY,
+  sanitize: onlyNumbers,
+})
 
-const saveProgress = async (completed: number[], total: number): Promise<void> => {
-  const storage = await getPortalStorage()
-  if (storage) {
-    await storage.write(STORE_NS, completed)
-    // דיווח ההתקדמות הוא נגזרת של השמירה - לכן הוא כאן, באותו מקום בדיוק
-    await storage.reportProgress(GAME_ID, { kind: 'levels', done: completed.length, total })
-    return
-  }
-  try {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(completed))
-  } catch {
-    /* מצב פרטי / אחסון מלא - המשחק ממשיך, פשוט בלי שמירה */
-  }
-}
+const loadProgress = (): Promise<number[]> => progressStore.load()
+
+const saveProgress = (completed: number[], total: number): Promise<void> =>
+  // דיווח ההתקדמות הוא נגזרת של השמירה - לכן הוא באותה קריאה
+  progressStore.save(completed, { kind: 'levels', done: completed.length, total })
 
 export function useGameEngine(levels: LevelConfig[]) {
   const [levelIndex, setLevelIndex] = useState(0)

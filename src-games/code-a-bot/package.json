@@ -11,6 +11,7 @@
     "validate": "node scripts/validate-levels.mjs"
   },
   "dependencies": {
+    "@levygames/game-kit": "*",
     "@tailwindcss/vite": "^4.3.3",
     "framer-motion": "^13.4.0",
     "lucide-react": "^1.46.0",
