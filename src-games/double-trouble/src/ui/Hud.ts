@@ -3,6 +3,7 @@
  * ב-RTL: מימין התקדמות ולבבות, במרכז שם השלב, משמאל כפתור הבית.
  */
 import { h } from './dom.ts';
+import { sound } from '../audio/sound.ts';
 
 export class Hud {
   readonly el: HTMLElement;
@@ -26,6 +27,7 @@ export class Hud {
       h(
         'div',
         { class: 'hud-side hud-end' },
+        sound.button(),
         h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה לבחירת שלב', onclick: onHome }, '🏠'),
       ),
     );

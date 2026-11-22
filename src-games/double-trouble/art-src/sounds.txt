@@ -1,0 +1,14 @@
+שם אפקט	|	תפקיד במשחק	|	תיאור האודיו המבוקש	|	פרומפט למחולל (ElevenLabs SFX)	|
+ui_tap	|	לחיצה על כפתור / תחנה במפה	|	טפיחת עץ רכה עם נצנוץ קלימבה קטן	|	Soft warm wooden tap with a tiny kalimba sparkle, cozy children's game UI click, gentle and short	|
+stage_start	|	פתיח שלב (באנר)	|	פעמון ספינה עדין וגל רך	|	Gentle ship bell ding with a soft ocean wave swell, warm and inviting, children's pirate adventure start, cozy	|
+chest_correct	|	תיבה נכונה	|	מכסה תיבה נפתח, מטבעות, קלימבה עולה	|	Wooden treasure chest lid opens, cheerful shower of gold coins jingling, rising warm kalimba sparkle, kid friendly reward sound	|
+chest_wrong	|	תיבה שגויה (שוקעת)	|	טפיחת עץ חלולה, שקיעה מבעבעת, שני צלילי מרימבה יורדים - לא צורם	|	Soft hollow wooden thunk then gentle bubbly sinking, warm low marimba two notes descending, cute and kind, not harsh, children's game	|
+stage_win	|	סיום שלב	|	ג'ינגל פיראטי קצר ושמח, מטבעות בסוף	|	Short joyful pirate jingle on kalimba and glockenspiel with a little accordion, coins sparkle at the end, warm cheerful children's victory, cozy	|
+stage_fail	|	שלוש טעויות	|	נבל וקלימבה יורדים ברכות, מעודד "ננסה שוב"	|	Gentle soft descending harp and kalimba phrase, encouraging try again feeling, warm and kind, not sad, children's game	|
+star_pop	|	כוכב במסך סיום	|	נצנוץ גלוקנשפיל בודד	|	Soft magical glockenspiel star twinkle, single sparkling chime, warm and gentle, children's game reward	|
+dig_found	|	חפירה: מקום נכון	|	את בחול ואז דינג קלימבה	|	Small shovel scoop in soft sand followed by a bright warm kalimba ding, children's treasure hunt, gentle	|
+dig_wrong	|	חפירה: מקום שגוי	|	פוף חול עמום וקצר	|	Soft muffled sand puff, gentle dull thud, cute and kind, children's game mistake, very short	|
+cannon_fire	|	תותחים: יריה	|	בום תותח מצויר, עגול ועמום	|	Soft cartoon pirate cannon boom, muffled and round, playful not scary, children's game, short	|
+cannon_hit	|	תותחים: פגיעה	|	קרשים נסדקים בשובבות, שפריץ ונצנוץ	|	Playful cartoon wooden ship hit, soft crack of planks with a splash and a tiny sparkle, children's pirate game, not violent	|
+cannon_miss	|	תותחים: החטאה	|	כדור נופל למים, בלופ רך	|	Gentle cartoon cannonball splash into the sea, soft bloop of water, cute children's game	|
+ship_sink	|	ספינת אויב טובעת	|	גלוג גלוג מצחיק ושריקה יורדת	|	Cute cartoon ship sinking, bubbly glug glug of water with a soft descending whistle, funny and gentle, children's pirate game	|

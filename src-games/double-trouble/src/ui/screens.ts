@@ -5,6 +5,7 @@
 import { h } from './dom.ts';
 import type { Stage } from '../game/stages.ts';
 import { treasureMap } from './TreasureMap.ts';
+import { sound } from '../audio/sound.ts';
 
 export class Screens {
   readonly el: HTMLElement;
@@ -28,11 +29,14 @@ export class Screens {
   select(starsFor: (id: string) => number, onPick: (stage: Stage) => void): void {
     const map = treasureMap(starsFor, onPick);
     this.el.className = 'overlay overlay-map';
-    this.el.replaceChildren(map.el);
+    this.el.replaceChildren(map.el, sound.button('map-sound'));
     map.mount(this.el);
   }
 
   complete(stars: number, newBest: boolean, hasNext: boolean, onNext: () => void, onAgain: () => void, onMenu: () => void): void {
+    sound.play('stage_win');
+    // כוכב לכל כוכב שהושג, בתזמון של אנימציית star-pop (style.css: i*0.18s + 0.15s)
+    for (let i = 0; i < stars; i++) sound.play('star_pop', { delay: 0.15 + i * 0.18 + 0.12, rate: 1 + i * 0.12 });
     this.show(
       h(
         'section',
@@ -54,6 +58,7 @@ export class Screens {
   }
 
   failed(onRetry: () => void, onMenu: () => void): void {
+    sound.play('stage_fail');
     this.show(
       h(
         'section',

@@ -1369,3 +1369,19 @@ body {
     transform: translate(var(--x1), var(--y1)) scale(0.8);
   }
 }
+
+/* ── כפתור השתקה (audio/sound.ts) ─────────────────────────────────────── */
+.sound-btn {
+  font-size: 20px;
+}
+
+/* על המפה אין HUD: הכפתור צף בפינה ונשאר במקום בזמן גלילה */
+.map-sound {
+  position: fixed;
+  z-index: 5;
+  top: calc(var(--safe-top) + 12px);
+  inset-inline-end: 12px;
+  background: #f1dca8;
+  border: 3px solid #6b3f1d;
+  box-shadow: 0 3px 6px rgba(59, 35, 18, 0.35);
+}

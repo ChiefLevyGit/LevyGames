@@ -7,6 +7,7 @@
  *   חפירה שגויה: סרטן, התא נשאר פתוח ומראה את המכפלה האמיתית שלו
  */
 import { h } from './dom.ts';
+import { sound } from '../audio/sound.ts';
 import { Board10, sparkBurst } from './Board10.ts';
 import type { Cell, DigOutcome, DigSnapshot } from '../game/rules.ts';
 
@@ -54,6 +55,7 @@ export class DigStage {
     const box = this.target.parentElement!;
     const p = this.board.centerOf(c, this.el);
     if (out === 'wrong' || out === 'failed') {
+      sound.play('dig_wrong');
       this.board.set(c, 'miss', String(c.row * c.col));
       this.board.animate(c, 'dig-wrong');
       this.board.shake();
@@ -61,6 +63,7 @@ export class DigStage {
       box.dataset.mood = 'wrong';
       return;
     }
+    sound.playVaried('dig_found', 0.04);
     this.board.set(c, 'gold', String(s.target));
     this.board.animate(c, 'dig-right');
     sparkBurst(this.el, p.x, p.y, '✦', 10);

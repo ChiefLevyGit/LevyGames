@@ -46,6 +46,19 @@ const TUNING = {
   pod_play: { duration_seconds: 1.0, prompt_influence: 0.6 },
   surprise_magic: { duration_seconds: 1.4, prompt_influence: 0.6 },
   heard_ding: { duration_seconds: 1.2, prompt_influence: 0.6 },
+  // Double Trouble (src-games/double-trouble/art-src/sounds.txt)
+  ui_tap: { duration_seconds: 0.5, prompt_influence: 0.7 },
+  stage_start: { duration_seconds: 2.0, prompt_influence: 0.5 },
+  chest_correct: { duration_seconds: 1.6, prompt_influence: 0.6 },
+  chest_wrong: { duration_seconds: 1.2, prompt_influence: 0.6 },
+  stage_win: { duration_seconds: 2.5, prompt_influence: 0.5 },
+  stage_fail: { duration_seconds: 2.0, prompt_influence: 0.6 },
+  dig_found: { duration_seconds: 1.0, prompt_influence: 0.6 },
+  dig_wrong: { duration_seconds: 0.6, prompt_influence: 0.7 },
+  cannon_fire: { duration_seconds: 0.9, prompt_influence: 0.6 },
+  cannon_hit: { duration_seconds: 1.2, prompt_influence: 0.6 },
+  cannon_miss: { duration_seconds: 1.0, prompt_influence: 0.6 },
+  ship_sink: { duration_seconds: 2.0, prompt_influence: 0.6 },
 };
 const DEFAULT_TUNING = { duration_seconds: 2.0, prompt_influence: 0.5 };
 

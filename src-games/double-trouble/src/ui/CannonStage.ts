@@ -12,6 +12,7 @@ import { h } from './dom.ts';
 import { Board10, sparkBurst } from './Board10.ts';
 import type { Cell, CannonOutcome, CannonSnapshot } from '../game/rules.ts';
 import shipLeft from '../assets/sprites/ship-left.webp';
+import { sound } from '../audio/sound.ts';
 
 /** חלוקת 5 הפגיעות לספינות: [מספר חלקים] */
 const FLEET = [2, 2, 1];
@@ -84,6 +85,7 @@ export class CannonStage {
     ball.style.animationDuration = `${SHOT_MS}ms`;
     this.el.append(ball);
     this.board.enabled = false;
+    sound.playVaried('cannon_fire', 0.05);
 
     window.setTimeout(() => {
       ball.remove();
@@ -94,12 +96,17 @@ export class CannonStage {
         sparkBurst(this.el, to.x, to.y, '✹', 12, '#ff8a3d');
         this.renderFleet(s.correct);
         box.dataset.mood = 'right';
+        sound.playVaried('cannon_hit', 0.05);
+        // ספינה שכל חלקיה נפגעו עכשיו טובעת
+        let edge = 0;
+        if (FLEET.some((n) => (edge += n) === s.correct)) sound.play('ship_sink', { delay: 0.35 });
       } else {
         this.board.set(c, 'locked');
         this.board.animate(c, 'splash');
         sparkBurst(this.el, to.x, to.y, '💧', 6, '#4fc3f7');
         this.board.shake();
         box.dataset.mood = 'wrong';
+        sound.play('cannon_miss');
       }
     }, SHOT_MS);
   }

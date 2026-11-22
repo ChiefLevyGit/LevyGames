@@ -37,6 +37,7 @@ import { Stage3D } from './render/Scene.ts';
 import { Joystick } from './input/Joystick.ts';
 import { Hud } from './ui/Hud.ts';
 import { Screens } from './ui/screens.ts';
+import { installTapSound, sound } from './audio/sound.ts';
 import { h } from './ui/dom.ts';
 import { installPressFeedback } from './ui/press.ts';
 import { DigStage } from './ui/DigStage.ts';
@@ -97,6 +98,7 @@ export class Game {
     app.append(this.hud.el, this.screens.el, h('div', { class: 'rotate-hint' }, h('span', {}, '📱'), 'סובבי את הטלפון לאורך'));
 
     installPressFeedback(app);
+    installTapSound(app);
     this.joystick = new Joystick(this.surface);
     this.joystick.enabled = false;
 
@@ -270,6 +272,7 @@ export class Game {
     this.banner.classList.remove('show');
     void this.banner.offsetWidth; // מאתחל את האנימציה
     this.banner.classList.add('show');
+    sound.play('stage_start');
   }
 
   private openSelect(): void {
@@ -356,6 +359,7 @@ export class Game {
 
     if (outcome === 'correct' || outcome === 'complete') {
       cube.win();
+      sound.playVaried('chest_correct', 0.05);
       // בינוני (game-feel): מטבעות + ניצוצות + רעידה קטנה, בלי hit-stop (ילדות)
       this.fx.coins(cube.x, cube.z, outcome === 'complete' ? 36 : 22);
       this.fx.sparkle(cube.x, 1.6, cube.z + 0.8, outcome === 'complete' ? 34 : 18);
@@ -365,6 +369,7 @@ export class Game {
       this.hud.setEquation(`${ex.table} × ${ex.multiplier} = ${ex.answer}`, 'right');
     } else {
       cube.sink();
+      sound.play('chest_wrong');
       // קטן: ערפל + רעידה עדינה. טעות לא אמורה להרגיש כמו עונש
       // התיבה האפורה הפתוחה כבר מצוירת עם ערפל ירוק; מוסיפים רק ניצוצות ירוקים רכים
       this.fx.sparkle(cube.x, 1.2, cube.z + 0.8, 12, 0x7dffa8);
@@ -583,6 +588,7 @@ export class Game {
   debug() {
     return {
       mode: () => this.mode,
+      sound: () => sound.debug(),
       snapshot: () => this.run?.snapshot() ?? null,
       cubes: () => this.chests.map((c) => ({ value: c.value, x: c.x, z: c.z, hittable: c.hittable })),
       bounds: () => this.stage3d.playBounds(),

@@ -57,6 +57,7 @@ console.log(`FPS בדפדפן הבדיקה (SwiftShader, לא מייצג טלפ�
 await pause(500);
 await shot('02-map');
 ok('מפה: 16 תחנות', (await page.locator('.tm-station').count()) === 16);
+ok('כפתור השתקה על המפה', (await page.locator('.map-sound').count()) === 1);
 ok('מפה: הפיראטית על שלב 1', (await page.locator('[data-stage="run-2"].current .tm-pirate').count()) === 1);
 ok('מפה: 15 אפורים', (await page.locator('.tm-station.todo').count()) === 15);
 const icons = await page.locator('.tm-station').evaluateAll((els) => els.map((e) => e.dataset.icon).join(','));
@@ -64,6 +65,9 @@ ok('מפה: אייקון לפי השלב', icons === 'beach,jungle,cave,dig,ship
 await page.locator('[data-stage="run-2"]').click();
 await pause(1000);
 await shot('03-play');
+await page.waitForFunction(() => window.doubleTrouble.sound().buffers === window.doubleTrouble.sound().total, null, { timeout: 15000 });
+let snd = await dt('sound');
+ok('סאונד: כל הקבצים נטענו ופוענחו', snd.buffers === 13 && snd.state === 'running', JSON.stringify({ b: snd.buffers, s: snd.state }));
 ok('מצב play', (await dt('mode')) === 'play');
 let snap = await dt('snapshot');
 ok('4 קוביות', (await dt('cubes')).length === 4);
@@ -156,6 +160,8 @@ await pause(400);
 await shot('08-complete');
 ok('מסך סיום', await page.getByRole('heading', { name: 'כל הכבוד!' }).isVisible());
 ok('2 כוכבים (טעות אחת)', (await page.locator('.rstar.on').count()) === 2);
+snd = await dt('sound');
+ok('סאונד: תיבות, ניצחון וכוכבים נוגנו', snd.played.chest_correct >= 5 && snd.played.chest_wrong >= 1 && snd.played.stage_win === 1 && snd.played.star_pop === 2 && snd.played.stage_fail === 1, JSON.stringify(snd.played));
 await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
 await pause(400);
 await shot('08b-map-progress');
@@ -169,6 +175,15 @@ ok('מסך פתיחה מראה התקדמות', t1 === '1/16|2', t1);
 await page.waitForFunction(() => !!window.doubleTrouble);
 await splashGone();
 ok('הכוכבים שורדים רענון', (await starsOn()) === 2);
+// השתקה: נשמרת אחרי רענון
+await page.locator('.map-sound').click();
+ok('השתקה: הכפתור מתחלף', (await page.locator('.map-sound').getAttribute('aria-pressed')) === 'true');
+await page.reload({ waitUntil: 'commit' });
+await page.waitForFunction(() => !!window.doubleTrouble);
+await splashGone();
+ok('השתקה נשמרת אחרי רענון', (await dt('sound')).muted === true && (await page.locator('.map-sound').textContent()) === '🔇');
+await page.locator('.map-sound').click();
+ok('ביטול השתקה', (await dt('sound')).muted === false);
 
 // ── שאר הזירות: צילום ─────────────────────────────────────────────────
 for (const id of ['run-5', 'run-10', 'run-3', 'run-4']) {
@@ -273,6 +288,8 @@ for (let i = 0; i < 5; i++) {
 await pause(400);
 ok('תותחים: 5 פגיעות → מסך סיום', await page.getByRole('heading', { name: 'כל הכבוד!' }).isVisible());
 ok('תותחים: הצי טבע', (await page.locator('.enemy-ship.sunk').count()) === 3);
+snd = await dt('sound');
+ok('סאונד: חפירה ותותחים', snd.played.dig_found > 0 && snd.played.dig_wrong > 0 && snd.played.cannon_fire >= 6 && snd.played.cannon_hit >= 5 && snd.played.cannon_miss >= 1 && snd.played.ship_sink === 3, JSON.stringify(snd.played));
 await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
 await pause(500);
 
