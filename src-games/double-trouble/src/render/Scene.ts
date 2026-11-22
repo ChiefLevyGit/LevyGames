@@ -12,6 +12,25 @@ import { ARENA, HALF_D, HALF_W } from '../game/constants.ts';
 import type { Stage } from '../game/stages.ts';
 import { BACKGROUNDS } from './backgrounds.ts';
 import type { PlayBounds } from '../game/layout.ts';
+import { Ambient, type TexFit } from './ambient.ts';
+
+/**
+ * התמונה צרה פחות מהזירה (0.558 מול 0.5): מציגים את כל הגובה וחותכים
+ * פס דק מכל צד, כדי שהציור לא יימתח. אותו חיתוך לרקע ולמסכות שלו.
+ */
+function fitToArena(tex: THREE.Texture): TexFit {
+  const img = tex.image as { width: number; height: number };
+  const imgAspect = img.width / img.height;
+  const arenaAspect = ARENA.width / ARENA.depth;
+  if (imgAspect > arenaAspect) {
+    tex.repeat.set(arenaAspect / imgAspect, 1);
+    tex.offset.set((1 - tex.repeat.x) / 2, 0);
+  } else {
+    tex.repeat.set(1, imgAspect / arenaAspect);
+    tex.offset.set(0, (1 - tex.repeat.y) / 2);
+  }
+  return { repeat: tex.repeat, offset: tex.offset };
+}
 
 /** הטיית המצלמה מעל האופק */
 const TILT_DEG = 64;
@@ -33,6 +52,8 @@ export class Stage3D {
   private readonly paintMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
   private readonly paint: THREE.Mesh;
   private readonly edges = new THREE.Group();
+  /** אנימציית הרקע (גיצים, עלים, ערפל, נצנוץ מים) */
+  private readonly ambient = new Ambient();
   private readonly textures = new Map<Stage['bg'], THREE.Texture>();
   private readonly target = new THREE.Vector3(0, 0, 0);
   private readonly raycaster = new THREE.Raycaster();
@@ -59,37 +80,27 @@ export class Stage3D {
 
     this.buildLights();
     this.buildArena();
-    this.scene.add(this.paint, this.edges);
+    this.scene.add(this.paint, this.edges, this.ambient.root);
   }
 
-  /** טוען את כל הרקעים מראש (~530KB). שלב בלי רקע טעון נופל לצבע. */
+  /** טוען את כל הרקעים מראש (9 רקעים ~790KB + מסכות 7KB). שלב בלי רקע טעון נופל לצבע. */
   async loadBackgrounds(): Promise<void> {
     const loader = new THREE.TextureLoader();
     const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
-    await Promise.all(
-      (Object.keys(BACKGROUNDS) as Stage['bg'][]).map(async (key) => {
+    await Promise.all([
+      ...(Object.keys(BACKGROUNDS) as Stage['bg'][]).map(async (key) => {
         try {
           const tex = await loader.loadAsync(BACKGROUNDS[key]);
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.anisotropy = Math.min(8, maxAniso);
-          // התמונה צרה פחות מהזירה (0.558 מול 0.5): מציגים את כל הגובה וחותכים
-          // פס דק מכל צד, כדי שהציור לא יימתח
-          const img = tex.image as { width: number; height: number };
-          const imgAspect = img.width / img.height;
-          const arenaAspect = ARENA.width / ARENA.depth;
-          if (imgAspect > arenaAspect) {
-            tex.repeat.set(arenaAspect / imgAspect, 1);
-            tex.offset.set((1 - tex.repeat.x) / 2, 0);
-          } else {
-            tex.repeat.set(1, imgAspect / arenaAspect);
-            tex.offset.set(0, (1 - tex.repeat.y) / 2);
-          }
+          fitToArena(tex);
           this.textures.set(key, tex);
         } catch {
           /* נשארים עם צבע הרצפה */
         }
       }),
-    );
+      this.ambient.load(fitToArena),
+    ]);
   }
 
   private buildLights(): void {
@@ -149,6 +160,7 @@ export class Stage3D {
     }
     // גוון (שקיעה/ערב) כשאותו רקע משמש כמה שלבים
     this.paintMat.color.set(stage.tint ?? 0xffffff);
+    this.ambient.set(tex ? stage.bg : null, stage.tint ?? 0xffffff);
     // הרקעים המצוירים כוללים שוליים משלהם (צמחייה, סלעים, דופן ספינה)
     this.edges.visible = !tex;
     this.rimMat.color.set(stage.rim);
@@ -291,6 +303,7 @@ export class Stage3D {
       this.shakeOffset.applyQuaternion(this.camera.quaternion);
       this.camera.position.add(this.shakeOffset);
     }
+    this.ambient.update(realDt);
     this.renderer.render(this.scene, this.camera);
   }
 }

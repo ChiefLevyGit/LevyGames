@@ -9,10 +9,13 @@
  *   5 ×3   6 ×4   7 מעורב  8 ⭐תותחים
  *   9 ×9  10 ×6  11 מעורב 12 ⭐חפירה
  *  13 ×8  14 ×7  15 מעורב 16 ⭐תותחים
+ *
+ * כל לוח כפל מקבל עולם משלו (22/11): ×9 נמל, ×6 הר געש, ×8 כפר דקלים, ×7 אי הגולגולת.
+ * השלבים המעורבים והבונוסים חוזרים לעולמות שכבר ראו, עם גוון (שקיעה/ערב) להבדיל.
  */
 
 export type StageKind = 'run' | 'dig' | 'cannon';
-export type BgKey = 'beach' | 'jungle' | 'cave' | 'ship' | 'lagoon';
+export type BgKey = 'beach' | 'jungle' | 'cave' | 'ship' | 'lagoon' | 'harbor' | 'volcano' | 'village' | 'skull';
 
 export interface Stage {
   id: string;
@@ -25,7 +28,7 @@ export interface Stage {
   arena: string;
   /** הרקע המצויר (src/render/backgrounds.ts) */
   bg: BgKey;
-  /** גוון על הרקע, כשאותו רקע משמש כמה שלבים (עד שיגיעו רקעים חדשים) */
+  /** גוון על הרקע, כשאותו רקע משמש כמה שלבים (מעורבים ובונוסים) */
   tint?: number;
   /** צבע הכרטיס במסך הבחירה, ורצפה אם הרקע לא נטען */
   floor: number;
@@ -69,13 +72,13 @@ export const STAGES: ReadonlyArray<Stage> = [
   { id: 'mix-1', kind: 'run', tables: L8, learned: [], arena: 'חזרה', bg: 'beach', tint: SUNSET, floor: 0xf6c99b, rim: 0x3fa9c9, sky: 0xffc9a0, emoji: '🔀' },
   { id: 'cannon-1', kind: 'cannon', tables: [], learned: L8, arena: 'קרב התותחים', bg: 'lagoon', floor: 0x7fd0e0, rim: 0x3cc3cf, sky: 0xbdeff0, emoji: '💣' },
 
-  run('run-9', 9, 'מערת הקריסטלים', 'cave', 0x9d8fb8, 0x3a2a20, 0x2a1f19, '🔮', { tint: DUSK }),
-  run('run-6', 6, 'הג׳ונגל בשקיעה', 'jungle', 0xd9b67a, 0x2c5e27, 0xffc9a0, '🦜', { tint: SUNSET }),
+  run('run-9', 9, 'הנמל', 'harbor', 0xc08a55, 0x2a6f99, 0x9bd1ef, '⚓'),
+  run('run-6', 6, 'הר הגעש', 'volcano', 0xb3aaa6, 0x3a2420, 0x5a3a33, '🌋'),
   { id: 'mix-2', kind: 'run', tables: L12, learned: [], arena: 'חזרה', bg: 'ship', tint: SUNSET, floor: 0xd9a777, rim: 0x2a7ba6, sky: 0xffc9a0, emoji: '🔀' },
   { id: 'dig-2', kind: 'dig', tables: [], learned: L12, arena: 'מפת האוצר הגדולה', bg: 'beach', tint: SUNSET, floor: 0xffc06b, rim: 0x3fa9c9, sky: 0xffc9a0, emoji: '⛏️' },
 
-  run('run-8', 8, 'החוף בלילה', 'beach', 0xb9b6e0, 0x2b4f8a, 0x2f3d6b, '🌙', { tint: DUSK }),
-  run('run-7', 7, 'הלגונה בשקיעה', 'lagoon', 0xf0c9a0, 0x3cc3cf, 0xffc9a0, '🐚', { tint: SUNSET, vehicle: 'ship' }),
+  run('run-8', 8, 'כפר הדקלים', 'village', 0xf5c062, 0x3d7a2c, 0xffd98a, '🛖'),
+  run('run-7', 7, 'אי הגולגולת', 'skull', 0x7f9488, 0x2f3a36, 0x56645e, '💀'),
   { id: 'mix-3', kind: 'run', tables: ALL, learned: [], arena: 'חזרה גדולה', bg: 'cave', tint: SUNSET, floor: 0xc79a6e, rim: 0x3a2a20, sky: 0x2a1f19, emoji: '🔀' },
   { id: 'cannon-2', kind: 'cannon', tables: [], learned: ALL, arena: 'הקרב הגדול', bg: 'lagoon', tint: DUSK, floor: 0x8fb0e0, rim: 0x2b4f8a, sky: 0x2f3d6b, emoji: '💣' },
 ];
