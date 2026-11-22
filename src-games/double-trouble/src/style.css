@@ -287,8 +287,6 @@ body {
   display: none;
 }
 
-.title-card,
-.select-card,
 .result-card {
   width: min(100%, 420px);
   background: var(--paper);
@@ -304,29 +302,6 @@ body {
     transform: translateY(30px) scale(0.92);
     opacity: 0;
   }
-}
-
-.title-flag {
-  font-size: 64px;
-  line-height: 1;
-}
-
-.title-name {
-  margin: 8px 0 0;
-  font-size: clamp(36px, 11vw, 48px);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  background: linear-gradient(180deg, #ff9f43, #e2483d);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.title-sub {
-  margin: 4px 0 22px;
-  font-size: 18px;
-  font-weight: 700;
-  opacity: 0.8;
 }
 
 .btn {
@@ -368,73 +343,232 @@ body {
   min-height: 44px;
 }
 
-.select-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.select-head h2 {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 900;
-}
-
-.stage-list {
-  list-style: none;
-  margin: 0;
+/* ── מפת האוצר (בחירת שלב, TreasureMap.ts) ─────────────────────────────── */
+.overlay-map {
+  display: block;
   padding: 0;
-  display: grid;
-  gap: 10px;
+  background: #137c92;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
-.stage-card {
+.overlay-map::-webkit-scrollbar {
+  display: none;
+}
+
+.tm-sizer {
+  position: relative;
   width: 100%;
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border: none;
-  border-radius: 20px;
-  background: var(--floor);
-  font-family: inherit;
-  color: var(--ink);
+  overflow: hidden;
+}
+
+/* המגילה בגודל הלוגי של העיצוב (390×2520), מותאמת לרוחב ב-transform */
+.tm-map {
+  --tm-ink: #2b1d0e;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 2520px;
+  transform-origin: 0 0;
+  direction: ltr; /* המיקומים בעיצוב נמדדים משמאל */
+  background:
+    radial-gradient(ellipse 140px 90px at 22% 14%, rgba(150, 90, 20, 0.22), transparent 70%),
+    radial-gradient(ellipse 170px 120px at 80% 40%, rgba(150, 90, 20, 0.2), transparent 70%),
+    radial-gradient(ellipse 150px 110px at 30% 70%, rgba(150, 90, 20, 0.18), transparent 70%),
+    radial-gradient(ellipse 200px 140px at 70% 92%, rgba(150, 90, 20, 0.2), transparent 70%),
+    linear-gradient(180deg, #f6dc8c 0%, #efcb6a 50%, #d9a93a 100%);
+  box-shadow:
+    inset 14px 0 18px -12px rgba(90, 50, 10, 0.55),
+    inset -14px 0 18px -12px rgba(90, 50, 10, 0.55);
+}
+
+.tm-roll {
+  position: absolute;
+  left: -10px;
+  width: 410px;
+  height: 46px;
+  border-radius: 23px;
+  background: linear-gradient(180deg, #f5d37a 0%, #e2b04c 45%, #b98a33 100%);
+  border: 3px solid var(--tm-ink);
+  box-shadow: 0 4px 6px rgba(60, 35, 10, 0.4);
+}
+
+.tm-roll.top {
+  top: -4px;
+}
+
+.tm-roll.bottom {
+  bottom: -4px;
+}
+
+.tm-roll::before,
+.tm-roll::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 50%;
+  border: 3px solid var(--tm-ink);
+  background: #f2d27e;
+}
+
+.tm-roll::before {
+  left: 8px;
+}
+
+.tm-roll::after {
+  right: 8px;
+}
+
+.tm-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* תחנות */
+.tm-station {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
-  text-align: start;
-  box-shadow: 0 4px 0 rgb(0 0 0 / 0.15), inset 0 0 0 3px rgb(255 255 255 / 0.4);
+  -webkit-tap-highlight-color: transparent;
 }
 
-.stage-card:active {
-  transform: translateY(2px);
+.tm-station.bonus {
+  width: 124px;
+  height: 124px;
+  margin: -62px 0 0 -62px;
 }
 
-.stage-emoji {
-  font-size: 34px;
+.tm-station:focus-visible {
+  outline: 3px dashed var(--tm-ink);
+  outline-offset: 4px;
+  border-radius: 12px;
 }
 
-.stage-text {
-  flex: 1;
+.tm-obj {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.tm-station:active .tm-obj {
+  transform: scale(0.94);
+}
+
+/* בונוס: מטבע זהב מאחורי הכלי */
+.tm-coin {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #ffd66b, #f5b02e 60%, #c7800f);
+  border: 3px solid var(--tm-ink);
+  box-shadow: 0 3px 0 var(--tm-ink);
+}
+
+.tm-station.bonus .tm-coin {
+  display: block;
+}
+
+/* עוד לא שוחק: אפור ושקוף למחצה (לחיץ כל עוד LOCK_BY_ORDER כבוי) */
+.tm-station.todo .tm-obj {
+  filter: grayscale(1) contrast(0.85);
+  opacity: 0.42;
+}
+
+.tm-station.todo .tm-coin {
+  background: #d9cfb8;
+  opacity: 0.4;
+}
+
+.tm-station:disabled {
+  cursor: not-allowed;
+}
+
+/* נוכחי: טבעת זהב פועמת והפיראטית עומדת עליו */
+.tm-ring {
+  display: none;
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 5px solid #f5b02e;
+  box-shadow: 0 0 0 3px var(--tm-ink), 0 0 16px rgba(255, 214, 107, 0.9);
+  pointer-events: none;
+}
+
+.tm-station.current .tm-ring {
+  display: block;
+  animation: tm-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes tm-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.5; }
+}
+
+.tm-pirate {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  width: 58px;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 3px rgba(43, 29, 14, 0.45));
+}
+
+.tm-stars {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2px);
+  transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
+  gap: 1px;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
-.stage-name {
-  font-size: 17px;
-  font-weight: 800;
+.tm-stars svg {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
-.stage-table {
-  font-size: 24px;
-  font-weight: 900;
-  align-self: flex-start;
+.tm-stars .off {
+  opacity: 0.35;
 }
 
-.stage-stars {
-  font-size: 22px;
-  color: #b8860b;
-  letter-spacing: 1px;
+@media (prefers-reduced-motion: reduce) {
+  .tm-station.current .tm-ring {
+    animation: none;
+  }
+  .tm-obj {
+    transition: none;
+  }
 }
 
 .result-emoji {
@@ -529,20 +663,17 @@ body {
 
 /* כפתורים: מתכווצים במגע, קופצים חזרה עם overshoot בשחרור */
 .btn,
-.icon-btn,
-.stage-card {
+.icon-btn {
   transition: transform 0.09s ease-out;
 }
 
 .btn.pressed,
-.icon-btn.pressed,
-.stage-card.pressed {
+.icon-btn.pressed {
   transform: scale(0.92);
 }
 
 .btn.popped,
-.icon-btn.popped,
-.stage-card.popped {
+.icon-btn.popped {
   animation: btn-pop 0.34s cubic-bezier(0.2, 1.8, 0.4, 1);
 }
 

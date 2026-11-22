@@ -1,0 +1,328 @@
+/*
+ * מסך הפתיחה (עיצוב Claude Design, 22/11).
+ * נטען מ-index.html כ-<link>, לפני ה-JS, כך שהוא מופיע מיד ומכסה את טעינת
+ * הספרייטים והרקעים. src/ui/splash.ts ממלא את המספרים ומסיים אותו.
+ * הסדר: לוגו (0.15s) → הפיראטית נוחתת (0.35s) → רצועת קלף (1s) → חבל עד 88% →
+ * כשהטעינה גמורה וחלפו 2.4s: החבל משלים ל-100% והמסך נעלם.
+ */
+#splash {
+  --wood-900: #3b2312;
+  --wood-700: #6b3f1d;
+  --wood-600: #8a5628;
+  --wood-300: #c99a5c;
+  --parchment-100: #fbf0d4;
+  --parchment-300: #f1dca8;
+  --parchment-500: #d8b47a;
+  --ink: #3d2a17;
+  --cream: #fff6e0;
+  --gold-300: #ffd66b;
+  --gold-500: #f5b02e;
+  --gold-700: #c7800f;
+  --sea-700: #137c92;
+  --shadow-coin: 0 3px 6px rgba(59, 35, 18, 0.35);
+  --ease-drop: cubic-bezier(0.2, 0.9, 0.3, 1.25);
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--sea-700);
+  font-family: 'Rubik', system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  transition: opacity 0.35s ease-out;
+}
+
+#splash.out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── הלגונה ── */
+.splash-sea {
+  position: absolute;
+  inset: -40px -20px;
+  overflow: hidden;
+  transform: scale(1.06);
+}
+
+.splash-sea > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.splash-sea::after {
+  /* קאוסטיקה: פסי אור רכים שזזים על המים */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 14% at 30% 20%, rgba(127, 227, 214, 0.45), transparent 70%),
+    radial-gradient(ellipse 50% 12% at 70% 45%, rgba(255, 246, 224, 0.35), transparent 70%),
+    radial-gradient(ellipse 55% 10% at 40% 75%, rgba(127, 227, 214, 0.38), transparent 70%);
+  background-size: 140% 140%;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: splash-caustics 6s ease-in-out infinite alternate;
+}
+
+@keyframes splash-caustics {
+  0% { background-position: 0% 0%, 100% 0%, 50% 100%; opacity: 0.45; }
+  100% { background-position: 30% 10%, 70% 20%, 40% 80%; opacity: 0.7; }
+}
+
+.splash-glint {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 25%, rgba(255, 246, 224, 0) 70%);
+  opacity: 0;
+  animation: splash-glint 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes splash-glint {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: 0.9; transform: scale(1.3); }
+}
+
+/* ── לוגו ── */
+.splash-logo {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + min(96px, 11vh));
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(36px, 11.8vw, 52px);
+  line-height: 1;
+  color: var(--cream);
+  text-shadow:
+    0 3px 0 var(--wood-900),
+    0 6px 0 var(--wood-700),
+    0 10px 16px rgba(59, 35, 18, 0.45);
+  letter-spacing: 0.5px;
+  opacity: 0;
+  transform: translateY(-16px) scale(0.94);
+  animation: splash-logo-in 0.7s 0.15s var(--ease-drop) forwards;
+  z-index: 3;
+}
+
+.splash-logo .accent {
+  color: var(--gold-300);
+}
+
+@keyframes splash-logo-in {
+  to { opacity: 1; transform: none; }
+}
+
+/* ── הפיראטית ── */
+.splash-pirate {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 196px);
+  width: 230px;
+  height: min(360px, calc(100vh - 380px));
+  min-height: 220px;
+  margin-left: -115px;
+  z-index: 2;
+  transform: translateY(-120vh);
+  animation: splash-drop 1.05s 0.35s var(--ease-drop) forwards;
+}
+
+.splash-bob {
+  width: 100%;
+  height: 100%;
+  animation: splash-bob 2.4s 1.5s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.splash-bob > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 10px 8px rgba(59, 35, 18, 0.35));
+}
+
+.splash-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 150px;
+  height: 26px;
+  margin-left: -75px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(19, 124, 146, 0.55), rgba(19, 124, 146, 0) 70%);
+  transform: scale(0.4);
+  opacity: 0;
+  animation: splash-shadow-in 1.05s 0.35s var(--ease-drop) forwards;
+}
+
+@keyframes splash-drop {
+  0% { transform: translateY(-120vh) scale(0.92) rotate(-4deg); }
+  72% { transform: translateY(0) scale(1.06, 0.94) rotate(1deg); }
+  86% { transform: translateY(-14px) scale(0.98, 1.02) rotate(0deg); }
+  100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+@keyframes splash-shadow-in {
+  0%, 60% { opacity: 0; transform: scale(0.4); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes splash-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(0.6deg); }
+}
+
+/* ── רצועת הקלף ── */
+.splash-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 24px calc(env(safe-area-inset-bottom, 0px) + 24px);
+  background: linear-gradient(180deg, var(--parchment-100) 0%, var(--parchment-300) 100%);
+  border-top: 4px solid var(--parchment-500);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -10px 24px rgba(59, 35, 18, 0.35);
+  z-index: 3;
+  transform: translateY(100%);
+  animation: splash-strip-in 0.6s 1s var(--ease-drop) forwards;
+}
+
+@keyframes splash-strip-in {
+  to { transform: none; }
+}
+
+.splash-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  align-items: center;
+}
+
+.splash-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 26px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.splash-stat .num {
+  min-width: 2.6ch;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+#splash.has-stats .splash-stat .num {
+  opacity: 1;
+}
+
+.splash-badge {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--wood-300) 0 10%, var(--wood-600) 40%, var(--wood-700) 100%);
+  border: 4px solid var(--wood-700);
+  box-shadow: var(--shadow-coin);
+  display: grid;
+  place-items: center;
+}
+
+.splash-badge svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.splash-rope {
+  position: relative;
+  margin-top: 22px;
+  height: 26px;
+}
+
+.splash-rope svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.splash-rope path {
+  stroke: var(--parchment-500);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+  fill: none;
+}
+
+/* החבל גדל מההתחלה (ימין, RTL) עד 88% בזמן הטעינה, ומשלים כשהכול מוכן */
+.splash-rope-fill {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0;
+  height: 10px;
+  margin-top: -5px;
+  width: 0;
+  border-radius: 999px;
+  background: repeating-linear-gradient(-45deg, var(--gold-500) 0 6px, var(--wood-600) 6px 12px);
+  box-shadow: var(--shadow-coin);
+  animation: splash-rope-grow 1.4s 0.9s cubic-bezier(0.45, 0, 0.3, 1) forwards;
+}
+
+#splash.ready .splash-rope-fill {
+  animation: splash-rope-finish 0.3s ease-out forwards;
+}
+
+@keyframes splash-rope-grow {
+  to { width: 88%; }
+}
+
+@keyframes splash-rope-finish {
+  from { width: 88%; }
+  to { width: 100%; }
+}
+
+/* ── reduced motion: התוכן נשאר, התנועה יורדת ── */
+@media (prefers-reduced-motion: reduce) {
+  .splash-sea::after,
+  .splash-bob {
+    animation: none !important;
+  }
+  .splash-glint {
+    display: none;
+  }
+  .splash-logo,
+  .splash-pirate,
+  .splash-shadow,
+  .splash-strip {
+    opacity: 0;
+    transform: none !important;
+    animation: splash-fade-in 0.3s forwards !important;
+  }
+  .splash-rope-fill,
+  #splash.ready .splash-rope-fill {
+    animation: none !important;
+    width: 100%;
+  }
+}
+
+@keyframes splash-fade-in {
+  to { opacity: 1; }
+}

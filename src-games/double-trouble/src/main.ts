@@ -1,6 +1,7 @@
 import './style.css';
 import { Game } from './Game.ts';
 import { h } from './ui/dom.ts';
+import { dropSplash, finishSplash, splashStats } from './ui/splash.ts';
 
 const app = document.getElementById('app')!;
 
@@ -15,6 +16,7 @@ function webglAvailable(): boolean {
 
 void (async function boot() {
   if (!webglAvailable()) {
+    dropSplash();
     app.append(
       h(
         'div',
@@ -32,6 +34,7 @@ void (async function boot() {
     /* ממשיכים עם פונט גיבוי */
   }
   const game = new Game(app);
-  await game.boot();
+  await game.boot(splashStats);
+  await finishSplash();
   (window as unknown as { doubleTrouble: unknown }).doubleTrouble = game.debug();
 })();

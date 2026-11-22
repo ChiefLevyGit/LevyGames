@@ -114,9 +114,13 @@ export class Game {
     });
   }
 
-  async boot(): Promise<void> {
+  /** @param onProgress נקרא מיד כשהשמירה נטענת (לפני הספרייטים), בשביל מסך הפתיחה */
+  async boot(onProgress?: (islandsDone: number, islandsTotal: number, stars: number) => void): Promise<void> {
     await Promise.all([
-      this.progress.load(),
+      this.progress.load().then(() => {
+        const s = this.progress.summary();
+        onProgress?.(s.done, s.total, s.stars);
+      }),
       this.stage3d.loadBackgrounds(),
       loadSprites(this.stage3d.renderer.capabilities.getMaxAnisotropy()),
     ]);
@@ -130,7 +134,8 @@ export class Game {
     this.onResize();
     this.actor.resetPose(this.start0.x, this.start0.z);
     this.hud.show(false);
-    this.screens.title(() => this.openSelect());
+    // אין מסך כותרת: מסך הפתיחה נעלם ישר אל המפה
+    this.openSelectNow();
     this.start();
   }
 
@@ -286,7 +291,6 @@ export class Game {
     this.screens.select(
       (id) => this.progress.starsFor(id),
       (s) => this.transition(() => this.startStage(s)),
-      () => this.screens.title(() => this.openSelect()),
     );
   }
 

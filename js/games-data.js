@@ -113,4 +113,18 @@ export const GAMES = [
     video: 'assets/cards/cipher-rogue.mp4',
     poster: 'assets/cards/cipher-rogue.webp',
   },
+  {
+    id: 'double-trouble',
+    emoji: '🏴‍☠️',
+    name: 'Double Trouble',
+    description: 'פיראטית קטנה מפליגה בין 16 איים ואוספת אוצרות של לוח הכפל. מובילים אותה לתיבה עם התשובה הנכונה, חופרים אחרי מטמונים ויורים בתותחים. בלי שעון ובלי לחץ.',
+    playUrl: 'games/double-trouble/index.html',
+    instructionsUrl: 'games/double-trouble/instructions.html',
+    playLabel: 'מפליגים!',
+    tags: ['לוח הכפל', '16 איים', 'כיתות ב׳-ג׳'],
+    gradient: ['#22B8B0', '#F5B02E'],
+    badge: 'חדש!',
+    video: 'assets/cards/double-trouble.mp4',
+    poster: 'assets/cards/double-trouble.webp',
+  },
 ];

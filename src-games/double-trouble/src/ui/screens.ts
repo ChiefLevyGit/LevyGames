@@ -1,9 +1,10 @@
 /**
- * מסכי שכבת-על: כותרת, בחירת שלב, סיום שלב, ונסיון חוזר.
+ * מסכי שכבת-על: מפת האוצר (בחירת שלב), סיום שלב, ונסיון חוזר.
  * כל מסך הוא אלמנט אחד שמוחלף ב-overlay. בלי ספריות.
  */
 import { h } from './dom.ts';
-import { STAGES, type Stage } from '../game/stages.ts';
+import type { Stage } from '../game/stages.ts';
+import { treasureMap } from './TreasureMap.ts';
 
 export class Screens {
   readonly el: HTMLElement;
@@ -23,64 +24,12 @@ export class Screens {
     node.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
   }
 
-  title(onStart: () => void): void {
-    this.show(
-      h(
-        'section',
-        { class: 'title-card' },
-        h('div', { class: 'title-flag', 'aria-hidden': 'true' }, '🏴‍☠️'),
-        h('h1', { class: 'title-name', dir: 'ltr' }, 'Double Trouble'),
-        h('p', { class: 'title-sub' }, 'הפיראטית של לוח הכפל'),
-        h('button', { class: 'btn btn-primary', type: 'button', onclick: onStart }, 'יוצאים להרפתקה'),
-      ),
-      'title',
-    );
-  }
-
-  select(starsFor: (id: string) => number, onPick: (stage: Stage) => void, onBack: () => void): void {
-    const list = h(
-      'ol',
-      { class: 'stage-list' },
-      ...STAGES.map((s, i) => {
-        const stars = starsFor(s.id);
-        return h(
-          'li',
-          {},
-          h(
-            'button',
-            {
-              class: 'stage-card',
-              type: 'button',
-              'data-stage': s.id,
-              style: `--floor:#${s.floor.toString(16).padStart(6, '0')}`,
-              onclick: () => onPick(s),
-            },
-            h('span', { class: 'stage-emoji', 'aria-hidden': 'true' }, s.emoji),
-            h(
-              'span',
-              { class: 'stage-text' },
-              h('span', { class: 'stage-name' }, `שלב ${i + 1} • ${s.arena}`),
-              h('span', { class: 'stage-table', dir: 'ltr' }, s.kind === 'dig' || s.kind === 'cannon' ? 'בונוס' : s.tables.length > 1 ? 'מעורב' : `×${s.tables[0]}`),
-            ),
-            h('span', { class: 'stage-stars', 'aria-label': `${stars} כוכבים` }, '★'.repeat(stars) + '☆'.repeat(3 - stars)),
-          ),
-        );
-      }),
-    );
-    this.show(
-      h(
-        'section',
-        { class: 'select-card' },
-        h(
-          'div',
-          { class: 'select-head' },
-          h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה', onclick: onBack }, '→'),
-          h('h2', {}, 'לאן מפליגים?'),
-        ),
-        list,
-      ),
-      'select',
-    );
+  /** בחירת שלב = מפת האוצר (TreasureMap.ts). אין מסך כותרת: מסך הפתיחה מוביל לכאן. */
+  select(starsFor: (id: string) => number, onPick: (stage: Stage) => void): void {
+    const map = treasureMap(starsFor, onPick);
+    this.el.className = 'overlay overlay-map';
+    this.el.replaceChildren(map.el);
+    map.mount(this.el);
   }
 
   complete(stars: number, newBest: boolean, hasNext: boolean, onNext: () => void, onAgain: () => void, onMenu: () => void): void {

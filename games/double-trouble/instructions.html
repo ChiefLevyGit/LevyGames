@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Trouble — איך משחקים?</title>
+<meta name="description" content="איך משחקים ב-Double Trouble: מובילים את הפיראטית לתיבה עם התשובה הנכונה של לוח הכפל, ומפליגים בין 16 איים.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏴‍☠️</text></svg>">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wood-900: #3b2312; --wood-700: #6b3f1d; --wood-600: #8a5628; --wood-300: #c99a5c;
+  --parchment-100: #fbf0d4; --parchment-300: #f1dca8; --parchment-500: #d8b47a;
+  --ink: #3d2a17; --cream: #fff6e0; --gold-300: #ffd66b; --gold-500: #f5b02e; --gold-700: #c7800f;
+  --sea-500: #22b8b0; --sea-700: #137c92; --palm-500: #3f9d3a; --coral-500: #e8694a; --ruby: #d93c4e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: 'Rubik', system-ui, sans-serif; color: var(--ink);
+  background: linear-gradient(180deg, var(--sea-500), var(--sea-700)) fixed; min-height: 100vh;
+}
+header {
+  background: linear-gradient(180deg, var(--wood-600), var(--wood-700)); border-bottom: 4px solid var(--wood-900);
+  padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+header a {
+  color: var(--cream); text-decoration: none; background: rgba(0,0,0,.18); border: 2px solid var(--wood-300);
+  border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .9rem;
+}
+header h1 { font-size: 1.2rem; margin: 0; font-weight: 800; color: var(--cream); }
+main { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+.card {
+  background: var(--parchment-300); border: 3px solid var(--parchment-500);
+  border-radius: 22px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 8px 18px rgba(59,35,18,.32);
+}
+.card h2 { margin: 0 0 8px; font-size: 1.2rem; font-weight: 800; color: var(--wood-700); }
+.card p, .card li { line-height: 1.7; margin: 6px 0; font-size: 1.05rem; }
+.card ul { padding-inline-start: 22px; margin: 6px 0; }
+b { color: var(--wood-900); }
+.k { display: inline-block; min-width: 2.2em; text-align: center; border-radius: 8px; padding: 0 8px; font-weight: 800; }
+.ok { background: rgba(63,157,58,.2); border: 2px solid var(--palm-500); }
+.no { background: rgba(232,105,74,.2); border: 2px solid var(--coral-500); }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+td, th { padding: 6px 8px; border-bottom: 1px solid var(--parchment-500); text-align: right; }
+th { color: var(--wood-700); }
+.play-btn {
+  display: inline-block; background: var(--wood-600); border: 3px solid var(--wood-700); border-radius: 22px;
+  padding: 14px 34px; font-weight: 800; font-size: 1.2rem; color: var(--cream); text-decoration: none;
+  box-shadow: 0 4px 0 var(--wood-900);
+}
+.play-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wood-900); }
+.center { text-align: center; margin-top: 24px; }
+.parent { background: var(--parchment-100); }
+</style>
+</head>
+<body>
+<header>
+  <a href="../../index.html">→ למשחקים</a>
+  <h1>🏴‍☠️ Double Trouble — איך משחקים?</h1>
+</header>
+<main>
+  <div class="card">
+    <h2>🗺️ מה המטרה?</h2>
+    <p>הפיראטית מפליגה בין <b>16 איים</b> על מפת האוצר. בכל אי מחכות לה תיבות אוצר, ורק באחת מהן מסתתרת התשובה הנכונה של לוח הכפל. אוספים <b>5 תשובות נכונות</b>, והאי שלך!</p>
+  </div>
+
+  <div class="card">
+    <h2>👆 איך זזים?</h2>
+    <ul>
+      <li>גוררים את האצבע על המסך לכל כיוון, והפיראטית הולכת לשם. בלגונה היא מפליגה בספינה.</li>
+      <li>למטה מופיע התרגיל, למשל <span class="ltr"><b>6 × 4 = ?</b></span></li>
+      <li>הולכים אל התיבה שעליה התשובה הנכונה ודורכים עליה.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🧰 תיבה נכונה, תיבה אפורה</h2>
+    <p><span class="k ok">24</span> התיבה נפתחת, מטבעות עפים, והתרגיל המלא מופיע: <span class="ltr">6 × 4 = 24</span></p>
+    <p><span class="k no">28</span> התיבה מאפירה ושוקעת, ונשאר אותו תרגיל עם תיבה אחת פחות. ככה תמיד אפשר למצוא את הנכונה.</p>
+  </div>
+
+  <div class="card">
+    <h2>❤️ שלושה לבבות</h2>
+    <p>כל תיבה אפורה מורידה לב. בטעות השלישית האי מתחיל מההתחלה, עם תרגילים חדשים. אין שעון ואין "נגמר המשחק", פשוט מנסים שוב.</p>
+  </div>
+
+  <div class="card">
+    <h2>⭐ כוכבים</h2>
+    <ul>
+      <li><b>3 כוכבים</b> אם לא היו טעויות, <b>2</b> אחרי טעות אחת, <b>1</b> אחרי שתיים.</li>
+      <li>הכוכבים מופיעים מתחת לאי במפה. אפשר לחזור לכל אי ולשפר.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🧭 איים מיוחדים</h2>
+    <ul>
+      <li><b>אי המצפן</b>: חזרה. התרגילים מתערבבים מכל הלוחות שכבר למדת.</li>
+      <li><b>⛏️ חפירה</b>: לוח של 10×10 ומספר אחד, למשל "איפה מסתתר 36?". מוצאים את <b>כל</b> המקומות שלו בלוח. זכוכית מגדלת עוזרת לכוון: מחזיקים, גוררים לתא ומשחררים.</li>
+      <li><b>💣 תותחים</b>: אותו לוח, אבל כל פגיעה נכונה יורה בתותח, עד שכל הצי טובע.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🏝️ 16 האיים</h2>
+    <table>
+      <tr><th>איים</th><th>מה לומדים</th></tr>
+      <tr><td>1-3</td><td class="ltr" style="text-align:right">×2, ×5, ×10</td></tr>
+      <tr><td>4</td><td>בונוס חפירה</td></tr>
+      <tr><td>5-6</td><td class="ltr" style="text-align:right">×3, ×4</td></tr>
+      <tr><td>7-8</td><td>חזרה, ואז בונוס תותחים</td></tr>
+      <tr><td>9-10</td><td class="ltr" style="text-align:right">×9, ×6</td></tr>
+      <tr><td>11-12</td><td>חזרה, ואז בונוס חפירה</td></tr>
+      <tr><td>13-14</td><td class="ltr" style="text-align:right">×8, ×7</td></tr>
+      <tr><td>15-16</td><td>חזרה גדולה, ואז הקרב הגדול</td></tr>
+    </table>
+  </div>
+
+  <div class="card parent">
+    <h2>👨‍👧 להורים</h2>
+    <p>המשחק מתרגל את לוח הכפל עד 10 בלי לחץ זמן. בכל תרגיל יש מסיח אחד קרוב לתשובה (טעות נפוצה) ושניים רחוקים, וטעות לא מחליפה את התרגיל אלא מצמצמת את האפשרויות. הסדר מתחיל בלוחות הקלים (2, 5, 10) ומסתיים בקשים (8, 7).</p>
+    <p>ההתקדמות נשמרת לכל פרופיל בנפרד ומופיעה על כרטיס המשחק בפורטל.</p>
+  </div>
+
+  <div class="center">
+    <a class="play-btn" href="index.html">מפליגים! 🏴‍☠️</a>
+  </div>
+</main>
+</body>
+</html>

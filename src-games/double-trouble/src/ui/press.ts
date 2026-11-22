@@ -4,7 +4,7 @@
  *   שחרור       → קופץ חזרה עם overshoot (popped), ומתייצב בדיוק ב-1
  * מאזין אחד לכל המסמך, כך שגם כפתורים שנוצרים אחר כך (מסכים חדשים) מקבלים את זה.
  */
-const SELECTOR = '.btn, .icon-btn, .stage-card';
+const SELECTOR = '.btn, .icon-btn';
 
 export function installPressFeedback(root: HTMLElement = document.body): void {
   let held: HTMLElement | null = null;

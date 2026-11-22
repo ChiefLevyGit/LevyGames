@@ -5,7 +5,7 @@
  *   node scripts/smoke.mjs [url]
  *
  * מוכיח:
- *   - המשחק עולה בלי שגיאות קונסול, כותרת → בחירת שלב → שלב
+ *   - המשחק עולה בלי שגיאות קונסול, מסך פתיחה → מפת אוצר → שלב
  *   - גרירה אמיתית במגע מזיזה את הדמות
  *   - דריכה על קובייה שגויה: 3 קוביות, לב ירד; שנייה: 2 קוביות
  *   - טעות שלישית: מסך "ננסה שוב", ואיפוס מלא
@@ -39,18 +39,28 @@ const shot = (n) => page.screenshot({ path: join(SHOTS, `${n}.png`) });
 const pause = (ms) => page.waitForTimeout(ms);
 const dt = (fn, ...a) => page.evaluate(([f, args]) => window.doubleTrouble[f](...args), [fn, a]);
 
-await page.goto(URL, { waitUntil: 'networkidle' });
+await page.goto(URL, { waitUntil: 'commit' });
+ok('מסך פתיחה מופיע לפני ה-JS', await page.locator('#splash').isVisible({ timeout: 5000 }));
+// המספרים מתמלאים כשהשמירה נטענת; המסך נשאר עוד 650ms לפחות אחרי זה
+const splashText = () => page.evaluate(() => document.querySelector('#splash.has-stats') && [document.getElementById('splash-islands').textContent, document.getElementById('splash-stars').textContent].join('|'));
+await page.waitForFunction(() => !!document.querySelector('#splash.has-stats'), null, { timeout: 15000 });
+const t0 = await splashText();
+await shot('01-splash');
+ok('מסך פתיחה: מספרי התקדמות', t0 === '0/16|0', t0);
 await page.waitForFunction(() => !!window.doubleTrouble, null, { timeout: 15000 });
+const splashGone = () => page.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 15000 });
+await splashGone();
 const fps = await page.evaluate(
   () => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 1000) requestAnimationFrame(f); else res(n); }; requestAnimationFrame(f); }),
 );
 console.log(`FPS בדפדפן הבדיקה (SwiftShader, לא מייצג טלפון): ${fps}`);
 await pause(500);
-await shot('01-title');
-await page.getByRole('button', { name: 'יוצאים להרפתקה' }).click();
-await pause(400);
-await shot('02-select');
-ok('16 שלבים בבחירה', (await page.locator('.stage-card').count()) === 16);
+await shot('02-map');
+ok('מפה: 16 תחנות', (await page.locator('.tm-station').count()) === 16);
+ok('מפה: הפיראטית על שלב 1', (await page.locator('[data-stage="run-2"].current .tm-pirate').count()) === 1);
+ok('מפה: 15 אפורים', (await page.locator('.tm-station.todo').count()) === 15);
+const icons = await page.locator('.tm-station').evaluateAll((els) => els.map((e) => e.dataset.icon).join(','));
+ok('מפה: אייקון לפי השלב', icons === 'beach,jungle,cave,dig,ship,lagoon,compass,cannon,harbor,volcano,compass,dig,village,skull,compass,cannon', icons);
 await page.locator('[data-stage="run-2"]').click();
 await pause(1000);
 await shot('03-play');
@@ -148,12 +158,17 @@ ok('מסך סיום', await page.getByRole('heading', { name: 'כל הכבוד!'
 ok('2 כוכבים (טעות אחת)', (await page.locator('.rstar.on').count()) === 2);
 await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
 await pause(400);
-const stars = await page.locator('[data-stage="run-2"] .stage-stars').textContent();
-ok('הכוכבים נשמרו בבחירת שלב', stars === '★★☆', stars);
-await page.reload({ waitUntil: 'networkidle' });
+await shot('08b-map-progress');
+const starsOn = () => page.locator('[data-stage="run-2"] .tm-stars .on').count();
+ok('הכוכבים נשמרו במפה', (await starsOn()) === 2, String(await starsOn()));
+ok('מפה: הפיראטית עברה לשלב 2', (await page.locator('[data-stage="run-5"].current').count()) === 1);
+await page.reload({ waitUntil: 'commit' });
+await page.waitForFunction(() => !!document.querySelector('#splash.has-stats'), null, { timeout: 15000 });
+const t1 = await splashText();
+ok('מסך פתיחה מראה התקדמות', t1 === '1/16|2', t1);
 await page.waitForFunction(() => !!window.doubleTrouble);
-await page.getByRole('button', { name: 'יוצאים להרפתקה' }).click();
-ok('הכוכבים שורדים רענון', (await page.locator('[data-stage="run-2"] .stage-stars').textContent()) === '★★☆');
+await splashGone();
+ok('הכוכבים שורדים רענון', (await starsOn()) === 2);
 
 // ── שאר הזירות: צילום ─────────────────────────────────────────────────
 for (const id of ['run-5', 'run-10', 'run-3', 'run-4']) {
@@ -231,7 +246,7 @@ await pause(400);
 ok('חפירה: 5 סבבים → מסך סיום', await page.getByRole('heading', { name: 'כל הכבוד!' }).isVisible());
 await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
 await pause(500);
-ok('חפירה: 2 כוכבים נשמרו', (await page.locator('[data-stage="dig-1"] .stage-stars').textContent()) === '★★☆');
+ok('חפירה: 2 כוכבים נשמרו', (await page.locator('[data-stage="dig-1"]').getAttribute('data-stars')) === '2');
 
 // ── בונוס תותחים ─────────────────────────────────────────────────────────
 await page.locator('[data-stage="cannon-1"]').click();

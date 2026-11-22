@@ -83,6 +83,13 @@ export const STAGES: ReadonlyArray<Stage> = [
   { id: 'cannon-2', kind: 'cannon', tables: [], learned: ALL, arena: 'הקרב הגדול', bg: 'lagoon', tint: DUSK, floor: 0x8fb0e0, rim: 0x2b4f8a, sky: 0x2f3d6b, emoji: '💣' },
 ];
 
+/**
+ * נעילה לפי התקדמות במפה: פתוחים רק השלבים שהושלמו והשלב הבא אחריהם.
+ * כבוי עד הבדיקה הסופית של אלעד (23/11). כשהוא כבוי, השלבים שעוד לא שוחקו
+ * נראים אפורים במפה, אבל אפשר ללחוץ עליהם.
+ */
+export const LOCK_BY_ORDER = false;
+
 export function stageById(id: string): Stage | undefined {
   return STAGES.find((s) => s.id === id);
 }

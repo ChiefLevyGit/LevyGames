@@ -43,6 +43,18 @@ export class Progress {
     return this.data.stars[stageId] ?? 0;
   }
 
+  /** למסך הפתיחה: כמה איים הושלמו (כוכב אחד לפחות) וכמה כוכבים בסך הכול */
+  summary(): { done: number; total: number; stars: number } {
+    let done = 0;
+    let stars = 0;
+    for (const s of STAGES) {
+      const n = this.starsFor(s.id);
+      if (n > 0) done++;
+      stars += n;
+    }
+    return { done, total: STAGES.length, stars };
+  }
+
   /** שומר רק שיפור. מחזיר true אם זה שיא חדש. */
   async record(stageId: string, stars: number): Promise<boolean> {
     if (stars <= this.starsFor(stageId)) return false;
