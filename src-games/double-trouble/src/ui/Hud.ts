@@ -38,18 +38,37 @@ export class Hud {
     this.label.textContent = text;
   }
 
+  private lastDone = -1;
+  private lastLeft = -1;
+
   setProgress(done: number, goal: number): void {
     this.count.textContent = `${done}/${goal}`;
+    // רק הנקודה שהתמלאה עכשיו מקבלת "פופ" - לא כל השורה
+    const fresh = done > this.lastDone && this.lastDone >= 0 ? done - 1 : -1;
     this.pips.replaceChildren(
-      ...Array.from({ length: goal }, (_, i) => h('span', { class: `pip${i < done ? ' on' : ''}` })),
+      ...Array.from({ length: goal }, (_, i) =>
+        h('span', { class: `pip${i < done ? ' on' : ''}${i === fresh ? ' fresh' : ''}` }),
+      ),
     );
+    this.lastDone = done;
   }
 
   setHearts(left: number, max: number): void {
     this.hearts.setAttribute('aria-label', `נשארו ${left} לבבות`);
+    const lostNow = left < this.lastLeft ? left : -1; // הלב שאבד עכשיו
     this.hearts.replaceChildren(
-      ...Array.from({ length: max }, (_, i) => h('span', { class: `heart${i < left ? '' : ' lost'}` }, i < left ? '❤️' : '🤍')),
+      ...Array.from({ length: max }, (_, i) =>
+        h('span', { class: `heart${i < left ? '' : ' lost'}${i === lostNow ? ' fresh' : ''}` }, i < left ? '❤️' : '🤍'),
+      ),
     );
+    this.lastLeft = left;
+  }
+
+  /** פופ לבועה (נכונה: קפיצה; שגויה: נענוע) */
+  bump(mood: 'right' | 'wrong'): void {
+    this.bubbleText.classList.remove('bump-right', 'bump-wrong');
+    void this.bubbleText.offsetWidth;
+    this.bubbleText.classList.add(mood === 'right' ? 'bump-right' : 'bump-wrong');
   }
 
   setEquation(text: string, mood: 'ask' | 'right' | 'wrong' = 'ask'): void {
@@ -71,8 +90,15 @@ export class Hud {
     this.bubble.style.transform = `translate(${cx}px, ${y}px) translateX(-50%)`;
   }
 
+  /** בבונוס אין דמות, ולכן גם אין בועה (השאלה מעל הרשת) */
+  private bubbleOn = true;
+  showBubble(on: boolean): void {
+    this.bubbleOn = on;
+    this.bubble.classList.toggle('hidden', !on || this.el.classList.contains('hidden'));
+  }
+
   show(on: boolean): void {
     this.el.classList.toggle('hidden', !on);
-    this.bubble.classList.toggle('hidden', !on);
+    this.bubble.classList.toggle('hidden', !on || !this.bubbleOn);
   }
 }

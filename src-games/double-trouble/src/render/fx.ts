@@ -1,6 +1,7 @@
 /**
- * אפקטים פשוטים: פרץ "מטבעות" זהב בתשובה נכונה, ענן חול בטעות.
- * מאגר קבוע של רשתות - בלי הקצאות בזמן משחק.
+ * חלקיקים. מאגר קבוע - בלי הקצאות בזמן משחק.
+ *   תשובה נכונה: מטבעות זהב מסתובבים + ניצוצות כוכב (אדיטיביים) שמתפוצצים ונעלמים
+ *   תשובה שגויה: ערפל ירוק עולה + מעט חול
  */
 import * as THREE from 'three';
 
@@ -22,7 +23,20 @@ export class Fx {
   private readonly dust = new THREE.MeshStandardMaterial({ color: 0xe9d6b0, roughness: 1, transparent: true, opacity: 0.85 });
   private readonly mist = new THREE.MeshStandardMaterial({ color: 0x6dff9c, emissive: 0x1fbf5a, emissiveIntensity: 0.8, roughness: 1, transparent: true, opacity: 0.7 });
 
+  // ניצוצות: ספרייטים של כוכב עם blending אדיטיבי (זוהר על כל רקע)
+  private readonly sparks: Array<{ s: THREE.Sprite; vel: THREE.Vector3; life: number; max: number; size: number }> = [];
+
   constructor() {
+    const star = starTexture();
+    for (let i = 0; i < 40; i++) {
+      const s = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: star, color: 0xfff1a8, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }),
+      );
+      s.visible = false;
+      s.renderOrder = 5;
+      this.root.add(s);
+      this.sparks.push({ s, vel: new THREE.Vector3(), life: 0, max: 1, size: 1 });
+    }
     const coin = new THREE.CylinderGeometry(0.22, 0.22, 0.06, 14);
     for (let i = 0; i < POOL; i++) {
       const mesh = new THREE.Mesh(coin, this.gold);
@@ -87,7 +101,38 @@ export class Fx {
     }
   }
 
+  /** פרץ ניצוצות כוכב מנקודה (תשובה נכונה, שלב הושלם) */
+  sparkle(x: number, y: number, z: number, count = 18, tint = 0xfff1a8): void {
+    let n = 0;
+    for (const p of this.sparks) {
+      if (p.life > 0) continue;
+      const a = Math.random() * Math.PI * 2;
+      const up = 0.4 + Math.random() * 0.8;
+      const r = 2.5 + Math.random() * 3;
+      p.vel.set(Math.cos(a) * r, up * 5, Math.sin(a) * r * 0.6);
+      p.s.position.set(x, y, z);
+      p.life = p.max = 0.45 + Math.random() * 0.35;
+      p.size = 0.45 + Math.random() * 0.55;
+      (p.s.material as THREE.SpriteMaterial).color.set(tint);
+      p.s.visible = true;
+      if (++n >= count) return;
+    }
+  }
+
   update(dt: number): void {
+    for (const p of this.sparks) {
+      if (p.life <= 0) continue;
+      p.life -= dt;
+      p.vel.multiplyScalar(1 - Math.min(1, dt * 3.5)); // גרר: פרץ מהיר שמאט
+      p.s.position.addScaledVector(p.vel, dt);
+      const k = Math.max(0, p.life / p.max);
+      // גדל מהר, ואז מתכווץ ודוהה
+      const grow = Math.min(1, (1 - k) * 6);
+      p.s.scale.setScalar(p.size * grow * (0.4 + 0.6 * k));
+      (p.s.material as THREE.SpriteMaterial).opacity = k;
+      (p.s.material as THREE.SpriteMaterial).rotation += dt * 4;
+      if (p.life <= 0) p.s.visible = false;
+    }
     for (const p of this.particles) {
       if (p.life <= 0) continue;
       p.life -= dt;
@@ -105,4 +150,29 @@ export class Fx {
       if (p.life <= 0) p.mesh.visible = false;
     }
   }
+}
+
+/** כוכב 4 קרניים רך על canvas */
+function starTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  const glow = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  glow.addColorStop(0, 'rgba(255,255,255,1)');
+  glow.addColorStop(0.25, 'rgba(255,255,255,0.55)');
+  glow.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = glow;
+  g.fillRect(0, 0, 64, 64);
+  g.fillStyle = '#fff';
+  g.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const r = i % 2 === 0 ? 31 : 5;
+    const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+    g.lineTo(32 + Math.cos(a) * r, 32 + Math.sin(a) * r);
+  }
+  g.closePath();
+  g.fill();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 }

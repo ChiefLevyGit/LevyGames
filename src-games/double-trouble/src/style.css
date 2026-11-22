@@ -329,12 +329,6 @@ body {
   opacity: 0.8;
 }
 
-.title-hint {
-  margin: 18px 0 0;
-  font-size: 14px;
-  opacity: 0.65;
-}
-
 .btn {
   display: block;
   width: 100%;
@@ -454,12 +448,6 @@ body {
   font-weight: 900;
 }
 
-.result-sub {
-  margin: 0 0 12px;
-  font-size: 17px;
-  line-height: 1.5;
-}
-
 .result-best {
   margin: 0 0 8px;
   font-weight: 800;
@@ -534,5 +522,719 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═════ game-feel על ה-UI ═════════════════════════════════════════════════ */
+
+/* כפתורים: מתכווצים במגע, קופצים חזרה עם overshoot בשחרור */
+.btn,
+.icon-btn,
+.stage-card {
+  transition: transform 0.09s ease-out;
+}
+
+.btn.pressed,
+.icon-btn.pressed,
+.stage-card.pressed {
+  transform: scale(0.92);
+}
+
+.btn.popped,
+.icon-btn.popped,
+.stage-card.popped {
+  animation: btn-pop 0.34s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+@keyframes btn-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* מעברי מסך: וילון רך (ראו Game.transition) */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, #1d5a7a, #0b2a3f);
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.curtain.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* שכבות-על נכנסות בעדינות */
+.overlay:not(.hidden) {
+  animation: overlay-in 0.25s ease-out;
+}
+
+@keyframes overlay-in {
+  from {
+    background-color: rgb(10 35 55 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* פתיח שלב: נופל פנימה עם קפיץ, נח, ונעלם למעלה */
+.stage-banner {
+  position: fixed;
+  inset-inline: 0;
+  top: 30%;
+  z-index: 15;
+  margin: 0 auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 30px;
+  border-radius: 24px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.stage-banner strong {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.stage-banner span {
+  font-size: 20px;
+  font-weight: 800;
+  color: #c4502a;
+}
+
+.stage-banner.show {
+  animation: banner 1.6s both;
+}
+
+@keyframes banner {
+  0% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.8);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.04);
+    animation-timing-function: ease-out;
+  }
+  28% {
+    transform: translateY(0) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+}
+
+/* HUD: הנקודה שהתמלאה עכשיו קופצת */
+.pip.fresh {
+  animation: pip-pop 0.5s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+@keyframes pip-pop {
+  0% {
+    transform: scale(0.3);
+  }
+  60% {
+    transform: scale(1.7);
+  }
+  100% {
+    transform: scale(1.15);
+  }
+}
+
+/* הלב שאבד עכשיו: נענוע + נפילה קטנה */
+.heart.fresh {
+  display: inline-block;
+  animation: heart-drop 0.6s ease-out;
+}
+
+@keyframes heart-drop {
+  0% {
+    transform: scale(1.5) rotate(0);
+  }
+  25% {
+    transform: scale(1.2) rotate(-18deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(14deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* בועת התרגיל */
+.bubble-text {
+  display: inline-block;
+}
+
+.bubble-text.bump-right {
+  animation: bump-right 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.bubble-text.bump-wrong {
+  animation: bump-wrong 0.45s ease-out;
+}
+
+@keyframes bump-right {
+  0% {
+    transform: scale(0.7);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bump-wrong {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+/* רמז גרירה בלי מילים: יד שגוררת מעגל קטן, עד התזוזה הראשונה */
+.drag-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 18%);
+  width: 120px;
+  height: 120px;
+  margin-left: -60px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.drag-hint.on {
+  opacity: 1;
+}
+
+.drag-hint::before {
+  content: '';
+  position: absolute;
+  inset: 26px;
+  border-radius: 50%;
+  border: 3px dashed rgb(255 255 255 / 0.8);
+}
+
+.drag-hint span {
+  position: absolute;
+  left: 44px;
+  top: 40px;
+  font-size: 44px;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35));
+  animation: drag-hint 1.6s ease-in-out infinite;
+}
+
+@keyframes drag-hint {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-30px, -10px);
+  }
+  50% {
+    transform: translate(0, -34px);
+  }
+  75% {
+    transform: translate(30px, -10px);
+  }
+}
+
+/* ═════ שלבי בונוס: רשת 10×10 (חפירה / תותחים) ═══════════════════════════ */
+.bonus-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: calc(var(--safe-top) + 84px) 8px calc(var(--safe-bottom) + 12px);
+  animation: overlay-in 0.3s ease-out;
+}
+
+.bonus-target {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  padding: 4px 18px;
+  box-shadow: var(--shadow);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.bonus-target[data-mood='right'] {
+  background: #d9ffe9;
+  border-color: #1f9e5f;
+  animation: bump-right 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.bonus-target[data-mood='wrong'] {
+  background: #ffe3df;
+  border-color: #d2493a;
+  animation: bump-wrong 0.45s ease-out;
+}
+
+.bonus-icon {
+  font-size: 26px;
+}
+
+.bonus-target-num {
+  font-size: clamp(34px, 10vw, 44px);
+  font-weight: 900;
+}
+
+.bonus-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.bonus-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #b8860b;
+  background: transparent;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.bonus-dot.on {
+  background: var(--gold);
+  transform: scale(1.15);
+}
+
+/* פרס שקופץ מעל הלוח כשמוצאים את כל המקומות */
+.bonus-prize {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  font-size: 72px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.35));
+}
+
+.bonus-prize.show {
+  animation: prize 0.95s ease-out both;
+}
+
+@keyframes prize {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10%) scale(0.3);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -60%) scale(1.25);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -55%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -90%) scale(0.9);
+  }
+}
+
+/* ── הרשת ── */
+.b10 {
+  position: relative;
+}
+
+.b10-frame {
+  padding: 6px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.35), inset 0 2px 0 rgb(255 255 255 / 0.2);
+}
+
+.b10-sand .b10-frame {
+  background: linear-gradient(#8a5a34, #6b4224);
+}
+
+.b10-sea .b10-frame {
+  background: linear-gradient(#1f5f86, #143f5c);
+}
+
+.b10-grid {
+  /* רוחב: 16px שוליים + מסגרת + רווחים; גובה: HUD + צי + מספר */
+  --cell: min(calc((100vw - 60px) / 11), calc((100dvh - 290px) / 11), 46px);
+  display: grid;
+  grid-template-columns: repeat(11, var(--cell));
+  grid-auto-rows: var(--cell);
+  gap: 2px;
+  padding: 4px;
+  border-radius: 11px;
+  touch-action: none;
+}
+
+.b10-sand .b10-grid {
+  background: #f1dcaa;
+}
+
+.b10-sea .b10-grid {
+  background: #a9dcea;
+}
+
+.b10-grid.shake {
+  animation: bump-wrong 0.4s ease-out;
+}
+
+.b10-head {
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: calc(var(--cell) * 0.46);
+  color: #5b3a1e;
+  background: #ffd36b;
+  border-radius: 6px;
+  transition: background 0.12s, transform 0.12s;
+}
+
+.b10-sea .b10-head {
+  background: #ffe39d;
+}
+
+.b10-corner {
+  background: transparent !important;
+  color: #8a5a34;
+}
+
+.b10-head.aim {
+  background: #ff8a3d;
+  color: #fff;
+  transform: scale(1.12);
+}
+
+.b10-cell {
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: calc(var(--cell) * 0.42);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.b10-sand .b10-cell.cover {
+  background: radial-gradient(circle at 35% 30%, #fbe6b4, #e9c98a);
+}
+
+.b10-sea .b10-cell.cover {
+  background: radial-gradient(circle at 35% 30%, #d6f2fa, #8fd0e4);
+}
+
+/* השורה והעמודה של התא שמתחת לאצבע */
+.b10-grid.aim-r1 .b10-cell[data-row='1'],
+.b10-grid.aim-c1 .b10-cell[data-col='1'],
+.b10-grid.aim-r2 .b10-cell[data-row='2'],
+.b10-grid.aim-c2 .b10-cell[data-col='2'],
+.b10-grid.aim-r3 .b10-cell[data-row='3'],
+.b10-grid.aim-c3 .b10-cell[data-col='3'],
+.b10-grid.aim-r4 .b10-cell[data-row='4'],
+.b10-grid.aim-c4 .b10-cell[data-col='4'],
+.b10-grid.aim-r5 .b10-cell[data-row='5'],
+.b10-grid.aim-c5 .b10-cell[data-col='5'],
+.b10-grid.aim-r6 .b10-cell[data-row='6'],
+.b10-grid.aim-c6 .b10-cell[data-col='6'],
+.b10-grid.aim-r7 .b10-cell[data-row='7'],
+.b10-grid.aim-c7 .b10-cell[data-col='7'],
+.b10-grid.aim-r8 .b10-cell[data-row='8'],
+.b10-grid.aim-c8 .b10-cell[data-col='8'],
+.b10-grid.aim-r9 .b10-cell[data-row='9'],
+.b10-grid.aim-c9 .b10-cell[data-col='9'],
+.b10-grid.aim-r10 .b10-cell[data-row='10'],
+.b10-grid.aim-c10 .b10-cell[data-col='10'] {
+  filter: brightness(1.08) saturate(1.3);
+  box-shadow: inset 0 0 0 2px rgb(255 138 61 / 0.55);
+}
+
+.b10-cell.aim {
+  box-shadow: inset 0 0 0 3px #ff6a00 !important;
+}
+
+.b10-cell.gold {
+  background: linear-gradient(#ffe48a, #ffc94a);
+  color: #5b3a1e;
+  box-shadow: inset 0 0 0 2px #e6a100;
+}
+
+.b10-cell.miss {
+  background: #d7cbb2;
+  color: #8c7d63;
+  font-size: calc(var(--cell) * 0.36);
+}
+
+.b10-cell.hit {
+  background: radial-gradient(circle, #ffb35c, #e2483d);
+  color: #fff;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.4);
+}
+
+.b10-cell.locked {
+  background: #6fb3cc;
+  opacity: 0.55;
+}
+
+.b10-cell:disabled {
+  cursor: default;
+}
+
+.b10-cell.dig-right {
+  animation: pip-pop 0.5s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.b10-cell.dig-wrong,
+.b10-cell.splash {
+  animation: bump-wrong 0.45s ease-out;
+}
+
+.b10-cell.boom {
+  animation: boom 0.55s ease-out;
+}
+
+@keyframes boom {
+  0% {
+    transform: scale(0.4);
+    filter: brightness(2.2);
+  }
+  50% {
+    transform: scale(1.45);
+  }
+  100% {
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+/* ── זכוכית מגדלת ── */
+.b10-lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px 6px;
+  border-radius: 20px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.1s;
+  z-index: 5;
+}
+
+.b10-lens.on {
+  opacity: 1;
+}
+
+.b10-lens::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  border-right: 4px solid var(--ink);
+  border-bottom: 4px solid var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.b10-lens-cell {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 28px;
+  background: radial-gradient(circle at 35% 30%, #fbe6b4, #e9c98a);
+}
+
+.b10-sea .b10-lens-cell.cover {
+  background: radial-gradient(circle at 35% 30%, #d6f2fa, #8fd0e4);
+}
+
+.b10-lens-cell.gold {
+  background: linear-gradient(#ffe48a, #ffc94a);
+}
+
+.b10-lens-cell.miss {
+  background: #d7cbb2;
+  color: #8c7d63;
+}
+
+.b10-lens-cell.hit {
+  background: radial-gradient(circle, #ffb35c, #e2483d);
+  color: #fff;
+}
+
+.b10-lens-cell.locked {
+  background: #6fb3cc;
+}
+
+.b10-lens-label {
+  font-size: 22px;
+  font-weight: 900;
+  color: #c4502a;
+}
+
+.b10-spark {
+  position: absolute;
+  pointer-events: none;
+  font-size: 20px;
+  text-shadow: 0 0 8px #fff3a0;
+  transform: translate(-50%, -50%);
+  animation: b10-spark 0.65s ease-out forwards;
+  z-index: 6;
+}
+
+@keyframes b10-spark {
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* ── צי האויב ── */
+.enemy-fleet {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.enemy-ship {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: transform 0.6s ease-in, opacity 0.6s ease-in;
+}
+
+.enemy-ship img {
+  height: 52px;
+  /* "אויב": גוון כהה-אדמדם, כדי שלא ייראה כמו הספינה שלנו */
+  filter: sepia(0.4) hue-rotate(-30deg) saturate(1.6) brightness(0.7) drop-shadow(0 3px 3px rgb(0 0 0 / 0.3));
+  animation: enemy-bob 2.4s ease-in-out infinite;
+}
+
+.enemy-ship:nth-child(2) img {
+  animation-delay: -0.8s;
+}
+
+.enemy-ship:nth-child(3) img {
+  animation-delay: -1.6s;
+  height: 40px;
+}
+
+@keyframes enemy-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+
+.enemy-ship.sunk {
+  transform: translateY(14px) rotate(18deg);
+  opacity: 0.25;
+}
+
+.enemy-segs {
+  display: flex;
+  gap: 3px;
+}
+
+.enemy-seg {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #fff;
+  border: 2px solid #5b3a1e;
+}
+
+.enemy-seg.burning {
+  background: radial-gradient(circle, #ffd23f, #e2483d);
+  border-color: #b3261e;
+  animation: pip-pop 0.5s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+/* כדור תותח: מעוף בקשת מתחתית המסך אל התא */
+.cannonball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #777, #111);
+  pointer-events: none;
+  z-index: 6;
+  animation-name: cannonball;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes cannonball {
+  0% {
+    transform: translate(var(--x0), var(--y0)) scale(1.4);
+  }
+  50% {
+    transform: translate(calc((var(--x0) + var(--x1)) / 2), calc(min(var(--y0), var(--y1)) - 120px)) scale(1.1);
+  }
+  100% {
+    transform: translate(var(--x1), var(--y1)) scale(0.8);
   }
 }

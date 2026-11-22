@@ -50,7 +50,7 @@ await shot('01-title');
 await page.getByRole('button', { name: 'יוצאים להרפתקה' }).click();
 await pause(400);
 await shot('02-select');
-ok('5 שלבים בבחירה', (await page.locator('.stage-card').count()) === 5);
+ok('16 שלבים בבחירה', (await page.locator('.stage-card').count()) === 16);
 await page.locator('[data-stage="run-2"]').click();
 await pause(1000);
 await shot('03-play');
@@ -163,6 +163,103 @@ for (const id of ['run-5', 'run-10', 'run-3', 'run-4']) {
   await page.getByRole('button', { name: 'חזרה לבחירת שלב' }).click();
   await pause(300);
 }
+
+// ── שלב מעורב: התרגילים מכמה לוחות ───────────────────────────────────────
+await page.locator('[data-stage="mix-1"]').click();
+await page.waitForFunction(() => window.doubleTrouble.mode() === 'play', null, { timeout: 10000 });
+const mixTables = new Set();
+for (let i = 0; i < 5; i++) {
+  const ex = (await dt('snapshot')).exercise;
+  mixTables.add(ex.table);
+  await stepOn(async () => (await dt('snapshot')).exercise.answer);
+  await settle();
+}
+ok('מעורב: מסך סיום', await page.getByRole('heading', { name: 'כל הכבוד!' }).isVisible());
+ok('מעורב: התרגילים מהלוחות של השלב', [...mixTables].every((t) => [2, 3, 4, 5, 10].includes(t)), [...mixTables].join(','));
+await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
+await pause(500);
+
+// ── בונוסים: עזרים ───────────────────────────────────────────────────────
+const bonusSettle = () =>
+  page.waitForFunction(() => ['bonus', 'modal'].includes(window.doubleTrouble.mode()), null, { timeout: 20000 });
+/** בחירה אמיתית דרך הזכוכית המגדלת: נגיעה בתא אחר, גרירה לתא היעד, שחרור */
+async function dragPick(row, col) {
+  const box = async (r, c) => page.locator(`.b10-cell[data-row="${r}"][data-col="${c}"]`).boundingBox();
+  const from = await box(row === 1 ? 2 : row - 1, col);
+  const to = await box(row, col);
+  const fx = from.x + from.width / 2, fy = from.y + from.height / 2;
+  const tx = to.x + to.width / 2, ty = to.y + to.height / 2;
+  await touch('touchStart', fx, fy);
+  for (let i = 1; i <= 5; i++) { await touch('touchMove', fx + ((tx - fx) * i) / 5, fy + ((ty - fy) * i) / 5); await pause(20); }
+  await pause(120);
+  const lens = await page.evaluate(() => {
+    const l = document.querySelector('.b10-lens');
+    return { on: l?.classList.contains('on'), label: l?.querySelector('.b10-lens-label')?.textContent };
+  });
+  await shot(`bonus-lens-${row}x${col}`);
+  await touch('touchEnd', 0, 0);
+  return lens;
+}
+const wrongCellFor = (target, isOpen) => {
+  for (let r = 1; r <= 10; r++) for (let c = 1; c <= 10; c++) if (r * c !== target && !isOpen(r, c)) return { r, c };
+};
+
+// ── בונוס חפירה ──────────────────────────────────────────────────────────
+await page.locator('[data-stage="dig-1"]').click();
+await page.waitForFunction(() => window.doubleTrouble.mode() === 'bonus', null, { timeout: 10000 });
+await pause(600);
+await shot('20-dig');
+ok('חפירה: רשת 10×10', (await page.locator('.b10-cell').count()) === 100);
+let b = await dt('bonus');
+const w = wrongCellFor(b.target, () => false);
+const lens = await dragPick(w.r, w.c);
+ok('זכוכית מגדלת: מופיעה ומראה קואורדינטות', lens.on && lens.label === `${w.r} × ${w.c}`, JSON.stringify(lens));
+await bonusSettle();
+b = await dt('bonus');
+ok('חפירה: טעות דרך גרירה אמיתית נקלטה', b.mistakes === 1 && b.misses.length === 1);
+ok('חפירה: תא שגוי מראה את המכפלה האמיתית', (await page.locator(`.b10-cell[data-row="${w.r}"][data-col="${w.c}"]`).textContent()) === String(w.r * w.c));
+for (let round = 0; round < 5; round++) {
+  b = await dt('bonus');
+  for (const cell of b.need) {
+    await page.waitForFunction(() => window.doubleTrouble.mode() === 'bonus', null, { timeout: 20000 });
+    await dt('pickCell', cell.row, cell.col);
+    if (round === 1) { await pause(150); await shot(`21-dig-found-${cell.row}x${cell.col}`); }
+  }
+  await bonusSettle();
+}
+await pause(400);
+ok('חפירה: 5 סבבים → מסך סיום', await page.getByRole('heading', { name: 'כל הכבוד!' }).isVisible());
+await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
+await pause(500);
+ok('חפירה: 2 כוכבים נשמרו', (await page.locator('[data-stage="dig-1"] .stage-stars').textContent()) === '★★☆');
+
+// ── בונוס תותחים ─────────────────────────────────────────────────────────
+await page.locator('[data-stage="cannon-1"]').click();
+await page.waitForFunction(() => window.doubleTrouble.mode() === 'bonus', null, { timeout: 10000 });
+await pause(600);
+await shot('22-cannon');
+ok('תותחים: צי של 3 ספינות', (await page.locator('.enemy-ship').count()) === 3);
+b = await dt('bonus');
+const cw = wrongCellFor(b.target, () => false);
+await dragPick(cw.r, cw.c);
+await pause(200);
+await shot('23-cannon-miss');
+await bonusSettle();
+ok('תותחים: החטאה נקלטה ולב ירד', (await dt('bonus')).mistakes === 1);
+for (let i = 0; i < 5; i++) {
+  b = await dt('bonus');
+  const cells = [];
+  for (let r = 1; r <= 10; r++) if (b.target % r === 0 && b.target / r <= 10) cells.push({ r, c: b.target / r });
+  const pick = cells[cells.length - 1]; // לפעמים ההפוך - גם הוא פוגע
+  await dt('pickCell', pick.r, pick.c);
+  if (i === 2) { await pause(560); await shot('24-cannon-hit'); }
+  await bonusSettle();
+}
+await pause(400);
+ok('תותחים: 5 פגיעות → מסך סיום', await page.getByRole('heading', { name: 'כל הכבוד!' }).isVisible());
+ok('תותחים: הצי טבע', (await page.locator('.enemy-ship.sunk').count()) === 3);
+await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
+await pause(500);
 
 const hScroll = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
 ok('בלי גלילה אופקית', !hScroll);

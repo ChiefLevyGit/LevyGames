@@ -46,8 +46,8 @@ export class Stage3D {
     // Neutral ולא ACES: ACES מוריד רוויה ומשנה את הצבעים של הרקעים המצוירים
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 1;
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // הדמות והתיבות הם ספרייטים עם צל עגול משלהם - אין צורך במפת צללים (חוסך GPU בטלפון)
+    this.renderer.shadowMap.enabled = false;
     this.renderer.domElement.className = 'stage-canvas';
     host.appendChild(this.renderer.domElement);
 
@@ -147,6 +147,8 @@ export class Stage3D {
       this.paintMat.map = tex;
       this.paintMat.needsUpdate = true;
     }
+    // גוון (שקיעה/ערב) כשאותו רקע משמש כמה שלבים
+    this.paintMat.color.set(stage.tint ?? 0xffffff);
     // הרקעים המצוירים כוללים שוליים משלהם (צמחייה, סלעים, דופן ספינה)
     this.edges.visible = !tex;
     this.rimMat.color.set(stage.rim);
@@ -155,6 +157,9 @@ export class Stage3D {
   }
 
   resize(): void {
+    // fitCamera מחשב מיקום מאפס - מבטלים קודם את הזזת הרעידה
+    this.camera.position.sub(this.shakeOffset);
+    this.shakeOffset.set(0, 0, 0);
     const el = this.renderer.domElement.parentElement;
     const w = el?.clientWidth || window.innerWidth;
     const h = el?.clientHeight || window.innerHeight;
@@ -260,7 +265,32 @@ export class Stage3D {
     return { x: ((v.x + 1) / 2) * el.clientWidth, y: ((1 - v.y) / 2) * el.clientHeight };
   }
 
-  render(): void {
+  // ── רעידת מצלמה (game-feel): trauma דועך, רעידה = trauma², סכום סינוסים ──
+  private trauma = 0;
+  private shakeT = 0;
+  private readonly shakeOffset = new THREE.Vector3();
+  /** 0 כשהמשתמשת ביקשה צמצום תנועה במערכת */
+  private readonly shakeStrength =
+    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
+
+  /** מוסיף trauma (לא מאפס). קטן: 0.1-0.2, בינוני: 0.3-0.5 */
+  shake(amount: number): void {
+    this.trauma = Math.min(1, this.trauma + amount);
+  }
+
+  /** dt אמיתי - הרעידה דועכת גם אם המשחק בהשהיה */
+  render(realDt = 0): void {
+    this.camera.position.sub(this.shakeOffset);
+    this.shakeOffset.set(0, 0, 0);
+    if (this.trauma > 0) {
+      this.trauma = Math.max(0, this.trauma - 1.6 * realDt);
+      this.shakeT += realDt * 30;
+      const s = this.trauma * this.trauma * this.shakeStrength;
+      // הזזה במישור המסך (ימינה/למעלה של המצלמה), לא שינוי זווית - המיקומים נשארים
+      this.shakeOffset.set(0.35 * s * Math.sin(this.shakeT * 1.7), 0.22 * s * Math.sin(this.shakeT * 2.3), 0);
+      this.shakeOffset.applyQuaternion(this.camera.quaternion);
+      this.camera.position.add(this.shakeOffset);
+    }
     this.renderer.render(this.scene, this.camera);
   }
 }
