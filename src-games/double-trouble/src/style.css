@@ -6,6 +6,29 @@
   --coral: #ff7a6b;
   --mint: #3fcf8e;
   --shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+  /* מערכת העיצוב של Double Trouble (Claude Design): עץ, קלף, זהב.
+     זהב שמור לתגמול - לא לטקסט. על עץ הטקסט שמנת. */
+  --wood-900: #3b2312;
+  --wood-700: #6b3f1d;
+  --wood-600: #8a5628;
+  --wood-300: #c99a5c;
+  --parchment-100: #fbf0d4;
+  --parchment-300: #f1dca8;
+  --parchment-500: #d8b47a;
+  --dt-ink: #3d2a17;
+  --dt-ink-muted: #7a5c3a;
+  --cream: #fff6e0;
+  --gold-300: #ffd66b;
+  --gold-500: #f5b02e;
+  --gold-700: #c7800f;
+  --palm-500: #3f9d3a;
+  --palm-700: #2a6f2a;
+  --coral-500: #e8694a;
+  --ruby: #d93c4e;
+  --shadow-press: 0 4px 0 var(--wood-900);
+  --shadow-pressed: 0 1px 0 var(--wood-900);
+  --shadow-card: 0 8px 18px rgba(59, 35, 18, 0.32);
+  --shadow-coin: 0 3px 6px rgba(59, 35, 18, 0.35);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   font-family: 'Rubik', system-ui, sans-serif;
@@ -100,13 +123,13 @@ body {
   position: absolute;
   inset-inline: 0;
   top: 0;
-  padding: calc(var(--safe-top) + 10px) 12px 10px;
+  padding: calc(var(--safe-top) + 10px) 12px 14px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 8px;
   pointer-events: none;
-  background: linear-gradient(rgb(15 59 87 / 0.55), transparent);
+  background: linear-gradient(rgba(59, 35, 18, 0.5), transparent);
   transition: opacity 0.25s;
 }
 
@@ -131,12 +154,14 @@ body {
 }
 
 .hud-label {
-  background: var(--paper);
-  padding: 8px 14px;
+  background: var(--parchment-300);
+  border: 3px solid var(--parchment-500);
+  color: var(--dt-ink);
+  padding: 6px 14px;
   border-radius: 999px;
   font-weight: 800;
   font-size: 15px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-card);
   white-space: nowrap;
 }
 
@@ -144,11 +169,15 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: rgb(255 255 255 / 0.9);
-  padding: 5px 10px;
+  background: var(--parchment-300);
+  border: 2px solid var(--parchment-500);
+  color: var(--dt-ink);
+  padding: 4px 10px;
   border-radius: 999px;
   font-weight: 800;
   font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-coin);
 }
 
 .hud-pips {
@@ -157,29 +186,40 @@ body {
 }
 
 .pip {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: #d6dde8;
+  background: var(--parchment-500);
   transition: background 0.25s, transform 0.25s;
 }
 
 .pip.on {
-  background: var(--gold);
+  background: var(--gold-500);
   transform: scale(1.15);
-  box-shadow: 0 0 0 2px #e6a100 inset;
+  box-shadow: 0 0 0 2px var(--gold-700) inset;
 }
 
 .hud-hearts {
   display: flex;
-  gap: 2px;
-  font-size: 20px;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25));
+  gap: 3px;
+  filter: drop-shadow(0 2px 2px rgba(59, 35, 18, 0.4));
 }
 
+.heart {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+}
+
+.heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* לב שאבד לא נעלם: נהיה עץ בהיר */
 .heart.lost {
   animation: heart-lost 0.5s ease-out;
-  opacity: 0.75;
 }
 
 @keyframes heart-lost {
@@ -191,17 +231,22 @@ body {
   }
 }
 
+/* אייקון עגול בטבעת עץ (מערכת העיצוב) */
 .icon-btn {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  border: none;
-  background: var(--paper);
-  font-size: 22px;
-  box-shadow: var(--shadow);
+  border: 4px solid var(--wood-700);
+  background: radial-gradient(circle at 35% 30%, var(--wood-300) 0 12%, var(--wood-600) 45%, var(--wood-700) 100%);
+  font-size: 21px;
+  line-height: 1;
+  box-shadow: var(--shadow-coin);
   cursor: pointer;
   font-family: inherit;
-  color: var(--ink);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  padding: 0;
 }
 
 .icon-btn:active {
@@ -214,13 +259,15 @@ body {
   left: 0;
   top: 0;
   pointer-events: none;
-  background: var(--paper);
+  background: var(--parchment-300);
+  color: var(--dt-ink);
   border-radius: 18px;
   padding: 8px 16px;
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(24px, 7.5vw, 34px);
-  box-shadow: var(--shadow);
-  border: 3px solid var(--ink);
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-card);
+  border: 3px solid var(--wood-700);
   white-space: nowrap;
   will-change: transform;
   transition: background 0.2s, border-color 0.2s;
@@ -255,13 +302,14 @@ body {
 }
 
 .bubble[data-mood='right'] {
-  background: #d9ffe9;
-  border-color: #1f9e5f;
+  background: #e3f3d6;
+  border-color: var(--palm-500);
 }
 
+/* ניסיון חוזר: אלמוג חם, לא אדום */
 .bubble[data-mood='wrong'] {
-  background: #ffe3df;
-  border-color: #d2493a;
+  background: #fbe0d4;
+  border-color: var(--coral-500);
 }
 
 .hidden {
@@ -277,7 +325,7 @@ body {
   display: grid;
   place-items: center;
   padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 16px);
-  background: rgb(10 35 55 / 0.45);
+  background: rgba(59, 35, 18, 0.4);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
   overflow-y: auto;
@@ -288,11 +336,13 @@ body {
 }
 
 .result-card {
-  width: min(100%, 420px);
-  background: var(--paper);
+  width: min(100%, 400px);
+  background: var(--parchment-300);
+  border: 3px solid var(--parchment-500);
+  color: var(--dt-ink);
   border-radius: 28px;
-  padding: 28px 22px;
-  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+  padding: 24px 24px 22px;
+  box-shadow: var(--shadow-card), 0 20px 50px rgba(0, 0, 0, 0.3);
   text-align: center;
   animation: card-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
@@ -304,42 +354,46 @@ body {
   }
 }
 
+/* כפתור עץ: קצה קשה מתחת, נלחץ למטה */
 .btn {
   display: block;
   width: 100%;
   min-height: 56px;
-  margin-top: 10px;
-  border: none;
-  border-radius: 18px;
+  margin-top: 12px;
+  border: 3px solid var(--wood-700);
+  border-radius: 22px;
   font-family: inherit;
-  font-size: 20px;
-  font-weight: 800;
-  background: #e9eef6;
-  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  background: var(--parchment-100);
+  color: var(--dt-ink);
   cursor: pointer;
-  box-shadow: 0 4px 0 #c7d0dd;
+  box-shadow: var(--shadow-press);
   transition: transform 0.08s;
 }
 
 .btn:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #c7d0dd;
+  box-shadow: var(--shadow-pressed);
 }
 
 .btn-primary {
-  background: var(--gold);
-  box-shadow: 0 5px 0 #d99a00;
+  background: var(--wood-600);
+  color: var(--cream);
 }
 
 .btn-primary:active {
-  box-shadow: 0 2px 0 #d99a00;
+  box-shadow: var(--shadow-pressed);
 }
 
 .btn-ghost {
   background: transparent;
+  border-color: transparent;
   box-shadow: none;
+  color: var(--dt-ink-muted);
   text-decoration: underline;
-  font-size: 17px;
+  font-size: 18px;
+  font-weight: 600;
   min-height: 44px;
 }
 
@@ -493,7 +547,7 @@ body {
   display: block;
 }
 
-/* עוד לא שוחק: אפור ושקוף למחצה (לחיץ כל עוד LOCK_BY_ORDER כבוי) */
+/* עוד לא שוחק: אפור ושקוף למחצה. נעול (disabled) כש-LOCK_BY_ORDER דולק */
 .tm-station.todo .tm-obj {
   filter: grayscale(1) contrast(0.85);
   opacity: 0.42;
@@ -571,21 +625,40 @@ body {
   }
 }
 
-.result-emoji {
-  font-size: 64px;
-  line-height: 1;
+/* תמונה מהמשחק במקום אמוג'י: תיבת הזהב הפתוחה / הפיראטית */
+.result-art {
+  display: block;
+  height: 112px;
+  width: auto;
+  margin: -6px auto 2px;
+  filter: drop-shadow(0 6px 6px rgba(59, 35, 18, 0.3));
+  animation: art-in 0.5s 0.05s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.result-art-pirate {
+  height: 150px;
+  margin-top: -12px;
+}
+
+@keyframes art-in {
+  from {
+    transform: translateY(14px) scale(0.6);
+    opacity: 0;
+  }
 }
 
 .result-card h2 {
-  margin: 8px 0;
-  font-size: 30px;
-  font-weight: 900;
+  margin: 6px 0;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 800;
 }
 
 .result-best {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-weight: 800;
-  color: #c4502a;
+  font-size: 18px;
+  color: var(--palm-700);
 }
 
 .result-stars {
@@ -597,15 +670,27 @@ body {
 }
 
 .rstar {
-  font-size: 54px;
-  color: #d6dde8;
+  width: 58px;
+  height: 58px;
   animation: star-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
   animation-delay: calc(var(--i) * 0.18s + 0.15s);
 }
 
-.rstar.on {
-  color: var(--gold);
-  text-shadow: 0 3px 0 #d99a00;
+.rstar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 0 var(--wood-900));
+}
+
+.rstar path {
+  fill: var(--parchment-500);
+  stroke: var(--wood-700);
+}
+
+.rstar.on path {
+  fill: var(--gold-300);
+  stroke: var(--gold-700);
 }
 
 @keyframes star-pop {
@@ -731,23 +816,24 @@ body {
   align-items: center;
   gap: 2px;
   padding: 14px 30px;
-  border-radius: 24px;
-  background: var(--paper);
-  border: 4px solid var(--ink);
-  box-shadow: 0 14px 40px rgb(0 0 0 / 0.35);
+  border-radius: 28px;
+  background: var(--parchment-300);
+  color: var(--dt-ink);
+  border: 4px solid var(--wood-700);
+  box-shadow: var(--shadow-card), 0 14px 40px rgb(0 0 0 / 0.3);
   pointer-events: none;
   opacity: 0;
 }
 
 .stage-banner strong {
-  font-size: 30px;
-  font-weight: 900;
+  font-size: 32px;
+  font-weight: 800;
 }
 
 .stage-banner span {
   font-size: 20px;
-  font-weight: 800;
-  color: #c4502a;
+  font-weight: 700;
+  color: var(--wood-700);
 }
 
 .stage-banner.show {
@@ -927,23 +1013,24 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--paper);
-  border: 4px solid var(--ink);
-  border-radius: 20px;
+  background: var(--parchment-300);
+  color: var(--dt-ink);
+  border: 4px solid var(--wood-700);
+  border-radius: 22px;
   padding: 4px 18px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-card);
   transition: background 0.2s, border-color 0.2s;
 }
 
 .bonus-target[data-mood='right'] {
-  background: #d9ffe9;
-  border-color: #1f9e5f;
+  background: #e3f3d6;
+  border-color: var(--palm-500);
   animation: bump-right 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
 }
 
 .bonus-target[data-mood='wrong'] {
-  background: #ffe3df;
-  border-color: #d2493a;
+  background: #fbe0d4;
+  border-color: var(--coral-500);
   animation: bump-wrong 0.45s ease-out;
 }
 
@@ -953,7 +1040,8 @@ body {
 
 .bonus-target-num {
   font-size: clamp(34px, 10vw, 44px);
-  font-weight: 900;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 .bonus-dots {
@@ -1381,7 +1469,4 @@ body {
   z-index: 5;
   top: calc(var(--safe-top) + 12px);
   inset-inline-end: 12px;
-  background: #f1dca8;
-  border: 3px solid #6b3f1d;
-  box-shadow: 0 3px 6px rgba(59, 35, 18, 0.35);
 }

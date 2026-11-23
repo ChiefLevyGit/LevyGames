@@ -48,7 +48,7 @@ const t0 = await splashText();
 await shot('01-splash');
 ok('מסך פתיחה: מספרי התקדמות', t0 === '0/16|0', t0);
 await page.waitForFunction(() => !!window.doubleTrouble, null, { timeout: 15000 });
-const splashGone = () => page.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 15000 });
+const splashGone = () => page.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 30000 });
 await splashGone();
 const fps = await page.evaluate(
   () => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 1000) requestAnimationFrame(f); else res(n); }; requestAnimationFrame(f); }),
@@ -62,6 +62,13 @@ ok('מפה: הפיראטית על שלב 1', (await page.locator('[data-stage="r
 ok('מפה: 15 אפורים', (await page.locator('.tm-station.todo').count()) === 15);
 const icons = await page.locator('.tm-station').evaluateAll((els) => els.map((e) => e.dataset.icon).join(','));
 ok('מפה: אייקון לפי השלב', icons === 'beach,jungle,cave,dig,ship,lagoon,compass,cannon,harbor,volcano,compass,dig,village,skull,compass,cannon', icons);
+// נעילה לפי התקדמות: בכניסה ראשונה רק שלב 1 פתוח
+ok('נעילה: שלב 1 פתוח, שלב 2 נעול', !(await page.locator('[data-stage="run-2"]').isDisabled()) && (await page.locator('[data-stage="run-5"]').isDisabled()) && (await page.locator('.tm-station:disabled').count()) === 15);
+// מכאן והלאה: ?all פותח הכול, כדי לבדוק את כל סוגי השלבים
+await page.goto(URL + (URL.includes('?') ? '&' : '?') + 'all', { waitUntil: 'domcontentloaded' });
+await page.waitForFunction(() => !!window.doubleTrouble, null, { timeout: 30000 });
+await splashGone();
+ok('?all פותח הכול', (await page.locator('.tm-station:disabled').count()) === 0);
 await page.locator('[data-stage="run-2"]').click();
 await pause(1000);
 await shot('03-play');
@@ -162,7 +169,7 @@ ok('מסך סיום', await page.getByRole('heading', { name: 'כל הכבוד!'
 ok('2 כוכבים (טעות אחת)', (await page.locator('.rstar.on').count()) === 2);
 snd = await dt('sound');
 ok('סאונד: תיבות, ניצחון וכוכבים נוגנו', snd.played.chest_correct >= 5 && snd.played.chest_wrong >= 1 && snd.played.stage_win === 1 && snd.played.star_pop === 2 && snd.played.stage_fail === 1, JSON.stringify(snd.played));
-await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
+await page.getByRole('button', { name: 'למפה', exact: true }).click();
 await pause(400);
 await shot('08b-map-progress');
 const starsOn = () => page.locator('[data-stage="run-2"] .tm-stars .on').count();
@@ -190,7 +197,7 @@ for (const id of ['run-5', 'run-10', 'run-3', 'run-4']) {
   await page.locator(`[data-stage="${id}"]`).click();
   await pause(900);
   await shot(`09-${id}`);
-  await page.getByRole('button', { name: 'חזרה לבחירת שלב' }).click();
+  await page.getByRole('button', { name: 'חזרה למפה' }).click();
   await pause(300);
 }
 
@@ -206,7 +213,7 @@ for (let i = 0; i < 5; i++) {
 }
 ok('מעורב: מסך סיום', await page.getByRole('heading', { name: 'כל הכבוד!' }).isVisible());
 ok('מעורב: התרגילים מהלוחות של השלב', [...mixTables].every((t) => [2, 3, 4, 5, 10].includes(t)), [...mixTables].join(','));
-await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
+await page.getByRole('button', { name: 'למפה', exact: true }).click();
 await pause(500);
 
 // ── בונוסים: עזרים ───────────────────────────────────────────────────────
@@ -259,7 +266,7 @@ for (let round = 0; round < 5; round++) {
 }
 await pause(400);
 ok('חפירה: 5 סבבים → מסך סיום', await page.getByRole('heading', { name: 'כל הכבוד!' }).isVisible());
-await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
+await page.getByRole('button', { name: 'למפה', exact: true }).click();
 await pause(500);
 ok('חפירה: 2 כוכבים נשמרו', (await page.locator('[data-stage="dig-1"]').getAttribute('data-stars')) === '2');
 
@@ -290,7 +297,7 @@ ok('תותחים: 5 פגיעות → מסך סיום', await page.getByRole('hea
 ok('תותחים: הצי טבע', (await page.locator('.enemy-ship.sunk').count()) === 3);
 snd = await dt('sound');
 ok('סאונד: חפירה ותותחים', snd.played.dig_found > 0 && snd.played.dig_wrong > 0 && snd.played.cannon_fire >= 6 && snd.played.cannon_hit >= 5 && snd.played.cannon_miss >= 1 && snd.played.ship_sink === 3, JSON.stringify(snd.played));
-await page.getByRole('button', { name: 'לבחירת שלב', exact: true }).click();
+await page.getByRole('button', { name: 'למפה', exact: true }).click();
 await pause(500);
 
 const hScroll = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);

@@ -6,6 +6,20 @@ import { h } from './dom.ts';
 import type { Stage } from '../game/stages.ts';
 import { treasureMap } from './TreasureMap.ts';
 import { sound } from '../audio/sound.ts';
+import chestOpen from '../assets/sprites/chest-gold-open.webp';
+import pirateStand from '../assets/sprites/pirate-stand.webp';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function starSvg(): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 32 32');
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', 'M16 3l3.9 8.3 9.1 1.1-6.7 6.2 1.8 9L16 22.4 7.9 27.6l1.8-9L3 12.4l9.1-1.1z');
+  path.setAttribute('stroke-width', '2');
+  path.setAttribute('stroke-linejoin', 'round');
+  svg.append(path);
+  return svg;
+}
 
 export class Screens {
   readonly el: HTMLElement;
@@ -41,17 +55,17 @@ export class Screens {
       h(
         'section',
         { class: 'result-card' },
-        h('div', { class: 'result-emoji', 'aria-hidden': 'true' }, '🏆'),
+        h('img', { class: 'result-art', src: chestOpen, alt: '', draggable: 'false' }),
         h('h2', {}, 'כל הכבוד!'),
         h(
           'div',
           { class: 'result-stars', 'aria-label': `${stars} כוכבים` },
-          ...[0, 1, 2].map((i) => h('span', { class: `rstar${i < stars ? ' on' : ''}`, style: `--i:${i}` }, '★')),
+          ...[0, 1, 2].map((i) => h('span', { class: `rstar${i < stars ? ' on' : ''}`, style: `--i:${i}` }, starSvg())),
         ),
         newBest ? h('p', { class: 'result-best' }, 'שיא חדש!') : null,
         hasNext ? h('button', { class: 'btn btn-primary', type: 'button', onclick: onNext }, 'לשלב הבא') : null,
         h('button', { class: 'btn', type: 'button', onclick: onAgain }, 'עוד פעם'),
-        h('button', { class: 'btn btn-ghost', type: 'button', onclick: onMenu }, 'לבחירת שלב'),
+        h('button', { class: 'btn btn-ghost', type: 'button', onclick: onMenu }, 'למפה'),
       ),
       'result',
     );
@@ -63,10 +77,10 @@ export class Screens {
       h(
         'section',
         { class: 'result-card' },
-        h('div', { class: 'result-emoji', 'aria-hidden': 'true' }, '🦜'),
+        h('img', { class: 'result-art result-art-pirate', src: pirateStand, alt: '', draggable: 'false' }),
         h('h2', {}, 'אופס! ננסה שוב'),
         h('button', { class: 'btn btn-primary', type: 'button', onclick: onRetry }, 'מתחילים מחדש'),
-        h('button', { class: 'btn btn-ghost', type: 'button', onclick: onMenu }, 'לבחירת שלב'),
+        h('button', { class: 'btn btn-ghost', type: 'button', onclick: onMenu }, 'למפה'),
       ),
       'result',
     );

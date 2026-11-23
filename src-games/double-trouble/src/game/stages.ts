@@ -85,10 +85,12 @@ export const STAGES: ReadonlyArray<Stage> = [
 
 /**
  * נעילה לפי התקדמות במפה: פתוחים רק השלבים שהושלמו והשלב הבא אחריהם.
- * כבוי עד הבדיקה הסופית של אלעד (23/11). כשהוא כבוי, השלבים שעוד לא שוחקו
- * נראים אפורים במפה, אבל אפשר ללחוץ עליהם.
+ * הודלק אחרי הבדיקה הסופית של אלעד (23/11).
+ * `?all` בכתובת פותח הכול - לבדיקות (smoke) ולהורים.
  */
-export const LOCK_BY_ORDER = false;
+// הקובץ נטען גם ב-Node (validate-exercises), ושם אין location
+const search = (globalThis as { location?: { search: string } }).location?.search ?? '';
+export const LOCK_BY_ORDER = !new URLSearchParams(search).has('all');
 
 export function stageById(id: string): Stage | undefined {
   return STAGES.find((s) => s.id === id);

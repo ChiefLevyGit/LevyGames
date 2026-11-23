@@ -5,6 +5,21 @@
 import { h } from './dom.ts';
 import { sound } from '../audio/sound.ts';
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+/** לב: אודם כשמלא, עץ בהיר כשאבד (מערכת העיצוב - לב שאבד לא נעלם) */
+function heartSvg(full: boolean): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', 'M12 21s-7.5-4.6-9.6-9.2C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.3C19.5 16.4 12 21 12 21z');
+  path.setAttribute('fill', full ? '#d93c4e' : '#c99a5c');
+  path.setAttribute('stroke', full ? '#3b2312' : '#6b3f1d');
+  path.setAttribute('stroke-width', '1.6');
+  path.setAttribute('stroke-linejoin', 'round');
+  svg.append(path);
+  return svg;
+}
+
 export class Hud {
   readonly el: HTMLElement;
   private readonly label: HTMLElement;
@@ -28,7 +43,7 @@ export class Hud {
         'div',
         { class: 'hud-side hud-end' },
         sound.button(),
-        h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה לבחירת שלב', onclick: onHome }, '🏠'),
+        h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה למפה', onclick: onHome }, '🏠'),
       ),
     );
 
@@ -60,7 +75,7 @@ export class Hud {
     const lostNow = left < this.lastLeft ? left : -1; // הלב שאבד עכשיו
     this.hearts.replaceChildren(
       ...Array.from({ length: max }, (_, i) =>
-        h('span', { class: `heart${i < left ? '' : ' lost'}${i === lostNow ? ' fresh' : ''}` }, i < left ? '❤️' : '🤍'),
+        h('span', { class: `heart${i < left ? '' : ' lost'}${i === lostNow ? ' fresh' : ''}` }, heartSvg(i < left)),
       ),
     );
     this.lastLeft = left;
