@@ -59,6 +59,12 @@ const TUNING = {
   cannon_hit: { duration_seconds: 1.2, prompt_influence: 0.6 },
   cannon_miss: { duration_seconds: 1.0, prompt_influence: 0.6 },
   ship_sink: { duration_seconds: 2.0, prompt_influence: 0.6 },
+  // Beat Trouble (src-games/beat-trouble/art-src/sounds.txt). ui_tap/stage_start/stage_win/stage_fail/star_pop משותפים למעלה
+  boom_right: { duration_seconds: 1.6, prompt_influence: 0.6 },
+  boom_wrong: { duration_seconds: 1.2, prompt_influence: 0.6 },
+  pair_found: { duration_seconds: 1.0, prompt_influence: 0.6 },
+  pair_wrong: { duration_seconds: 0.6, prompt_influence: 0.7 },
+  hop: { duration_seconds: 0.5, prompt_influence: 0.7 },
 };
 const DEFAULT_TUNING = { duration_seconds: 2.0, prompt_influence: 0.5 };
 

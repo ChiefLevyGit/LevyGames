@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="description" content="Beat Trouble — רקדנית היפ-הופ קטנה אוספת תשובות של חיבור וחיסור עד 20. בלי שעון, בלי לחץ." />
+    <meta name="theme-color" content="#2a1f3f" />
+    <title>Beat Trouble 🎧 | Levy Games</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Levy Games" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:title" content="Beat Trouble 🎧 — חיבור וחיסור עם רקדנית ההיפ-הופ" />
+    <meta property="og:description" content="מובילים את הרקדנית לבומבוקס עם התשובה הנכונה. חיבור וחיסור עד 20, לגן חובה ולכיתה א'." />
+    <meta property="og:url" content="https://chieflevygit.github.io/LevyGames/games/beat-trouble/" />
+    <meta property="og:image" content="https://chieflevygit.github.io/LevyGames/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- apple-touch-icon ו-manifest מוזרקים ב-vite.config.ts (portalSharedLinks). -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎧</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- מסך הפתיחה נטען לפני ה-JS, כדי שיכסה את טעינת הספרייטים (src/ui/splash.ts) -->
+    <script type="module" crossorigin src="./assets/index-C5VdaWZ0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DCeVTfQx.css">
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+  </head>
+  <body>
+    <main id="splash" aria-label="Beat Trouble">
+      <div class="splash-sea" aria-hidden="true">
+        <img src="./assets/disco-LZsmDGu1.webp" alt="" />
+        <span class="splash-glint" style="left: 14%; top: 22%; animation-delay: 0s"></span>
+        <span class="splash-glint" style="left: 72%; top: 18%; animation-delay: 0.9s"></span>
+        <span class="splash-glint" style="left: 30%; top: 48%; animation-delay: 1.7s"></span>
+        <span class="splash-glint" style="left: 84%; top: 56%; animation-delay: 0.4s"></span>
+        <span class="splash-glint" style="left: 10%; top: 70%; animation-delay: 2.2s"></span>
+        <span class="splash-glint" style="left: 60%; top: 80%; animation-delay: 1.2s"></span>
+      </div>
+      <h1 class="splash-logo" dir="ltr">Beat <span class="accent">Trouble</span></h1>
+      <div class="splash-pirate" aria-hidden="true">
+        <div class="splash-bob"><img src="./assets/dancer-cheer-CeAajEL7.webp" alt="" /></div>
+        <div class="splash-shadow"></div>
+      </div>
+      <section class="splash-strip" aria-label="התקדמות">
+        <div class="splash-stats">
+          <div class="splash-stat">
+            <span class="splash-badge" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M12 23V8l14-3v15" fill="none" stroke="#7ff6ff" stroke-width="2.6" stroke-linejoin="round" />
+                <circle cx="9" cy="23" r="4" fill="#7ff6ff" />
+                <circle cx="23" cy="20" r="4" fill="#ff7ad9" />
+              </svg>
+            </span>
+            <span class="num" id="splash-islands" dir="ltr"></span>
+          </div>
+          <div class="splash-stat">
+            <span class="splash-badge" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M16 3l3.9 8.3 9.1 1.1-6.7 6.2 1.8 9L16 22.4 7.9 27.6l1.8-9L3 12.4l9.1-1.1z" fill="#ffd66b" stroke="#c7800f" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="num" id="splash-stars" dir="ltr"></span>
+          </div>
+        </div>
+        <div class="splash-rope" aria-hidden="true">
+          <svg viewBox="0 0 320 26" preserveAspectRatio="none"><path d="M4 13 H316" /></svg>
+          <span class="splash-rope-fill"></span>
+        </div>
+      </section>
+    </main>
+    <!-- שכבת האחסון של הפורטל. כשהמשחק רץ לבד (npm run dev) הקובץ לא קיים,
+         והמשחק נופל ל-localStorage. -->
+    <script src="../../js/levygames-bridge.js?v=2"></script>
+    <div id="app"></div>
+  </body>
+</html>

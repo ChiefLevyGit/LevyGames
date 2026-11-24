@@ -1,0 +1,1294 @@
+:root {
+  --ink: #1d2b44;
+  --paper: #fffaf0;
+  --sea: #1a1033;
+  --gold: #ffc23d;
+  --coral: #ff7a6b;
+  --mint: #3fcf8e;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+  /* מערכת העיצוב: אותם טוקנים כמו ב-Double Trouble (עץ/קלף/זהב), בצבעי
+     לילה-ניאון: "עץ" = סגול עמוק, "קלף" = לבנדר בהיר. זהב שמור לתגמול. */
+  --wood-900: #1a1033;
+  --wood-700: #3b2a6b;
+  --wood-600: #5a3f8c;
+  --wood-300: #9b86d6;
+  --parchment-100: #f6f0ff;
+  --parchment-300: #e6dcff;
+  --parchment-500: #b9a8e6;
+  --dt-ink: #2a1f3f;
+  --dt-ink-muted: #6a5a8a;
+  --cream: #fbf7ff;
+  --gold-300: #ffd66b;
+  --gold-500: #f5b02e;
+  --gold-700: #c7800f;
+  --palm-500: #2fbfa0;
+  --palm-700: #1d8a73;
+  --coral-500: #ff6b8a;
+  --ruby: #e0354a;
+  --shadow-press: 0 4px 0 var(--wood-900);
+  --shadow-pressed: 0 1px 0 var(--wood-900);
+  --shadow-card: 0 8px 18px rgba(59, 35, 18, 0.32);
+  --shadow-coin: 0 3px 6px rgba(59, 35, 18, 0.35);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  font-family: 'Rubik', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--sea);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+/* ── במה ─────────────────────────────────────────────────────────────── */
+.stage-host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.play-surface {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+/* ── ג'ויסטיק ────────────────────────────────────────────────────────── */
+.joy-base {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.joy-base::before {
+  content: '';
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  left: -64px;
+  top: -64px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.22);
+  border: 3px solid rgb(255 255 255 / 0.55);
+  box-shadow: inset 0 0 20px rgb(0 0 0 / 0.12);
+}
+
+.joy-base.shown {
+  opacity: 0.6;
+}
+
+.joy-base.on {
+  opacity: 1;
+}
+
+/* חזרה למקום המנוחה אחרי הרמת האצבע: גלישה רכה, וגם הידית חוזרת למרכז */
+.joy-base.returning {
+  transition: opacity 0.12s, transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.joy-base.returning .joy-knob {
+  transition: transform 0.22s ease-out;
+}
+
+.joy-knob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #e8eef7 60%, #c8d3e3);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+}
+
+/* ── HUD ─────────────────────────────────────────────────────────────── */
+.hud {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  padding: calc(var(--safe-top) + 10px) 12px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  background: linear-gradient(rgba(59, 35, 18, 0.5), transparent);
+  transition: opacity 0.25s;
+}
+
+.hud > * {
+  pointer-events: auto;
+}
+
+.hud-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-start {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.hud-end {
+  justify-content: flex-end;
+}
+
+.hud-home {
+  text-decoration: none;
+}
+
+.hud-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--parchment-300);
+  border: 2px solid var(--parchment-500);
+  color: var(--dt-ink);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-coin);
+}
+
+.hud-pips {
+  display: flex;
+  gap: 3px;
+}
+
+.pip {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--parchment-500);
+  transition: background 0.25s, transform 0.25s;
+}
+
+.pip.on {
+  background: var(--gold-500);
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px var(--gold-700) inset;
+}
+
+.hud-hearts {
+  display: flex;
+  gap: 3px;
+  filter: drop-shadow(0 2px 2px rgba(59, 35, 18, 0.4));
+}
+
+.heart {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+}
+
+.heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* לב שאבד לא נעלם: נהיה עץ בהיר */
+.heart.lost {
+  animation: heart-lost 0.5s ease-out;
+}
+
+@keyframes heart-lost {
+  0% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* אייקון עגול בטבעת עץ (מערכת העיצוב) */
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid var(--wood-700);
+  background: radial-gradient(circle at 35% 30%, var(--wood-300) 0 12%, var(--wood-600) 45%, var(--wood-700) 100%);
+  font-size: 21px;
+  line-height: 1;
+  box-shadow: var(--shadow-coin);
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* ── בועת התרגיל ─────────────────────────────────────────────────────── */
+.bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  background: var(--parchment-300);
+  color: var(--dt-ink);
+  border-radius: 14px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: clamp(19px, 5.6vw, 26px);
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-card);
+  border: 3px solid var(--wood-700);
+  white-space: nowrap;
+  will-change: transform;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  border-color: inherit;
+  border-style: solid;
+  border-width: 0;
+}
+
+/* מתחת לדמות: החץ למעלה, אל הרגליים */
+.bubble[data-side='below']::after {
+  top: -11px;
+  border-left-width: 3px;
+  border-top-width: 3px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* מעל הראש (ליד תחתית המסך): החץ למטה */
+.bubble[data-side='above']::after {
+  bottom: -11px;
+  border-right-width: 3px;
+  border-bottom-width: 3px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.bubble[data-mood='right'] {
+  background: #e3f3d6;
+  border-color: var(--palm-500);
+}
+
+/* ניסיון חוזר: אלמוג חם, לא אדום */
+.bubble[data-mood='wrong'] {
+  background: #fbe0d4;
+  border-color: var(--coral-500);
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none !important;
+  visibility: hidden;
+}
+
+/* ── מסכים ───────────────────────────────────────────────────────────── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 16px);
+  background: rgba(59, 35, 18, 0.4);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.result-card {
+  width: min(100%, 400px);
+  background: var(--parchment-300);
+  border: 3px solid var(--parchment-500);
+  color: var(--dt-ink);
+  border-radius: 28px;
+  padding: 24px 24px 22px;
+  box-shadow: var(--shadow-card), 0 20px 50px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: card-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes card-in {
+  from {
+    transform: translateY(30px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+/* כפתור עץ: קצה קשה מתחת, נלחץ למטה */
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 12px;
+  border: 3px solid var(--wood-700);
+  border-radius: 22px;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  background: var(--parchment-100);
+  color: var(--dt-ink);
+  cursor: pointer;
+  box-shadow: var(--shadow-press);
+  transition: transform 0.08s;
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.btn-primary {
+  background: var(--wood-600);
+  color: var(--cream);
+}
+
+.btn-primary:active {
+  box-shadow: var(--shadow-pressed);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--dt-ink-muted);
+  text-decoration: underline;
+  font-size: 18px;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+/* ── מפת האוצר (בחירת שלב, TreasureMap.ts) ─────────────────────────────── */
+.overlay-map {
+  display: block;
+  padding: 0;
+  background: #1a1033;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.overlay-map::-webkit-scrollbar {
+  display: none;
+}
+
+.tm-sizer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* המגילה בגודל הלוגי של העיצוב (390×2520), מותאמת לרוחב ב-transform.
+   עיצוב לילה עירוני: סגול עמוק, נקודות אור (חלונות/כוכבים) ושני "פנסים" צבעוניים */
+.tm-map {
+  --tm-ink: #0d0820;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 2520px;
+  transform-origin: 0 0;
+  direction: ltr; /* המיקומים בעיצוב נמדדים משמאל */
+  background:
+    radial-gradient(ellipse 160px 120px at 18% 12%, rgba(255, 122, 217, 0.22), transparent 70%),
+    radial-gradient(ellipse 180px 140px at 85% 36%, rgba(127, 246, 255, 0.18), transparent 70%),
+    radial-gradient(ellipse 170px 130px at 20% 64%, rgba(255, 214, 107, 0.14), transparent 70%),
+    radial-gradient(ellipse 200px 150px at 78% 88%, rgba(255, 122, 217, 0.18), transparent 70%),
+    radial-gradient(circle 1.6px at 30px 40px, rgba(255, 255, 255, 0.55), transparent 2px) 0 0 / 120px 90px,
+    radial-gradient(circle 1.2px at 80px 10px, rgba(255, 255, 255, 0.4), transparent 2px) 0 0 / 150px 110px,
+    linear-gradient(180deg, #2a1b52 0%, #231543 50%, #1a1033 100%);
+}
+
+.tm-roll {
+  display: none;
+}
+
+.tm-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* תחנות */
+.tm-station {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tm-station.bonus {
+  width: 124px;
+  height: 124px;
+  margin: -62px 0 0 -62px;
+}
+
+.tm-station:focus-visible {
+  outline: 3px dashed var(--tm-ink);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.tm-obj {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.tm-station:active .tm-obj {
+  transform: scale(0.94);
+}
+
+/* בונוס: מטבע זהב מאחורי הכלי */
+.tm-coin {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #ffd66b, #f5b02e 60%, #c7800f);
+  border: 3px solid var(--tm-ink);
+  box-shadow: 0 3px 0 var(--tm-ink);
+}
+
+.tm-station.bonus .tm-coin {
+  display: block;
+}
+
+/* עוד לא שוחק: אפור ושקוף למחצה. נעול (disabled) כש-LOCK_BY_ORDER דולק */
+.tm-station.todo .tm-obj {
+  filter: saturate(0.25) brightness(0.85);
+  opacity: 0.7;
+}
+
+.tm-station.todo .tm-coin {
+  background: #d9cfb8;
+  opacity: 0.4;
+}
+
+.tm-station:disabled {
+  cursor: not-allowed;
+}
+
+/* נוכחי: טבעת זהב פועמת והפיראטית עומדת עליו */
+.tm-ring {
+  display: none;
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 5px solid #7ff6ff;
+  box-shadow: 0 0 0 3px var(--tm-ink), 0 0 18px rgba(127, 246, 255, 0.9);
+  pointer-events: none;
+}
+
+.tm-station.current .tm-ring {
+  display: block;
+  animation: tm-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes tm-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.5; }
+}
+
+.tm-pirate {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  width: 58px;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 3px rgba(43, 29, 14, 0.45));
+}
+
+.tm-stars {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tm-stars svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.tm-stars .off {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-station.current .tm-ring {
+    animation: none;
+  }
+  .tm-obj {
+    transition: none;
+  }
+}
+
+/* תמונה מהמשחק במקום אמוג'י: תיבת הזהב הפתוחה / הפיראטית */
+.result-art {
+  display: block;
+  height: 112px;
+  width: auto;
+  margin: -6px auto 2px;
+  filter: drop-shadow(0 6px 6px rgba(59, 35, 18, 0.3));
+  animation: art-in 0.5s 0.05s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.result-art-pirate {
+  height: 150px;
+  margin-top: -12px;
+}
+
+@keyframes art-in {
+  from {
+    transform: translateY(14px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.result-card h2 {
+  margin: 6px 0;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 800;
+}
+
+.result-best {
+  margin: 0 0 6px;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--palm-700);
+}
+
+.result-stars {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0 14px;
+  direction: ltr;
+}
+
+.rstar {
+  width: 58px;
+  height: 58px;
+  animation: star-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  animation-delay: calc(var(--i) * 0.18s + 0.15s);
+}
+
+.rstar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 0 var(--wood-900));
+}
+
+.rstar path {
+  fill: var(--parchment-500);
+  stroke: var(--wood-700);
+}
+
+.rstar.on path {
+  fill: var(--gold-300);
+  stroke: var(--gold-700);
+}
+
+@keyframes star-pop {
+  from {
+    transform: scale(0) rotate(-40deg);
+  }
+}
+
+/* ── רמז סיבוב / fallback ─────────────────────────────────────────────── */
+.rotate-hint {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  .rotate-hint {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 12px;
+    text-align: center;
+    background: var(--sea);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    z-index: 10;
+  }
+
+  .rotate-hint span {
+    font-size: 64px;
+  }
+}
+
+.fallback {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #fff;
+  font-size: 20px;
+  padding: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═════ game-feel על ה-UI ═════════════════════════════════════════════════ */
+
+/* כפתורים: מתכווצים במגע, קופצים חזרה עם overshoot בשחרור */
+.btn,
+.icon-btn {
+  transition: transform 0.09s ease-out;
+}
+
+.btn.pressed,
+.icon-btn.pressed {
+  transform: scale(0.92);
+}
+
+.btn.popped,
+.icon-btn.popped {
+  animation: btn-pop 0.34s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+@keyframes btn-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* מעברי מסך: וילון רך (ראו Game.transition) */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, #1d5a7a, #0b2a3f);
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.curtain.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* שכבות-על נכנסות בעדינות */
+.overlay:not(.hidden) {
+  animation: overlay-in 0.25s ease-out;
+}
+
+@keyframes overlay-in {
+  from {
+    background-color: rgb(10 35 55 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* פתיח שלב: נופל פנימה עם קפיץ, נח, ונעלם למעלה */
+.stage-banner {
+  position: fixed;
+  inset-inline: 0;
+  top: 30%;
+  z-index: 15;
+  margin: 0 auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 30px;
+  border-radius: 28px;
+  background: var(--parchment-300);
+  color: var(--dt-ink);
+  border: 4px solid var(--wood-700);
+  box-shadow: var(--shadow-card), 0 14px 40px rgb(0 0 0 / 0.3);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.stage-banner strong {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.stage-banner span {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--wood-700);
+}
+
+.stage-banner.show {
+  animation: banner 1.6s both;
+}
+
+@keyframes banner {
+  0% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.8);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.04);
+    animation-timing-function: ease-out;
+  }
+  28% {
+    transform: translateY(0) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+}
+
+/* HUD: הנקודה שהתמלאה עכשיו קופצת */
+.pip.fresh {
+  animation: pip-pop 0.5s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+@keyframes pip-pop {
+  0% {
+    transform: scale(0.3);
+  }
+  60% {
+    transform: scale(1.7);
+  }
+  100% {
+    transform: scale(1.15);
+  }
+}
+
+/* הלב שאבד עכשיו: נענוע + נפילה קטנה */
+.heart.fresh {
+  display: inline-block;
+  animation: heart-drop 0.6s ease-out;
+}
+
+@keyframes heart-drop {
+  0% {
+    transform: scale(1.5) rotate(0);
+  }
+  25% {
+    transform: scale(1.2) rotate(-18deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(14deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* בועת התרגיל */
+.bubble-text {
+  display: inline-block;
+}
+
+.bubble-text.bump-right {
+  animation: bump-right 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.bubble-text.bump-wrong {
+  animation: bump-wrong 0.45s ease-out;
+}
+
+@keyframes bump-right {
+  0% {
+    transform: scale(0.7);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bump-wrong {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+/* רמז גרירה בלי מילים: יד שגוררת מעגל קטן, עד התזוזה הראשונה */
+.drag-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 18%);
+  width: 120px;
+  height: 120px;
+  margin-left: -60px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.drag-hint.on {
+  opacity: 1;
+}
+
+.drag-hint::before {
+  content: '';
+  position: absolute;
+  inset: 26px;
+  border-radius: 50%;
+  border: 3px dashed rgb(255 255 255 / 0.8);
+}
+
+.drag-hint span {
+  position: absolute;
+  left: 44px;
+  top: 40px;
+  font-size: 44px;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35));
+  animation: drag-hint 1.6s ease-in-out infinite;
+}
+
+@keyframes drag-hint {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-30px, -10px);
+  }
+  50% {
+    transform: translate(0, -34px);
+  }
+  75% {
+    transform: translate(30px, -10px);
+  }
+}
+
+/* ═════ שלבי בונוס: רשת 10×10 (חפירה / תותחים) ═══════════════════════════ */
+.bonus-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: calc(var(--safe-top) + 84px) 8px calc(var(--safe-bottom) + 12px);
+  animation: overlay-in 0.3s ease-out;
+}
+
+.bonus-target {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--parchment-300);
+  color: var(--dt-ink);
+  border: 4px solid var(--wood-700);
+  border-radius: 22px;
+  padding: 4px 18px;
+  box-shadow: var(--shadow-card);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.bonus-target[data-mood='right'] {
+  background: #e3f3d6;
+  border-color: var(--palm-500);
+  animation: bump-right 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.bonus-target[data-mood='wrong'] {
+  background: #fbe0d4;
+  border-color: var(--coral-500);
+  animation: bump-wrong 0.45s ease-out;
+}
+
+.bonus-icon {
+  font-size: 26px;
+}
+
+.bonus-target-num {
+  font-size: clamp(34px, 10vw, 44px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.bonus-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.bonus-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #b8860b;
+  background: transparent;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.bonus-dot.on {
+  background: var(--gold);
+  transform: scale(1.15);
+}
+
+/* פרס שקופץ מעל הלוח כשמוצאים את כל המקומות */
+.bonus-prize {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  font-size: 72px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.35));
+}
+
+.bonus-prize.show {
+  animation: prize 0.95s ease-out both;
+}
+
+@keyframes prize {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10%) scale(0.3);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -60%) scale(1.25);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -55%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -90%) scale(0.9);
+  }
+}
+
+/* ── רחבת הזוגות (PairsStage.ts): 4×4 אריחי LED ── */
+.pairs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2.2vw, 10px);
+  width: min(94vw, 440px);
+  padding: 12px;
+  border-radius: 22px;
+  background: rgb(20 12 40 / 0.72);
+  box-shadow: var(--shadow-card), inset 0 0 0 3px rgb(255 255 255 / 0.08);
+}
+
+.pair-tile {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 16px;
+  font: 800 clamp(28px, 9vw, 40px) / 1 'Rubik', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f4ecff;
+  text-shadow: 0 2px 0 rgb(0 0 0 / 0.5);
+  background: url('./assets/sprites/led-off.webp') center / 100% 100% no-repeat;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+  transition: transform 0.12s, background 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.pair-tile:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.pair-tile.picked {
+  box-shadow: 0 0 0 4px #ffe36b, 0 0 18px 4px rgb(255 227 107 / 0.7);
+  animation: tile-pick 0.25s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.pair-tile.lit {
+  color: #06343a;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+  background: url('./assets/sprites/led-lit.webp') center / 100% 100% no-repeat;
+  box-shadow: 0 0 16px 4px rgb(80 240 255 / 0.65);
+  animation: tile-pick 0.35s cubic-bezier(0.2, 1.8, 0.4, 1);
+  cursor: default;
+}
+
+.pair-tile.wrong {
+  animation: tile-wrong 0.6s ease-out;
+}
+
+@keyframes tile-pick {
+  0% {
+    transform: scale(0.85);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tile-wrong {
+  0%,
+  100% {
+    transform: translateX(0);
+    background: url('./assets/sprites/led-off.webp') center / 100% 100% no-repeat;
+  }
+  15%,
+  60% {
+    background: url('./assets/sprites/led-wrong.webp') center / 100% 100% no-repeat;
+    box-shadow: 0 0 16px 4px rgb(255 80 100 / 0.6);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+}
+
+/* ── קו הריקוד (LineStage.ts): ציר 0..20, 3 שורות של 7 בזיגזג ── */
+.line-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  column-gap: clamp(5px, 1.6vw, 9px);
+  /* רווח בין השורות = מקום לרקדנית בלי לכסות את המספר בשורה שמעליה */
+  row-gap: clamp(32px, 10vw, 52px);
+  width: min(96vw, 520px);
+  padding: 12px 10px;
+  /* מקום לרקדנית כשהיא בשורה העליונה - שלא תכסה את התרגיל */
+  margin-top: clamp(44px, 14vw, 72px);
+  border-radius: 22px;
+  background: rgb(20 12 40 / 0.72);
+  box-shadow: var(--shadow-card);
+}
+
+.line-tile {
+  position: relative;
+  aspect-ratio: 0.8;
+  border: 0;
+  border-radius: 12px;
+  font: 800 clamp(18px, 6vw, 28px) / 1 'Rubik', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f4ecff;
+  text-shadow: 0 2px 0 rgb(0 0 0 / 0.5);
+  background: url('./assets/sprites/led-off.webp') center / 100% 100% no-repeat;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.line-tile:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.line-tile.start {
+  background: radial-gradient(circle at 50% 30%, #ffe9a8, #f5b02e);
+  color: #3d2a17;
+  cursor: default;
+}
+
+.line-tile.path {
+  background: url('./assets/sprites/led-lit.webp') center / 100% 100% no-repeat;
+  color: #06343a;
+  text-shadow: none;
+}
+
+.line-tile.goal {
+  box-shadow: 0 0 0 3px #7ff6ff, 0 0 16px 4px rgb(80 240 255 / 0.6);
+}
+
+.line-tile.miss {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.line-tile.wrong {
+  animation: tile-wrong 0.6s ease-out;
+}
+
+/* הרקדנית בתוך האריח שהיא עומדת עליו: צפה מעליו, הרגליים על המספר */
+.line-tile.has-dancer {
+  z-index: 3;
+}
+
+.line-dancer {
+  position: absolute;
+  left: 50%;
+  bottom: 40%;
+  width: 72%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.line-dancer img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.45));
+}
+
+.line-dancer.hop img {
+  animation: dancer-hop 0.15s ease-out;
+}
+
+@keyframes dancer-hop {
+  50% {
+    transform: translateY(-30%) scale(1.05, 0.95);
+  }
+}
+
+.bonus-target.bump {
+  animation: bump-right 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.bt-spark {
+  position: absolute;
+  pointer-events: none;
+  font-size: 20px;
+  text-shadow: 0 0 8px #fff3a0;
+  transform: translate(-50%, -50%);
+  animation: bt-spark 0.65s ease-out forwards;
+  z-index: 6;
+}
+
+@keyframes bt-spark {
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* מפה: כל תחנה = אריח LED עגול עם האמוג'י של העולם */
+.tm-emoji {
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  line-height: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #5a3f8c, #2e1f52);
+  box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.35), 0 0 0 4px #0d0820, 0 0 14px rgb(127 246 255 / 0.35);
+}
+
+.tm-coin {
+  display: none !important;
+}
+
+.tm-station.bonus .tm-emoji {
+  font-size: 52px;
+  background: radial-gradient(circle at 50% 35%, #ffe9a8, #f5b02e);
+  box-shadow: inset 0 -6px 0 rgb(0 0 0 / 0.25), 0 0 0 4px #0d0820, 0 0 20px rgb(255 214 107 / 0.6);
+}
+
+/* ── כפתור השתקה (audio/sound.ts) ─────────────────────────────────────── */
+.sound-btn {
+  font-size: 20px;
+}
+
+/* על המפה אין HUD: הכפתור צף בפינה ונשאר במקום בזמן גלילה */
+.map-sound {
+  position: fixed;
+  z-index: 5;
+  top: calc(var(--safe-top) + 12px);
+  inset-inline-end: 12px;
+}

@@ -127,4 +127,18 @@ export const GAMES = [
     video: 'assets/cards/double-trouble.mp4',
     poster: 'assets/cards/double-trouble.webp',
   },
+  {
+    id: 'beat-trouble',
+    emoji: '🎧',
+    name: 'Beat Trouble',
+    description: 'רקדנית היפ-הופ קטנה רוקדת ברחבי העיר ואוספת תשובות של חיבור וחיסור עד 20. מובילים אותה לבומבוקס הנכון, מוצאים זוגות על רחבת הריקוד וקופצים על קו המספרים. בלי שעון ובלי לחץ.',
+    playUrl: 'games/beat-trouble/index.html',
+    instructionsUrl: 'games/beat-trouble/instructions.html',
+    playLabel: 'רוקדים!',
+    tags: ['חיבור וחיסור', '16 שלבים', 'גן חובה-א׳'],
+    gradient: ['#9B86D6', '#FF5FB4'],
+    badge: 'חדש!',
+    video: 'assets/cards/beat-trouble.mp4',
+    poster: 'assets/cards/beat-trouble.webp',
+  },
 ];

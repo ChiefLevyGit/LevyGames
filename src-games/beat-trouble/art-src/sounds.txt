@@ -1,0 +1,11 @@
+שם אפקט	|	תפקיד במשחק	|	תיאור האודיו המבוקש	|	פרומפט למחולל (ElevenLabs SFX)	|
+ui_tap	|	לחיצה על כפתור / תחנה במפה	|	טפיחה רכה עם נצנוץ קלימבה קטן	|	A clear cute bubbly pop with a bright little wooden click, playful cartoon button tap for a kids game, short and crisp
+stage_start	|	פתיח שלב (באנר)	|	שריטת תקליט עדינה וביט lo-fi קצר	|	A playful DJ vinyl record scratch followed by a short funky kids beat drop with a cheerful whoosh, exciting and fun, let's dance feeling, kids game level start
+boom_right	|	בומבוקס נכון נדלק	|	בומבוקס נדלק: ביט קצר ושמח, קלימבה עולה	|	A cheerful boombox turning on with a short happy hip hop beat, bouncy kick and snap, a bright rising kalimba melody and a little sparkle at the end, joyful kids game reward, warm and playful
+boom_wrong	|	בומבוקס שגוי נכבה	|	קליק כיבוי, עיוות קלטת רך, שני צלילי מרימבה יורדים	|	A cute cartoon cassette tape slowing down with a soft wobbly wah-wah, then two gentle low marimba notes going down, funny and kind not sad, kids game oops sound, soft
+stage_win	|	סיום שלב	|	ג'ינגל היפ-הופ קצר ושמח	|	A short joyful kids hip hop victory jingle, bouncy beat with hand claps, a happy kalimba and glockenspiel melody going up, ending with a cheerful sparkle and a tiny crowd of kids cheering yay, celebratory and warm
+stage_fail	|	שלוש טעויות	|	נבל וקלימבה יורדים ברכות, מעודד "ננסה שוב"	|	A gentle encouraging try-again melody, soft harp and kalimba going down then a small hopeful note going up at the end, warm and kind, never sad, kids game
+star_pop	|	כוכב במסך סיום	|	נצנוץ גלוקנשפיל בודד	|	A single bright magical star twinkle, sparkling glockenspiel ding with a soft pop, happy and shiny, kids game reward
+pair_found	|	זוגות: זוג נכון / קו: נחיתה	|	שני אריחים נדלקים: דינג כפול חם	|	Two bright dance floor tiles lighting up together, a happy two-note kalimba chime in harmony with a magical electronic shimmer, playful and sparkly, kids game success
+pair_wrong	|	זוגות: זוג שגוי	|	באזר רך ועמום	|	A soft cartoon boing with a gentle low buzz, silly and cute, kids game mistake, not harsh, very short
+hop	|	קו הריקוד: צעד אחד	|	טפיחת סניקרס קטנה על רחבה	|	A tiny bouncy sneaker hop on a dance floor with a cute high marimba tick, playful cartoon footstep, very short and light

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beat Trouble — איך משחקים?</title>
+<meta name="description" content="איך משחקים ב-Beat Trouble: מובילים את הרקדנית לבומבוקס עם התשובה הנכונה. חיבור וחיסור עד 20, לגן חובה ולכיתה א'.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wood-900: #1a1033; --wood-700: #3b2a6b; --wood-600: #5a3f8c; --wood-300: #9b86d6;
+  --parchment-100: #f6f0ff; --parchment-300: #e6dcff; --parchment-500: #b9a8e6;
+  --ink: #2a1f3f; --cream: #fbf7ff; --gold-500: #f5b02e;
+  --neon: #4fe3ff; --pink: #ff5fb4; --palm-500: #3f9d3a; --coral-500: #e8694a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: 'Rubik', system-ui, sans-serif; color: var(--ink);
+  background: radial-gradient(ellipse at top, #3b2a6b 0%, var(--wood-900) 75%) fixed; min-height: 100vh;
+}
+header {
+  background: linear-gradient(180deg, var(--wood-600), var(--wood-700)); border-bottom: 4px solid var(--neon);
+  padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+header a {
+  color: var(--cream); text-decoration: none; background: rgba(0,0,0,.2); border: 2px solid var(--wood-300);
+  border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .9rem;
+}
+header h1 { font-size: 1.2rem; margin: 0; font-weight: 800; color: var(--cream); }
+main { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+.card {
+  background: var(--parchment-300); border: 3px solid var(--parchment-500);
+  border-radius: 22px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 8px 18px rgba(10,5,30,.45);
+}
+.card h2 { margin: 0 0 8px; font-size: 1.2rem; font-weight: 800; color: var(--wood-700); }
+.card p, .card li { line-height: 1.7; margin: 6px 0; font-size: 1.05rem; }
+.card ul { padding-inline-start: 22px; margin: 6px 0; }
+b { color: var(--wood-900); }
+.k { display: inline-block; min-width: 2.2em; text-align: center; border-radius: 8px; padding: 0 8px; font-weight: 800; }
+.ok { background: rgba(79,227,255,.25); border: 2px solid #1bb5d6; }
+.no { background: rgba(232,105,74,.2); border: 2px solid var(--coral-500); }
+.ltr { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+td, th { padding: 6px 8px; border-bottom: 1px solid var(--parchment-500); text-align: right; }
+th { color: var(--wood-700); }
+.play-btn {
+  display: inline-block; background: var(--wood-600); border: 3px solid var(--wood-700); border-radius: 22px;
+  padding: 14px 34px; font-weight: 800; font-size: 1.2rem; color: var(--cream); text-decoration: none;
+  box-shadow: 0 4px 0 var(--wood-900);
+}
+.play-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wood-900); }
+.center { text-align: center; margin-top: 24px; }
+.parent { background: var(--parchment-100); }
+</style>
+</head>
+<body>
+<header>
+  <a href="../../index.html">→ למשחקים</a>
+  <h1>🎧 Beat Trouble — איך משחקים?</h1>
+</header>
+<main>
+  <div class="card">
+    <h2>🎤 מה המטרה?</h2>
+    <p>רקדנית היפ-הופ קטנה רוקדת בין <b>16 שלבים</b> ברחבי העיר, מרחוב הגרפיטי ועד הבמה הגדולה. בכל שלב מחכים לה בומבוקסים, ורק על אחד מהם כתובה התשובה הנכונה. אוספים <b>5 תשובות נכונות</b>, והשלב עובר!</p>
+  </div>
+
+  <div class="card">
+    <h2>👆 איך זזים?</h2>
+    <ul>
+      <li>גוררים את האצבע על המסך, והרקדנית הולכת לשם.</li>
+      <li>מתחת לרקדנית מופיע התרגיל, למשל <span class="ltr"><b>7 + 2 = ?</b></span></li>
+      <li>הולכים אל הבומבוקס שעליו התשובה הנכונה ודורכים עליו.</li>
+    </ul>
+    <p>במשחק אין הוראות כתובות, כי הוא נבנה לילדה שעוד לא קוראת. יד קטנה מראה בהתחלה איך גוררים.</p>
+  </div>
+
+  <div class="card">
+    <h2>📻 בומבוקס נכון, בומבוקס סדוק</h2>
+    <p><span class="k ok">9</span> הבומבוקס נדלק בניאון, הרקדנית שמחה, והתרגיל המלא מופיע: <span class="ltr">7 + 2 = 9</span></p>
+    <p><span class="k no">8</span> הבומבוקס מאפיר ונסדק, ונשאר אותו תרגיל עם בומבוקס אחד פחות. ככה תמיד אפשר למצוא את הנכון.</p>
+  </div>
+
+  <div class="card">
+    <h2>❤️ שלושה לבבות</h2>
+    <p>כל בומבוקס סדוק מוריד לב. בטעות השלישית השלב מתחיל מההתחלה, עם תרגילים חדשים. אין שעון ואין "נגמר המשחק", פשוט מנסים שוב.</p>
+  </div>
+
+  <div class="card">
+    <h2>⭐ כוכבים ומפה</h2>
+    <ul>
+      <li><b>3 כוכבים</b> בלי טעויות, <b>2</b> אחרי טעות אחת, <b>1</b> אחרי שתיים.</li>
+      <li>במפה פתוחים השלבים שכבר עברת והשלב הבא. כל שלב שעוברים פותח את הבא.</li>
+      <li>אפשר לחזור לכל שלב ולשפר את הכוכבים.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>✨ שלבי בונוס</h2>
+    <ul>
+      <li><b>רחבת הזוגות</b>: 16 אריחים מוארים ומספר יעד למעלה, למשל 🎯 10. נוגעים בשני אריחים שביחד עושים את היעד (<span class="ltr">6 + 4</span>), והם נדלקים. זוג לא נכון מראה את הסכום האמיתי.</li>
+      <li><b>קו הריקוד</b>: המספרים 0 עד 20 על רחבת ריקוד. הרקדנית עומדת על מספר, ונוגעים במספר שאליו היא תגיע. בתשובה נכונה היא קופצת צעד-צעד וסופרת בדרך.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🗺️ 16 השלבים</h2>
+    <table>
+      <tr><th>שלבים</th><th>מה לומדים</th></tr>
+      <tr><td>1-3</td><td>חיבור עד 5, חיבור עד 10, חיסור עד 10</td></tr>
+      <tr><td>4</td><td>בונוס: זוגות ל-10</td></tr>
+      <tr><td>5-6</td><td>עשר ועוד, חיבור עד 20</td></tr>
+      <tr><td>7-8</td><td>חזרה, ואז בונוס קו הריקוד</td></tr>
+      <tr><td>9-10</td><td>חיסור עד 20, חיבור עם מעבר עשרת</td></tr>
+      <tr><td>11-12</td><td>חזרה, ואז בונוס זוגות ל-11 עד 13</td></tr>
+      <tr><td>13-14</td><td>חיסור עם מעבר עשרת, כפולים</td></tr>
+      <tr><td>15-16</td><td>חזרה גדולה, ואז קו הריקוד הגדול</td></tr>
+    </table>
+  </div>
+
+  <div class="card parent">
+    <h2>👨‍👧 להורים</h2>
+    <p>המשחק מתרגל חיבור וחיסור עד 20, לגן חובה ולכיתה א', בלי לחץ זמן. מעבר עשרת (כמו <span class="ltr">8 + 5</span> או <span class="ltr">13 − 5</span>) מגיע רק בשלבים המאוחרים, אחרי שהבסיס יושב. בכל תרגיל יש מסיח אחד קרוב לתשובה (טעות של אחד) ושניים רחוקים, וטעות לא מחליפה את התרגיל אלא מצמצמת את האפשרויות.</p>
+    <p>ההתקדמות נשמרת לכל פרופיל בנפרד ומופיעה על כרטיס המשחק בפורטל.</p>
+  </div>
+
+  <div class="center">
+    <a class="play-btn" href="index.html">רוקדים! 🎧</a>
+  </div>
+</main>
+</body>
+</html>
