@@ -874,6 +874,9 @@ body {
 /* בועת התרגיל */
 .bubble-text {
   display: inline-block;
+  /* מעל החץ של הבועה: החץ הוא ריבוע מסובב שחציו נכנס לבועה ומכסה את התו שבמרכז */
+  position: relative;
+  z-index: 1;
 }
 
 .bubble-text.bump-right {
