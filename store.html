@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>החנות שלי - Levy Games</title>
+<meta name="description" content="החנות של Levy Games: קונים כובעים, חיות מחמד וקישוטים לחדר במטבעות שמרוויחים במשחקים.">
+<meta name="theme-color" content="#DB2777">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Levy Games">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="החנות שלי - Levy Games">
+<meta property="og:description" content="מרוויחים מטבעות במשחקים, ומעצבים דמות וחדר משלך.">
+<meta property="og:url" content="https://chieflevygit.github.io/LevyGames/store.html">
+<meta property="og:image" content="https://chieflevygit.github.io/LevyGames/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Levy Games">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://chieflevygit.github.io/LevyGames/store.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪙</text></svg>">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="coins.css?v=1">
+<link rel="stylesheet" href="store.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <header class="site-nav">
+    <a href="index.html" class="brand">
+      <span class="brand-emoji">🎮</span>
+      <span class="brand-name">Levy Games</span>
+    </a>
+    <nav class="nav-links" aria-label="ניווט ראשי">
+      <a href="index.html" class="nav-link">ראשי</a>
+      <a href="games.html" class="nav-link">משחקים</a>
+      <a href="podcasts/index.html" class="nav-link">🎧 אוזניים גדולות</a>
+      <a href="stats.html" class="nav-link">🏆 שיאים והישגים</a>
+      <a href="store.html" class="nav-link active" aria-current="page">🪙 החנות</a>
+    </nav>
+    <div class="nav-tools">
+      <!-- js/account-ui.js מציג רק כשיש קונפיג Supabase -->
+      <button type="button" id="accountBtn" class="icon-btn account-btn" hidden aria-label="התחברות לחשבון משפחתי">👤</button>
+      <button type="button" id="muteToggle" class="icon-btn" aria-pressed="false" aria-label="השתקת צלילים">🔊</button>
+    </div>
+  </header>
+
+  <main id="top" class="store-main">
+    <!-- js/store-page.js ממלא את כל האזורים -->
+    <section class="store-hero">
+      <h1 class="store-title" id="storeTitle">החנות שלי</h1>
+      <p class="store-balance" aria-live="polite">
+        <span aria-hidden="true">🪙</span> יש לך <strong id="storeBalance">0</strong> מטבעות
+      </p>
+    </section>
+
+    <section class="room" id="room" aria-label="החדר שלי">
+      <div class="room-avatar" id="roomAvatar"></div>
+      <div class="room-decor" id="roomDecor"></div>
+    </section>
+
+    <section class="earn-box" aria-labelledby="earnTitle">
+      <h2 id="earnTitle">איך מרוויחים מטבעות?</h2>
+      <ul>
+        <li><span aria-hidden="true">⭐</span> כל שלב חדש שעוברים במשחק: <strong>10 מטבעות</strong></li>
+        <li><span aria-hidden="true">🏆</span> כל שיא חדש: <strong>15 מטבעות</strong></li>
+        <li><span aria-hidden="true">🌱</span> לשחק שוב שלב שכבר עברת לא נותן מטבעות. רוצה עוד? נסי משהו חדש!</li>
+      </ul>
+      <a class="btn btn-primary" href="games.html">למשחקים ←</a>
+    </section>
+
+    <div id="shelves"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>כל הזכויות שמורות למשפחת לוי © <span id="year"></span> · נוצר באהבה 💜</p>
+  </footer>
+</div>
+
+<script type="module" src="js/store-page.js?v=1"></script>
+<script type="module" src="js/coin-chip.js?v=1"></script>
+<script type="module" src="js/hub-sounds.js?v=3"></script>
+<script type="module" src="js/account-ui.js?v=1"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
