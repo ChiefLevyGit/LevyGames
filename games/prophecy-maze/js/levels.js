@@ -2,19 +2,19 @@
 // (Design.info/Design 2.0/maze-gemini-reference.html). השתנו רק שם ורמז, ועוד 3 מטבעות:
 //   שלב 14: (1,1)->(2,5) ו-(3,2)->(4,2). במקור כל ה-3 דרשו 36 פקודות, ומותר 18.
 //   שלב 15: (4,1)->(2,3). במקור המטבע היה בכיס סגור שאי אפשר להגיע אליו.
-// שלבים 16-20 חדשים: יש דרך קצרה לתיבה, ודרך ארוכה (עם 3 פקודות רזרבה) שאוספת את כל המטבעות.
-// שמות השדות נשארו מהמקור: battery = תיבת האוצר, stars = מטבעות הכוכב,
+// שלבים 16-20 חדשים: יש דרך קצרה לשער, ודרך ארוכה (עם 3 פקודות רזרבה) שאוספת את כל המטבעות.
+// שמות השדות נשארו מהמקור: battery = השער, stars = מטבעות הכוכב,
 // rock = חומה, pit = באר, animal = חיה. בדיקה: node scripts/validate-prophecy-maze.mjs
 export const LEVELS = [
   {
-    id: 1, name: 'צעד ראשון', hint: 'לחצי על ״קדימה״ 3 פעמים כדי להגיע לתיבת האוצר.',
+    id: 1, name: 'צעד ראשון', hint: 'לוחצים 3 פעמים על החץ הירוק!',
     width: 5, height: 3, maxCommands: 5,
     start: { x: 0, y: 1, dir: 'E' }, battery: { x: 3, y: 1 },
     obstacles: [],
     stars: [{ x: 2, y: 1 }],
   },
   {
-    id: 2, name: 'שביל ישר', hint: 'השביל ישר. ספרי כמה צעדים יש עד התיבה.',
+    id: 2, name: 'שביל ישר', hint: 'כמה צעדים עד השער? ספרי!',
     width: 3, height: 5, maxCommands: 6,
     start: { x: 1, y: 4, dir: 'N' }, battery: { x: 1, y: 0 },
     obstacles: [
@@ -24,7 +24,7 @@ export const LEVELS = [
     stars: [{ x: 1, y: 3 }, { x: 1, y: 1 }],
   },
   {
-    id: 3, name: 'פנייה ימינה', hint: 'קדימה, פנייה ימינה, ושוב קדימה עד התיבה.',
+    id: 3, name: 'פנייה ימינה', hint: 'בפינה פונים ימינה.',
     width: 4, height: 4, maxCommands: 7,
     start: { x: 0, y: 1, dir: 'E' }, battery: { x: 2, y: 3 },
     obstacles: [
@@ -34,7 +34,7 @@ export const LEVELS = [
     stars: [{ x: 2, y: 1 }, { x: 2, y: 2 }],
   },
   {
-    id: 4, name: 'פנייה שמאלה', hint: 'הפעם פונים שמאלה כשמגיעים לפינה.',
+    id: 4, name: 'פנייה שמאלה', hint: 'בפינה פונים שמאלה.',
     width: 4, height: 4, maxCommands: 8,
     start: { x: 0, y: 3, dir: 'E' }, battery: { x: 3, y: 1 },
     obstacles: [
@@ -44,7 +44,7 @@ export const LEVELS = [
     stars: [{ x: 2, y: 3 }, { x: 3, y: 2 }],
   },
   {
-    id: 5, name: 'עוקפים את החומה', hint: 'חומה חוסמת את הדרך! אפשר לעקוף אותה.',
+    id: 5, name: 'עוקפים את החומה', hint: 'יש חומה. הולכים מסביב!',
     width: 5, height: 3, maxCommands: 12,
     start: { x: 0, y: 1, dir: 'E' }, battery: { x: 4, y: 1 },
     obstacles: [
@@ -53,7 +53,7 @@ export const LEVELS = [
     stars: [{ x: 2, y: 0 }],
   },
   {
-    id: 6, name: 'מדרגות בטירה', hint: 'ימינה, קדימה, שמאלה, קדימה: כמו לרדת במדרגות.',
+    id: 6, name: 'מדרגות בטירה', hint: 'ימינה, קדימה, שמאלה, קדימה. כמו מדרגות!',
     width: 5, height: 4, maxCommands: 15,
     start: { x: 0, y: 0, dir: 'E' }, battery: { x: 4, y: 3 },
     obstacles: [
@@ -66,7 +66,7 @@ export const LEVELS = [
     stars: [{ x: 1, y: 1 }, { x: 2, y: 2 }, { x: 3, y: 3 }],
   },
   {
-    id: 7, name: 'זהירות, באר!', hint: 'לא להיכנס לבאר! עברי מסביב.',
+    id: 7, name: 'זהירות, באר!', hint: 'לא ליפול לבאר!',
     width: 5, height: 4, maxCommands: 12,
     start: { x: 0, y: 2, dir: 'E' }, battery: { x: 4, y: 2 },
     obstacles: [
@@ -77,7 +77,7 @@ export const LEVELS = [
     stars: [{ x: 1, y: 1 }, { x: 3, y: 1 }],
   },
   {
-    id: 8, name: 'השועל הנמנם', hint: 'השועל ישן על השביל. לא מעירים אותו, עוקפים אותו.',
+    id: 8, name: 'השועל הנמנם', hint: 'ששש... לא מעירים את השועל.',
     width: 5, height: 4, maxCommands: 11,
     start: { x: 0, y: 1, dir: 'E' }, battery: { x: 4, y: 2 },
     obstacles: [
@@ -88,7 +88,7 @@ export const LEVELS = [
     stars: [{ x: 1, y: 2 }, { x: 3, y: 2 }],
   },
   {
-    id: 9, name: 'בין הבארות', hint: 'יש שביל בטוח באמצע. שימי לב לפנייה בסוף.',
+    id: 9, name: 'בין הבארות', hint: 'הדרך הבטוחה באמצע.',
     width: 5, height: 5, maxCommands: 12,
     start: { x: 0, y: 2, dir: 'E' }, battery: { x: 4, y: 0 },
     obstacles: [
@@ -101,7 +101,7 @@ export const LEVELS = [
     stars: [{ x: 2, y: 2 }, { x: 3, y: 0 }],
   },
   {
-    id: 10, name: 'שומרי הטירה', hint: 'הצפרדע והדוב שומרים על הטירה. מצאי את המעבר הפנוי.',
+    id: 10, name: 'שומרי הטירה', hint: 'הדוב והצפרדע שומרים. איפה פתוח?',
     width: 5, height: 5, maxCommands: 14,
     start: { x: 0, y: 4, dir: 'N' }, battery: { x: 4, y: 0 },
     obstacles: [
@@ -114,7 +114,7 @@ export const LEVELS = [
     stars: [{ x: 1, y: 3 }, { x: 3, y: 2 }, { x: 4, y: 2 }],
   },
   {
-    id: 11, name: 'מסדרון מפותל', hint: 'המסדרון מתפתל כמו נחש. תכנני פנייה אחרי פנייה.',
+    id: 11, name: 'מסדרון מפותל', hint: 'מתפתלים כמו נחש!',
     width: 5, height: 5, maxCommands: 24,
     start: { x: 0, y: 0, dir: 'E' }, battery: { x: 4, y: 4 },
     obstacles: [
@@ -130,7 +130,7 @@ export const LEVELS = [
     stars: [{ x: 4, y: 0 }, { x: 2, y: 2 }, { x: 0, y: 4 }],
   },
   {
-    id: 12, name: 'שני שבילים', hint: 'יש שני שבילים. באיזה מהם מחכים המטבעות?',
+    id: 12, name: 'שני שבילים', hint: 'שני שבילים. באיזה יש מטבעות?',
     width: 6, height: 5, maxCommands: 16,
     start: { x: 0, y: 2, dir: 'E' }, battery: { x: 5, y: 2 },
     obstacles: [
@@ -143,7 +143,7 @@ export const LEVELS = [
     stars: [{ x: 1, y: 0 }, { x: 3, y: 0 }, { x: 5, y: 0 }],
   },
   {
-    id: 13, name: 'המבוך של הינשוף', hint: 'מתחילים למעלה, יורדים בזהירות ועוברים ליד הינשוף.',
+    id: 13, name: 'המבוך של הינשוף', hint: 'בשקט ליד הינשוף...',
     width: 6, height: 5, maxCommands: 22,
     start: { x: 0, y: 0, dir: 'S' }, battery: { x: 5, y: 4 },
     obstacles: [
@@ -158,7 +158,7 @@ export const LEVELS = [
     stars: [{ x: 0, y: 3 }, { x: 2, y: 1 }, { x: 5, y: 2 }],
   },
   {
-    id: 14, name: 'לילה בטירה', hint: 'זהירות מהבארות באמצע! יש שביל פתוח בקצה.',
+    id: 14, name: 'לילה בטירה', hint: 'יש שביל פתוח בקצה.',
     width: 6, height: 6, maxCommands: 18,
     start: { x: 0, y: 5, dir: 'N' }, battery: { x: 5, y: 0 },
     obstacles: [
@@ -174,7 +174,7 @@ export const LEVELS = [
     stars: [{ x: 2, y: 5 }, { x: 4, y: 2 }, { x: 5, y: 3 }],
   },
   {
-    id: 15, name: 'הנבואה הגדולה', hint: 'מבוך ארוך! קחי את הזמן וכתבי צעד אחר צעד.',
+    id: 15, name: 'המבוך הגדול', hint: 'לאט לאט, צעד אחרי צעד.',
     width: 6, height: 6, maxCommands: 22,
     start: { x: 0, y: 0, dir: 'E' }, battery: { x: 5, y: 5 },
     obstacles: [
@@ -192,7 +192,7 @@ export const LEVELS = [
     stars: [{ x: 1, y: 1 }, { x: 2, y: 3 }, { x: 4, y: 5 }],
   },
   {
-    id: 16, name: 'ליד התיבה', hint: 'מטבע אחד מחכה ממש ליד התיבה. אספי אותו לפני שפותחים.',
+    id: 16, name: 'ליד השער', hint: 'קודם המטבע, אחר כך השער!',
     width: 7, height: 5, maxCommands: 25,
     start: { x: 0, y: 4, dir: 'N' }, battery: { x: 6, y: 0 },
     obstacles: [
@@ -211,7 +211,7 @@ export const LEVELS = [
     stars: [{ x: 6, y: 1 }, { x: 4, y: 2 }, { x: 1, y: 4 }],
   },
   {
-    id: 17, name: 'המסדרון המטעה', hint: 'יש מסדרון שנראה כמו קיצור דרך, אבל הוא נגמר בבאר.',
+    id: 17, name: 'המסדרון המטעה', hint: 'קיצור דרך? זו מלכודת!',
     width: 6, height: 7, maxCommands: 27,
     start: { x: 0, y: 0, dir: 'E' }, battery: { x: 5, y: 6 },
     obstacles: [
@@ -232,7 +232,7 @@ export const LEVELS = [
     stars: [{ x: 1, y: 1 }, { x: 5, y: 5 }, { x: 2, y: 6 }],
   },
   {
-    id: 18, name: 'הלוך וחזור', hint: 'יש מטבעות בסוף דרך סגורה. כדי להסתובב פונים פעמיים לאותו צד.',
+    id: 18, name: 'הלוך וחזור', hint: 'רוצה להסתובב? פונים פעמיים.',
     width: 7, height: 6, maxCommands: 29,
     start: { x: 0, y: 5, dir: 'E' }, battery: { x: 6, y: 1 },
     obstacles: [
@@ -253,7 +253,7 @@ export const LEVELS = [
     stars: [{ x: 3, y: 0 }, { x: 0, y: 1 }, { x: 0, y: 4 }],
   },
   {
-    id: 19, name: 'מסביב לטירה', hint: 'התיבה בצד השני של הטירה. חלקי את הדרך לקטעים קצרים.',
+    id: 19, name: 'מסביב לטירה', hint: 'השער בצד השני של הטירה.',
     width: 7, height: 6, maxCommands: 31,
     start: { x: 6, y: 0, dir: 'S' }, battery: { x: 0, y: 5 },
     obstacles: [
@@ -278,7 +278,7 @@ export const LEVELS = [
     stars: [{ x: 5, y: 0 }, { x: 0, y: 2 }, { x: 1, y: 4 }],
   },
   {
-    id: 20, name: 'הנבואה מתגשמת', hint: 'השלב האחרון! כתבי כמה צעדים, בדקי לאן הגעת, והמשיכי משם.',
+    id: 20, name: 'אלופת הטירה', hint: 'כמה צעדים, לנסות, ולהמשיך משם!',
     width: 7, height: 7, maxCommands: 33,
     start: { x: 0, y: 0, dir: 'E' }, battery: { x: 6, y: 6 },
     obstacles: [

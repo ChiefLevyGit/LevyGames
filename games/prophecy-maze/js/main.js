@@ -1,8 +1,8 @@
-// מבוך הנבואה: חיבור בין המנוע, הלוח, השמירה והמסך.
+// מבוך הטירה (המזהה נשאר prophecy-maze, כי לפיו נשמרת ההתקדמות): חיבור בין המנוע, הלוח, השמירה והמסך.
 
-import { LEVELS } from './levels.js?v=2';
+import { LEVELS } from './levels.js?v=3';
 import { CommandMazeEngine } from './engine.js?v=1';
-import { Board } from './board.js?v=4';
+import { Board } from './board.js?v=5';
 import { GAME_ID, loadSave, completeLevel } from './save.js?v=1';
 import { sfx, initMute, toggleMute } from './sound.js?v=1';
 import { coinsAtLevel } from '../../../js/coin-rules.js?v=3';
@@ -20,17 +20,17 @@ const starCoins = (got, total) => Array.from({ length: total }, (_, i) => el('i'
 
 const CMD = { F: 'קדימה', L: 'שמאלה', R: 'ימינה' };
 const FAIL = {
-  crash_wall: ['🧱', 'זה קצה המבוך', 'אי אפשר לצאת מכאן. בדקי את הצעד האדום.'],
-  crash_rock: ['🧱', 'חומה בדרך!', 'אי אפשר לעבור דרך חומה. איך עוקפים אותה?'],
-  fall_pit: ['💦', 'פלאש! נפלת לבאר', 'הכול בסדר, רק קצת רטוב. איך עוקפים את הבאר?'],
-  incomplete: ['📜', 'הנבואה נגמרה מוקדם', 'התיבה עוד מחכה. הוסיפי צעדים.'],
+  crash_wall: ['🏰', 'אופס, כאן נגמר המבוך!'],
+  crash_rock: ['🧱', 'בום! חומה. הולכים מסביב?'],
+  fall_pit: ['💦', 'פלאש! נפלת לבאר.'],
+  incomplete: ['🚪', 'עוד קצת! השער מחכה.'],
 };
 const ANIMAL = {
-  fox: ['🦊', 'ששש... השועל ישן', 'לא מעירים אותו. איך עוקפים?'],
-  bear: ['🐻', 'הדוב שומר על המעבר', 'הוא לא זז מכאן. איך עוקפים?'],
-  frog: ['🐸', 'נסיך הצפרדעים יושב כאן', 'לא דורכים על נסיך! איך עוקפים?'],
-  hedgehog: ['🦔', 'אאוץ׳, קוצים!', 'הקיפוד קורא מגילה. איך עוקפים?'],
-  owl: ['🦉', 'הינשוף באמצע שיעור', 'לא מפריעים לו. איך עוקפים?'],
+  fox: ['🦊', 'ששש... השועל ישן!'],
+  bear: ['🐻', 'הדוב לא זז מכאן.'],
+  frog: ['🐸', 'לא דורכים על נסיך!'],
+  hedgehog: ['🦔', 'אאוץ׳, קוצים!'],
+  owl: ['🦉', 'הינשוף באמצע שיעור.'],
 };
 
 const engine = new CommandMazeEngine(LEVELS);
@@ -59,7 +59,7 @@ function drawProgram() {
   const full = program.length >= level.maxCommands;
   $('count').textContent = `${program.length}/${level.maxCommands}`;
   $('empty').hidden = program.length > 0;
-  $('full').hidden = !full || running;
+  $('count').classList.toggle('full', full);
   $('program').replaceChildren(...program.map((cmd, i) => {
     const chip = el('button', { type: 'button', className: `chip c-${cmd}`, disabled: running }, el('small', { textContent: i + 1 }), icon(cmd));
     chip.classList.toggle('now', i === activeStep);
@@ -77,10 +77,9 @@ function drawProgram() {
 
 function showFail(outcome, step) {
   const thing = step && engine.level.obstacles.find((o) => o.x === step.to.x && o.y === step.to.y);
-  const [emoji, title, text] = outcome === 'crash_animal' ? ANIMAL[thing.variant] : FAIL[outcome];
+  const [emoji, title] = outcome === 'crash_animal' ? ANIMAL[thing.variant] : FAIL[outcome];
   $('failEmoji').textContent = emoji;
   $('failTitle').textContent = title;
-  $('failText').textContent = text;
   $('hint').hidden = true;
   $('fail').hidden = false;
 }
@@ -166,7 +165,7 @@ async function finishLevel(sim, token) {
   const coins = coinsAtLevel(GAME_ID, level.id);
   sfx.win();
   board.cheer();
-  await board.burst(first ? coins.base + coins.bonus : 0);
+  if (first) { sfx.star(); await board.prize(coins.base + coins.bonus); } else await new Promise((r) => { setTimeout(r, 700); });
   if (token !== runToken) return;
   engine.status = 'win';
   drawProgram();
@@ -177,24 +176,21 @@ async function finishLevel(sim, token) {
 
 function showWin(sim, first, coins) {
   const lastLevel = engine.level.id === LEVELS.length;
-  $('winTitle').textContent = lastLevel ? 'הנבואה הגדולה התגשמה!' : 'הנבואה התגשמה!';
+  $('winTitle').textContent = lastLevel ? 'ניצחת את הטירה!' : 'השער נפתח!';
   $('winStars').replaceChildren(...starCoins(sim.starsCollected, sim.totalStars));
-  $('winStarsText').textContent = sim.starsCollected === sim.totalStars
-    ? 'אספת את כל מטבעות הכוכב' : `אספת ${sim.starsCollected} מתוך ${sim.totalStars} מטבעות כוכב`;
+  $('winStars').setAttribute('aria-label', `אספת ${sim.starsCollected} מתוך ${sim.totalStars} מטבעות`);
   const pay = (n, text) => el('p', { className: 'pay' }, el('b', { textContent: `+${n}` }), ` ${text}`);
-  const note = (text) => el('p', { className: 'pay-note', textContent: text });
   $('winPay').replaceChildren(...(first ? [
-    pay(coins.base, 'מטבעות מהתיבה'),
-    ...(coins.bonus ? [pay(coins.bonus, `בונוס על שלב ${engine.level.id}`)] : []),
-    note('המטבעות מחכים לך בחנות הדמויות.'),
-  ] : [note('את המטבעות של השלב הזה כבר קיבלת.')]));
+    pay(coins.base, 'מטבעות לחנות'),
+    ...(coins.bonus ? [pay(coins.bonus, 'בונוס!')] : []),
+  ] : [el('p', { className: 'pay-note', textContent: 'את המטבעות מכאן כבר קיבלת.' })]));
   $('next').hidden = lastLevel;
   if (avatar) mountAvatar($('winAvatar'), avatar.char).draw(avatar.worn, 'front');
   $('win').showModal();
 }
 
 function showLevels() {
-  $('levelsDone').textContent = save.done === LEVELS.length ? 'סיימת את כל המבוך!' : `סיימת ${save.done} מתוך ${LEVELS.length}`;
+  $('levelsDone').textContent = save.done === LEVELS.length ? 'סיימת הכול! 👑' : `${save.done} מתוך ${LEVELS.length}`;
   $('levelList').replaceChildren(...LEVELS.map((lv, i) => {
     const locked = lv.id > save.done + 1;
     const { bonus } = coinsAtLevel(GAME_ID, lv.id);
@@ -224,14 +220,7 @@ onClick('hintBtn', () => { $('fail').hidden = true; $('hint').hidden = !$('hint'
 onClick('hintOk', () => { $('hint').hidden = true; });
 onClick('levelsBtn', showLevels);
 onClick('levelsClose', () => $('levels').close());
-onClick('spinL', () => board.rotate(1));
-onClick('spinR', () => board.rotate(-1));
-onClick('tilt', () => board.tilt());
-onClick('recenter', () => board.recenter());
-board.onView = () => {
-  $('recenter').hidden = !board.moved;
-  $('tilt').setAttribute('aria-pressed', String(board.fromAbove));
-};
+board.onDrag = () => { $('swipe').hidden = true; };
 onClick('next', () => { $('win').close(); openLevel(engine.currentLevelIndex + 1); });
 onClick('again', () => { $('win').close(); backToStart(); });
 $('win').addEventListener('cancel', backToStart);
@@ -253,12 +242,12 @@ async function init() {
   save = await loadSave(LEVELS);
   try {
     avatar = resolveAvatar(await loadCatalog(), await readAvatar());
-    $('heroName').textContent = avatar.char.label;
   } catch (err) {
     console.warn('הדמות לא נטענה, ממשיכים עם אמוג׳י', err);
   }
   board.setAvatar(avatar);
   openLevel(Math.min(save.done, LEVELS.length - 1)); // השלב הבא שעוד לא סיימה
+  $('swipe').hidden = false; // נעלם בגרירה הראשונה, או לבד (maze.css)
 }
 
 init();

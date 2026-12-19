@@ -1,5 +1,5 @@
 // מנוע השכבות של האווטר: מצייר דמות + מה שהיא לובשת. בלי אחסון ובלי כסף.
-// משתמשים בו: החנות (avatar-store.html), מבוך הנבואה, ועמוד הניסיון ב-Design.info.
+// משתמשים בו: החנות (avatar-store.html), מבוך הטירה, ועמוד הניסיון ב-Design.info.
 //
 // דמות = { id, label, facing:{front,back}, base:{directions}, items:[...] }, מתוך
 // assets/avatars/catalog.json. הקטלוג נבנה ב-scripts/avatar-publish.py - לא עורכים אותו ביד.

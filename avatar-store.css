@@ -19,32 +19,35 @@ html:has(.store-body) { background: #0e1c33; }
 .purse { display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 16px 6px 12px; border-radius: 12px; background: #0a1628; border: 2px solid var(--gold-2); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .coin { display: inline-block; width: 1.25em; height: 1.25em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3bd, #f7c83f 45%, #c98612 100%); box-shadow: inset 0 0 0 2px #b9770f; flex: none; }
 
-.store-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); align-items: start; }
+/* הדמות משמאל ונשארת במקום, האביזרים מימין ונגללים */
+.store-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: start; }
+.hero-card { grid-column: 2; grid-row: 1; }
 .shelf-side { grid-column: 1; grid-row: 1; min-width: 0; }
 
 /* הדמות */
-.hero-card { grid-column: 2; grid-row: 1; position: sticky; top: 12px; text-align: center; border-radius: 18px; border: 3px solid var(--gold); box-shadow: 0 0 0 4px var(--navy), 0 0 0 5px var(--gold-2), 0 14px 34px rgb(0 0 0 / .4); background: radial-gradient(80% 60% at 50% 42%, #5f9fd6 0%, #2f5f94 48%, #1b3960 100%); padding: 8px 8px 14px; }
-.hero-stage { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; }
-.hero-avatar { position: absolute; inset: 0; }
-.pedestal { position: absolute; inset-inline: 14%; bottom: 0; height: 13%; border-radius: 50%; background: radial-gradient(closest-side, #fff0bd 0%, #e0b25a 55%, #7a5526 78%, transparent 80%); opacity: .75; }
+.hero-card { position: sticky; top: 10px; display: flex; flex-direction: column; height: calc(100dvh - 84px); min-height: 380px; text-align: center; border-radius: 18px; border: 3px solid var(--gold); background: radial-gradient(80% 60% at 50% 45%, #5f9fd6 0%, #2f5f94 48%, #1b3960 100%); padding: 8px 8px 10px; }
+.hero-stage { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; border-radius: 12px; }
+/* ריבוע הקנבס של הדמות. הגודל והמקום: frameHero() ב-avatar-store.js */
+.hero-avatar { position: absolute; left: 0; top: 0; }
+.pedestal { position: absolute; inset-inline: 8%; bottom: 0; height: min(13%, 70px); border-radius: 50%; background: radial-gradient(closest-side, #fff0bd 0%, #e0b25a 55%, #7a5526 78%, transparent 80%); opacity: .75; }
 .hero-stage.cheer .hero-avatar { animation: hop .6s cubic-bezier(.3, 1.6, .5, 1); }
 .hero-stage.cheer::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgb(255 240 180 / .85), transparent 62%); animation: flash .7s ease-out forwards; pointer-events: none; }
 @keyframes hop { 0% { transform: none; } 40% { transform: translateY(-4%) scale(1.03); } 100% { transform: none; } }
 @keyframes flash { from { opacity: 1; } to { opacity: 0; } }
 
 /* לוחית שם עם מסמרות, כמו בגיליונות הקונספט */
-.plate { display: inline-flex; align-items: center; gap: 12px; margin-block: 10px 12px; padding: 6px 14px; border-radius: 10px; background: linear-gradient(#2b5078, #1a3556); border: 3px solid var(--gold); font-weight: 800; font-size: 1.2rem; }
+.plate { display: inline-flex; align-items: center; align-self: center; gap: 12px; margin-block: 8px 0; padding: 4px 14px; border-radius: 10px; background: linear-gradient(#2b5078, #1a3556); border: 3px solid var(--gold); font-weight: 800; font-size: 1.2rem; }
 .plate::before, .plate::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: inset 0 0 0 2px var(--gold-2); }
-.turn { display: block; margin-inline: auto; min-height: 44px; padding: 8px 20px; border-radius: 12px; border: 2px solid var(--line); background: var(--navy-2); color: var(--cream); font: 600 1rem var(--font-body); cursor: pointer; }
-.set-count { margin: 10px 0 0; color: var(--cream); }
+.turn { position: absolute; z-index: 60; inset-inline-end: 4px; top: 4px; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid var(--line); background: var(--navy-2); color: var(--cream); font: 700 1.4rem var(--font-body); cursor: pointer; }
+.set-count { margin: 6px 0 0; color: var(--cream); }
 
 /* בחירת דמות */
-.picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.pick { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; min-height: 76px; padding: 6px 12px; overflow: hidden; border-radius: 14px; border: 2px solid var(--line); background: linear-gradient(var(--navy-2), #10233d); color: var(--soft); font: 700 1.05rem var(--font-body); text-align: start; cursor: pointer; }
-.pick img { width: 54px; height: 64px; object-fit: cover; object-position: top; }
+.picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pick { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; height: 60px; padding: 2px 8px; overflow: hidden; border-radius: 12px; border: 2px solid var(--line); background: linear-gradient(var(--navy-2), #10233d); color: var(--soft); font: 700 1rem var(--font-body); cursor: pointer; }
+.pick img { width: 46px; height: 54px; object-fit: cover; object-position: top; }
 .pick[aria-pressed="true"] { border-color: var(--gold); background: linear-gradient(var(--blue-2), var(--blue)); color: #fff; }
 
-.status { min-height: 1.6em; margin: 10px 2px; font-weight: 600; color: #ffe29a; }
+.status { min-height: 1.6em; margin: 0 2px 8px; font-weight: 600; color: #ffe29a; }
 
 /* פריטים */
 .items { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); }
@@ -69,20 +72,33 @@ html:has(.store-body) { background: #0e1c33; }
 
 @media (hover: hover) { .buy:not(.off):hover, .pick:hover, .turn:hover, .store-back:hover { filter: brightness(1.12); } }
 
-@media (max-width: 1100px) {
-  .pick { grid-template-columns: 1fr; justify-items: center; gap: 2px; padding: 4px; min-height: 88px; font-size: .92rem; }
-  .pick img { height: 54px; }
+/* צר: רק הפרצוף בכפתור הדמות. השם שלה כתוב על הלוחית */
+@media (max-width: 1000px) {
+  .pick { padding: 2px; }
+  .pick span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-
-/* טלפון: הדמות נשארת למעלה, כדי שרואים עליה את הקנייה בלי לגלול */
+/* טלפון: אותו סידור. הדמות מקבלת יותר מחצי, והאביזרים בטור אחד */
 @media (max-width: 819px) {
-  .store-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .shelf-side, .hero-card { grid-column: 1; grid-row: auto; }
-  .hero-card { z-index: 20; top: 6px; display: grid; grid-template-columns: minmax(0, 52%) 1fr; align-items: center; column-gap: 6px; padding: 4px 8px; }
-  .hero-stage { grid-row: 1 / 4; max-height: 38vh; }
-  .plate { justify-self: center; margin-block: 8px 0; font-size: 1.05rem; padding: 4px 10px; gap: 8px; align-self: end; }
-  .set-count { margin: 0 0 6px; font-size: .92rem; align-self: start; }
-  .turn { margin-block: 6px; }
-  .items { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .store { padding-inline: 8px; }
+  .store-grid { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 6px; }
+  .hero-card { padding: 5px 5px 8px; height: calc(100dvh - 80px); }
+  .picker { gap: 4px; }
+  .pick { height: 54px; }
+  .pick img { width: 42px; height: 48px; }
+  .plate { font-size: 1.05rem; padding: 3px 10px; gap: 8px; }
+  .set-count { font-size: .95rem; }
+  .items { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .item h2 { min-height: 0; padding: 5px 6px; }
+  .item .pic { aspect-ratio: auto; height: 88px; }
+  .item .pic img { height: 78px; }
+  .price { margin: 4px 0; }
+  .buy { margin: 0 6px 7px; }
+  .status { font-size: .98rem; }
+}
+@media (min-width: 600px) and (max-width: 819px) { .items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* טלפון לרוחב */
+@media (max-height: 520px) {
+  .hero-card { height: calc(100dvh - 20px); min-height: 0; }
+  .plate, .set-count { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-stage.cheer .hero-avatar, .hero-stage.cheer::after { animation: none; opacity: 1; } .hero-stage.cheer::after { display: none; } }

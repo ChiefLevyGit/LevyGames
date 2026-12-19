@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ולידציה של מבוך הנבואה: node scripts/validate-prophecy-maze.mjs
+// ולידציה של מבוך הטירה: node scripts/validate-prophecy-maze.mjs
 // לכל שלב: אפשר לסיים, ואפשר לאסוף את *כל* מטבעות הכוכב, בתוך מספר הפקודות המותר.
 // הפתרון נבדק דרך המנוע האמיתי של המשחק, לא דרך החיפוש. ועוד: טבלת המטבעות של אלעד.
 import { LEVELS } from '../games/prophecy-maze/js/levels.js';

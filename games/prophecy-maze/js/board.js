@@ -8,15 +8,16 @@
 // בטלפון לאורך הרוחב הוא הגבול ויש גובה פנוי, אז k גדל והאריחים נעשים גבוהים וקריאים יותר.
 //
 // מבט: spin = כמה רבעי סיבוב הלוח מסובב על המסך (עם כיוון השעון). הרשת עצמה לא מסתובבת:
-// כל מה שתלוי בכיוון על המסך עובר דרך ground() ו-onScreen(), והשלב והנבואה לא יודעים מזה.
+// כל מה שתלוי בכיוון על המסך עובר דרך ground() ו-onScreen(), והשלב והצעדים לא יודעים מזה.
 
 import { mountAvatar } from '../../../js/avatar-view.js?v=2';
 import { DELTA } from './engine.js?v=1';
 
 const K_MIN = 0.25;
 const K_MAX = 0.36;
-const K_TOP = 0.42; // כפתור "מבט מלמעלה". הציורים *-top.webp מצוירים בדיוק לזווית הזאת
-const SPIN_MS = 420;
+const K_TOP = 0.42; // הכי מלמעלה שאפשר. הציורים *-top.webp מצוירים בדיוק לזווית הזאת
+const K_SWAP = 0.385; // מכאן ומעלה האבן מצוירת במבט מלמעלה
+const SPIN_MS = 280;
 const STEP_MS = 520; // אריח אחד
 const BUMP = 0.2; // כמה מתקרבים (באריחים) למה שחוסם את הדרך
 const HEAD = 1.3; // מקום מעל הלוח לדמות שעומדת באריח האחורי
@@ -31,13 +32,13 @@ const DIRS = ['N', 'E', 'S', 'W'];
 // w = רוחב באריחים, b = כמה הקצה התחתון נמוך ממרכז האריח כש-k = 0.25 (b שלילי = מרחף)
 const SPRITES = {
   wall: { w: 0.94, b: 0.245 }, 'wall-torch': { w: 0.94, b: 0.245 }, well: { w: 0.84, b: 0.25 },
-  chest: { w: 0.7, b: 0.2 }, coin: { w: 0.42, b: -0.1 },
+  gate: { w: 0.8, b: 0.19 }, coin: { w: 0.36, b: -0.12 },
   fox: { w: 0.78, b: 0.18 }, bear: { w: 0.68, b: 0.2 }, frog: { w: 0.58, b: 0.17 },
   hedgehog: { w: 0.62, b: 0.17 }, owl: { w: 0.62, b: 0.19 },
 };
 
 const STONE = ['wall', 'wall-torch', 'well']; // מלמעלה רואים את האבן נמוכה, אז יש לה ציור נוסף
-const imgUrl = (name) => new URL(`../img/${name}.webp?v=2`, import.meta.url).href;
+const imgUrl = (name) => new URL(`../img/${name}.webp?v=3`, import.meta.url).href;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const wait = (ms) => new Promise((r) => { setTimeout(r, reduced.matches ? Math.min(ms, 120) : ms); });
 const div = (className, parent) => {
@@ -54,10 +55,10 @@ export class Board {
     this.spin = 0; // שבר רק בזמן האנימציה
     this.spinTo = 0;
     this.fromAbove = false;
-    this.pan = { x: 0, y: 0 };
+    this.wantK = null; // null = הזווית שהכי מתאימה למסך
     this.lead = 'a'; // הרגל שיצאה קדימה בצעד האחרון
-    this.onView = () => {}; // נקרא כשהמבט משתנה, כדי שהכפתורים יתעדכנו
-    this.preload = STONE.map((name) => Object.assign(new Image(), { src: imgUrl(`${name}-top`) })); // שהחלפת זווית לא תהבהב
+    this.onDrag = () => {}; // נקרא כשמתחילים לגרור
+    this.preload = [...STONE.map((name) => `${name}-top`), 'gate-open'].map((name) => Object.assign(new Image(), { src: imgUrl(name) })); // שההחלפה לא תהבהב
     new ResizeObserver(() => this.fit()).observe(host);
     this.wireDrag();
   }
@@ -69,17 +70,16 @@ export class Board {
     if (!this.level) return;
     const side = this.level.width + this.level.height; // סיבוב ברבעים לא משנה את הרוחב והגובה על המסך
     const air = HEAD + BASE + 0.08;
-    const low = this.fromAbove ? K_TOP : K_MIN;
+    const low = this.wantK ?? K_MIN;
     const tw = Math.floor(Math.min(
       this.host.clientWidth / (side / 2 + 0.08),
       this.host.clientHeight / (side * low + air),
       230,
     ));
-    this.k = Math.max(low, Math.min(Math.max(low, K_MAX), (this.host.clientHeight / tw - air) / side)); // הגובה שנשאר הולך לאריחים
+    this.k = this.wantK ?? Math.max(low, Math.min(K_MAX, (this.host.clientHeight / tw - air) / side)); // הגובה שנשאר הולך לאריחים
     this.root.style.setProperty('--tw', `${tw}px`);
     this.root.style.setProperty('--k', this.k.toFixed(4));
     this.drawGround();
-    this.moveTo(this.pan.x, this.pan.y);
   }
 
   // נקודה ברשת (0,0 = מרכז האריח הראשון) -> מקום על הקרקע אחרי הסיבוב, ביחס למרכז הלוח
@@ -109,20 +109,19 @@ export class Board {
     node.style.top = `calc(var(--tw) * (${HEAD + Math.min(0, b)} + ${half + g.x + g.y + Math.max(0, b) * 4} * var(--k)))`;
   }
 
-  /* ---------- מבט: סיבוב, זווית, הזזה ---------- */
+  /* ---------- מבט: סיבוב וזווית ---------- */
 
-  // by = 1: הצד הקרוב נע שמאלה על המסך. by = -1: ימינה
-  rotate(by) {
-    this.spinTo += by;
-    this.onView();
+  // מחליק לרבע הסיבוב to. הציורים דו-ממדיים ונכונים רק ברבעים, אז הלוח לא נשאר באמצע
+  rotateTo(to) {
+    this.spinTo = to;
     cancelAnimationFrame(this.spinFrame);
     const from = this.spin;
     const start = performance.now();
     const frame = (now) => {
       const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - start) / SPIN_MS));
-      this.spin = t < 1 ? from + (this.spinTo - from) * (1 - (1 - t) ** 3) : this.spinTo;
+      this.spin = t < 1 ? from + (to - from) * (1 - (1 - t) ** 3) : to;
       if (t < 1) this.spinFrame = requestAnimationFrame(frame);
-      else this.spin = this.spinTo = ((this.spinTo % 4) + 4) % 4;
+      else this.spin = this.spinTo = ((to % 4) + 4) % 4;
       this.drawSpin();
     };
     this.spinFrame = requestAnimationFrame(frame);
@@ -130,50 +129,50 @@ export class Board {
 
   art(name) { return imgUrl(this.fromAbove && STONE.includes(name) ? `${name}-top` : name); }
 
-  tilt() {
-    this.fromAbove = !this.fromAbove;
-    this.root.classList.toggle('from-above', this.fromAbove);
-    for (const { node, name } of this.sprites) if (STONE.includes(name)) node.firstChild.src = this.art(name);
+  // k = זווית הראייה שהיא בחרה. נשארת גם בשלב הבא
+  tiltTo(k) {
+    this.wantK = Math.max(K_MIN, Math.min(K_TOP, k));
+    const above = this.wantK > K_SWAP;
+    if (above !== this.fromAbove) {
+      this.fromAbove = above;
+      this.root.classList.toggle('from-above', above);
+      for (const { node, name } of this.sprites) if (STONE.includes(name)) node.firstChild.src = this.art(name);
+    }
     this.fit();
-    this.onView();
   }
 
-  get moved() { return this.spinTo % 4 !== 0 || this.pan.x !== 0 || this.pan.y !== 0; }
-
-  // חזרה למבט הרגיל. זווית הראייה היא העדפה, אז היא נשארת
-  recenter() {
-    this.moveTo(0, 0);
-    const back = ((this.spinTo % 4) + 4) % 4;
-    if (back) this.rotate(back === 3 ? 1 : -back);
-    else this.onView();
-  }
-
-  // מרכז הלוח נשאר תמיד בתוך הסצנה, אז אי אפשר לאבד אותו
-  moveTo(x, y) {
-    const limit = (v, size) => Math.round(Math.max(-size / 2, Math.min(size / 2, v))) || 0;
-    this.pan = { x: limit(x, this.host.clientWidth), y: limit(y, this.host.clientHeight) };
-    this.root.style.translate = `${this.pan.x}px ${this.pan.y}px`;
-  }
-
+  // אצבע (או עכבר) על הלוח: לצדדים מסובבת, למעלה ולמטה משנה זווית. כשעוזבים הלוח ננעל על הצד הקרוב
   wireDrag() {
     let drag = null;
     this.host.addEventListener('pointerdown', (e) => {
-      if (drag || e.button !== 0) return;
-      drag = { id: e.pointerId, x: e.clientX - this.pan.x, y: e.clientY - this.pan.y, sx: e.clientX, sy: e.clientY, on: false };
+      if (drag || e.button !== 0 || !this.level) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, axis: null };
     });
     this.host.addEventListener('pointermove', (e) => {
       if (e.pointerId !== drag?.id) return;
-      if (!drag.on) { // נגיעה רועדת של ילדה היא לא גרירה
-        if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 8) return;
-        drag.on = true;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.axis) { // נגיעה רועדת של ילדה היא לא גרירה. הכיוון הראשון קובע, כדי שסיבוב לא ישנה גם זווית
+        if (Math.hypot(dx, dy) < 8) return;
+        cancelAnimationFrame(this.spinFrame);
+        Object.assign(drag, { axis: Math.abs(dx) > Math.abs(dy) ? 'spin' : 'tilt', x: e.clientX, y: e.clientY, spin: this.spin, k: this.k });
         this.host.setPointerCapture(e.pointerId);
         this.host.classList.add('dragging');
+        this.onDrag();
+        return;
       }
-      this.moveTo(e.clientX - drag.x, e.clientY - drag.y);
-      this.onView();
+      if (drag.axis === 'tilt') { this.tiltTo(drag.k + dy * 0.0012); return; }
+      this.spin = drag.spin - dx / Math.min(240, this.host.clientWidth * 0.5); // חצי מסך = רבע סיבוב. הצד הקרוב הולך עם האצבע
+      this.drawSpin();
     });
     const end = (e) => {
       if (e.pointerId !== drag?.id) return;
+      if (drag.axis === 'spin') {
+        const turned = this.spin - drag.spin;
+        const near = Math.round(this.spin);
+        const flick = Math.abs(turned) > 0.18 && near === Math.round(drag.spin); // גם החלקה קצרה מסובבת
+        this.rotateTo(flick ? near + Math.sign(turned) : near);
+      }
       drag = null;
       this.host.classList.remove('dragging');
     };
@@ -198,7 +197,6 @@ export class Board {
     cancelAnimationFrame(this.spinFrame);
     this.spin = 0; // שלב חדש נפתח מהצד הרגיל
     this.spinTo = 0;
-    this.pan = { x: 0, y: 0 };
     this.sprites = [];
     const { width: w, height: h } = level;
     this.root.replaceChildren();
@@ -224,7 +222,7 @@ export class Board {
       const name = { pit: 'well', animal: o.variant }[o.type] || (i % 3 === 1 ? 'wall-torch' : 'wall');
       return [`${o.x},${o.y}`, this.sprite(name, o.x, o.y)];
     }));
-    this.chest = this.sprite('chest', level.battery.x, level.battery.y);
+    this.gate = this.sprite('gate', level.battery.x, level.battery.y);
 
     this.hero = div('hero', this.root);
     this.body = div('hero-body', this.hero);
@@ -240,7 +238,6 @@ export class Board {
       }
     } else div('hero-emoji', this.body).textContent = '🧙‍♀️';
     this.reset();
-    this.onView();
   }
 
   // הרצפה, וצד הבמה: פאות האבן שפונות אל הצופה
@@ -291,8 +288,8 @@ export class Board {
     this.stride(0);
     this.face(start.dir, start.x, start.y);
     this.coins.forEach((c) => c.classList.remove('taken'));
-    this.chest.classList.remove('open');
-    this.chest.firstChild.src = imgUrl('chest');
+    this.gate.classList.remove('open');
+    this.gate.firstChild.src = imgUrl('gate');
   }
 
   // x,y יכולים להיות באמצע צעד. z = פונקציה ולא מספר: אם הלוח מסתובב באמצע, הסדר מחושב מחדש
@@ -371,11 +368,11 @@ export class Board {
       if (collectedStar) this.coins.get(collectedStar).classList.add('taken');
       return undefined;
     }
-    if (event === 'win') { // נעצרת ליד התיבה ולא עליה
+    if (event === 'win') { // נעצרת לפני השער ולא עליו
       this.arrow.classList.add('off');
       if (!await this.walk(from.x + dx * 0.4, from.y + dy * 0.4, 300, () => near() + (this.depth(to.x, to.y) > near() ? 0 : -0.5))) return undefined;
-      this.chest.firstChild.src = imgUrl('chest-open');
-      this.chest.classList.add('open');
+      this.gate.firstChild.src = imgUrl('gate-open');
+      this.gate.classList.add('open');
       return wait(250);
     }
     // התנגשות: מתקרבים, נתקלים, חוזרים
@@ -396,18 +393,15 @@ export class Board {
     this.body.classList.add(name);
   }
 
-  // מטבעות שקופצים מהתיבה: אחד לכל מטבע שנכנס לארנק
-  async burst(count) {
+  // המטבע שקופץ מעל השער, עם הסכום שנכנס לארנק
+  async prize(amount) {
     const { x, y } = this.level.battery;
-    for (let i = 0; i < count; i += 1) {
-      const c = div('fly', this.root);
-      const dx = (((i * 0.618) % 1) - 0.5) * 1.8;
-      const dy = -0.9 - ((i * 0.37) % 0.7);
-      c.style.cssText = `--dx:${dx};--dy:${dy};animation-delay:${i * 60}ms`;
-      this.place(c, x, y, -0.15);
-      c.addEventListener('animationend', () => c.remove());
-    }
-    return wait(count ? 900 + count * 60 : 350);
+    const coin = div('prize', this.root);
+    div('prize-coin', coin);
+    div('prize-sum', coin).textContent = `+${amount}`;
+    this.place(coin, x, y, -0.72);
+    await wait(1500);
+    coin.remove();
   }
 
   cheer() { this.pulse('cheer'); }
