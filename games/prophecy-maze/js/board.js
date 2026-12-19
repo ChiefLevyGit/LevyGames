@@ -6,12 +6,17 @@
 //
 // --k הוא חצי הגובה של אריח (ביחידות רוחב): 0.25 = איזומטרי 2:1 רגיל, גבוה יותר = מבט יותר מלמעלה.
 // בטלפון לאורך הרוחב הוא הגבול ויש גובה פנוי, אז k גדל והאריחים נעשים גבוהים וקריאים יותר.
+//
+// מבט: spin = כמה רבעי סיבוב הלוח מסובב על המסך (עם כיוון השעון). הרשת עצמה לא מסתובבת:
+// כל מה שתלוי בכיוון על המסך עובר דרך ground() ו-onScreen(), והשלב והנבואה לא יודעים מזה.
 
 import { mountAvatar } from '../../../js/avatar-view.js?v=1';
 import { DELTA } from './engine.js?v=1';
 
 const K_MIN = 0.25;
 const K_MAX = 0.36;
+const K_TOP = 0.42; // כפתור "מבט מלמעלה". הציורים *-top.webp מצוירים בדיוק לזווית הזאת
+const SPIN_MS = 420;
 const HEAD = 1.3; // מקום מעל הלוח לדמות שעומדת באריח האחורי
 const BASE = 0.2; // עובי הבמה
 const PET_SLOTS = ['pet', 'petHead', 'petNeck']; // החיה רחבה מאריח, אז היא מחכה למסך הניצחון
@@ -20,6 +25,7 @@ const SCREEN = { // כיוון ברשת -> איזה ציור ולאיזה צד �
   N: { view: 'back', side: 'right' }, W: { view: 'back', side: 'left' },
 };
 const TURN = { N: 0, E: 90, S: 180, W: 270 };
+const DIRS = ['N', 'E', 'S', 'W'];
 // w = רוחב באריחים, b = כמה הקצה התחתון נמוך ממרכז האריח כש-k = 0.25 (b שלילי = מרחף)
 const SPRITES = {
   wall: { w: 0.94, b: 0.245 }, 'wall-torch': { w: 0.94, b: 0.245 }, well: { w: 0.84, b: 0.25 },
@@ -28,6 +34,7 @@ const SPRITES = {
   hedgehog: { w: 0.62, b: 0.17 }, owl: { w: 0.62, b: 0.19 },
 };
 
+const STONE = ['wall', 'wall-torch', 'well']; // מלמעלה רואים את האבן נמוכה, אז יש לה ציור נוסף
 const imgUrl = (name) => new URL(`../img/${name}.webp?v=2`, import.meta.url).href;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const wait = (ms) => new Promise((r) => { setTimeout(r, reduced.matches ? Math.min(ms, 120) : ms); });
@@ -42,7 +49,14 @@ export class Board {
   constructor(host) {
     this.host = host;
     this.root = div('board', host);
+    this.spin = 0; // שבר רק בזמן האנימציה
+    this.spinTo = 0;
+    this.fromAbove = false;
+    this.pan = { x: 0, y: 0 };
+    this.onView = () => {}; // נקרא כשהמבט משתנה, כדי שהכפתורים יתעדכנו
+    this.preload = STONE.map((name) => Object.assign(new Image(), { src: imgUrl(`${name}-top`) })); // שהחלפת זווית לא תהבהב
     new ResizeObserver(() => this.fit()).observe(host);
+    this.wireDrag();
   }
 
   // avatar = { char, worn } מהחנות, או null אם האווטרים לא נטענו (אז אמוג'י, והמשחק עובד)
@@ -50,37 +64,157 @@ export class Board {
 
   fit() {
     if (!this.level) return;
-    const side = this.level.width + this.level.height;
+    const side = this.level.width + this.level.height; // סיבוב ברבעים לא משנה את הרוחב והגובה על המסך
     const air = HEAD + BASE + 0.08;
+    const low = this.fromAbove ? K_TOP : K_MIN;
     const tw = Math.floor(Math.min(
       this.host.clientWidth / (side / 2 + 0.08),
-      this.host.clientHeight / (side * K_MIN + air),
+      this.host.clientHeight / (side * low + air),
       230,
     ));
-    const k = Math.max(K_MIN, Math.min(K_MAX, (this.host.clientHeight / tw - air) / side)); // הגובה שנשאר הולך לאריחים
-    this.root.style.setProperty('--tw', `${tw}px`);
-    this.root.style.setProperty('--k', k.toFixed(4));
-    this.drawBase(this.level.width, this.level.height, k);
+    this.k = Math.max(low, Math.min(Math.max(low, K_MAX), (this.host.clientHeight / tw - air) / side)); // הגובה שנשאר הולך לאריחים
+    this.noGlide(() => { // הלוח מחליף גודל בבת אחת, אז גם הדמות
+      this.root.style.setProperty('--tw', `${tw}px`);
+      this.root.style.setProperty('--k', this.k.toFixed(4));
+    });
+    this.drawGround();
+    this.moveTo(this.pan.x, this.pan.y);
   }
+
+  // נקודה ברשת (0,0 = מרכז האריח הראשון) -> מקום על הקרקע אחרי הסיבוב, ביחס למרכז הלוח
+  ground(x, y) {
+    const cos = Math.cos(this.spin * Math.PI / 2);
+    const sin = Math.sin(this.spin * Math.PI / 2);
+    const dx = x + 0.5 - this.level.width / 2;
+    const dy = y + 0.5 - this.level.height / 2;
+    const round = (n) => Math.round(n * 1e4) / 1e4; // cos(90°) הוא לא בדיוק 0
+    return { x: round(dx * cos - dy * sin), y: round(dx * sin + dy * cos) };
+  }
+
+  // כמה האריח קרוב לצופה. קובע מי מסתיר את מי
+  depth(x, y) {
+    const g = this.ground(x, y);
+    return g.x + g.y + (this.level.width + this.level.height) / 2 - 1;
+  }
+
+  // לאיזה כיוון על המסך פונה כיוון ברשת
+  onScreen(dir) { return SCREEN[DIRS[(((DIRS.indexOf(dir) + Math.round(this.spin)) % 4) + 4) % 4]]; }
 
   // מרכז אריח + b. תלוי ב---k, אז שינוי גודל מסך לא מחייב למקם מחדש
   place(node, x, y, b = 0) {
-    const deep = x + y + 1 + Math.max(0, b) * 4;
-    node.style.left = `calc(var(--tw) * ${this.level.height / 2 + (x - y) / 2})`;
-    node.style.top = `calc(var(--tw) * (${HEAD + Math.min(0, b)} + ${deep} * var(--k)))`;
+    const g = this.ground(x, y);
+    const half = (this.level.width + this.level.height) / 2;
+    node.style.left = `calc(var(--tw) * ${half / 2 + (g.x - g.y) / 2})`;
+    node.style.top = `calc(var(--tw) * (${HEAD + Math.min(0, b)} + ${half + g.x + g.y + Math.max(0, b) * 4} * var(--k)))`;
+  }
+
+  /* ---------- מבט: סיבוב, זווית, הזזה ---------- */
+
+  // by = 1: הצד הקרוב נע שמאלה על המסך. by = -1: ימינה
+  rotate(by) {
+    this.spinTo += by;
+    this.onView();
+    cancelAnimationFrame(this.spinFrame);
+    const from = this.spin;
+    const start = performance.now();
+    const frame = (now) => {
+      const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - start) / SPIN_MS));
+      this.spin = t < 1 ? from + (this.spinTo - from) * (1 - (1 - t) ** 3) : this.spinTo;
+      if (t < 1) this.spinFrame = requestAnimationFrame(frame);
+      else this.spin = this.spinTo = ((this.spinTo % 4) + 4) % 4;
+      this.drawSpin();
+    };
+    this.spinFrame = requestAnimationFrame(frame);
+  }
+
+  art(name) { return imgUrl(this.fromAbove && STONE.includes(name) ? `${name}-top` : name); }
+
+  tilt() {
+    this.fromAbove = !this.fromAbove;
+    this.root.classList.toggle('from-above', this.fromAbove);
+    for (const { node, name } of this.sprites) if (STONE.includes(name)) node.firstChild.src = this.art(name);
+    this.fit();
+    this.onView();
+  }
+
+  get moved() { return this.spinTo % 4 !== 0 || this.pan.x !== 0 || this.pan.y !== 0; }
+
+  // חזרה למבט הרגיל. זווית הראייה היא העדפה, אז היא נשארת
+  recenter() {
+    this.moveTo(0, 0);
+    const back = ((this.spinTo % 4) + 4) % 4;
+    if (back) this.rotate(back === 3 ? 1 : -back);
+    else this.onView();
+  }
+
+  // מרכז הלוח נשאר תמיד בתוך הסצנה, אז אי אפשר לאבד אותו
+  moveTo(x, y) {
+    const limit = (v, size) => Math.round(Math.max(-size / 2, Math.min(size / 2, v))) || 0;
+    this.pan = { x: limit(x, this.host.clientWidth), y: limit(y, this.host.clientHeight) };
+    this.root.style.translate = `${this.pan.x}px ${this.pan.y}px`;
+  }
+
+  wireDrag() {
+    let drag = null;
+    this.host.addEventListener('pointerdown', (e) => {
+      if (drag || e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX - this.pan.x, y: e.clientY - this.pan.y, sx: e.clientX, sy: e.clientY, on: false };
+    });
+    this.host.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== drag?.id) return;
+      if (!drag.on) { // נגיעה רועדת של ילדה היא לא גרירה
+        if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 8) return;
+        drag.on = true;
+        this.host.setPointerCapture(e.pointerId);
+        this.host.classList.add('dragging');
+      }
+      this.moveTo(e.clientX - drag.x, e.clientY - drag.y);
+      this.onView();
+    });
+    const end = (e) => {
+      if (e.pointerId !== drag?.id) return;
+      drag = null;
+      this.host.classList.remove('dragging');
+    };
+    this.host.addEventListener('pointerup', end);
+    this.host.addEventListener('pointercancel', end);
+    // בלי זה כרום רואה בגרירה מהירה החלקה, ובולע את ההקשה הראשונה שאחריה
+    this.host.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+  }
+
+  // משנה את מקום הדמות בלי שהיא "תלך" לשם
+  noGlide(change) {
+    this.hero?.classList.add('still');
+    change();
+    void this.hero?.offsetWidth;
+    this.hero?.classList.remove('still');
+  }
+
+  drawSpin() {
+    this.drawGround();
+    for (const { node, x, y, b } of this.sprites) {
+      this.place(node, x, y, b);
+      node.style.zIndex = String(10 + Math.round(this.depth(x, y) * 10));
+    }
+    this.noGlide(() => this.put(...this.heroAt)); // הסיבוב כבר מונפש בעצמו
+    this.faceView(this.dir);
   }
 
   load(level) {
     this.level = level;
+    cancelAnimationFrame(this.spinFrame);
+    this.spin = 0; // שלב חדש נפתח מהצד הרגיל
+    this.spinTo = 0;
+    this.pan = { x: 0, y: 0 };
+    this.sprites = [];
     const { width: w, height: h } = level;
     this.root.replaceChildren();
     this.root.style.cssText = `width:calc(var(--tw) * ${(w + h) / 2});height:calc(var(--tw) * (${HEAD + BASE} + ${w + h} * var(--k)))`;
     this.root.insertAdjacentHTML('beforeend', '<svg class="base" aria-hidden="true"></svg>');
-    this.fit();
 
-    const corner = `left:calc(var(--tw) * ${h / 2});top:calc(var(--tw) * ${HEAD});`;
+    const middle = `left:50%;top:calc(var(--tw) * (${HEAD} + ${(w + h) / 2} * var(--k)));width:calc(var(--tw) * ${w});height:calc(var(--tw) * ${h});`;
     const floor = div('floor', this.root);
-    floor.style.cssText = `${corner}grid-template-columns:repeat(${w}, var(--tw))`;
+    floor.style.cssText = `${middle}grid-template-columns:repeat(${w}, var(--tw))`;
     for (let y = 0; y < h; y += 1) {
       for (let x = 0; x < w; x += 1) {
         const tile = div(`tile${(x + y) % 2 ? ' alt' : ''}`, floor);
@@ -88,8 +222,9 @@ export class Board {
       }
     }
     const marks = div('floor marks', this.root); // אותה זווית כמו הרצפה, אבל מעל הכול: חומה לא מסתירה את החץ
-    marks.style.cssText = corner;
+    marks.style.cssText = middle;
     this.arrow = div('arrow', marks);
+    this.fit();
 
     this.coins = new Map(level.stars.map((s) => [`${s.x},${s.y}`, this.sprite('coin', s.x, s.y)]));
     this.things = new Map(level.obstacles.map((o, i) => {
@@ -109,32 +244,45 @@ export class Board {
       }
     } else div('hero-emoji', this.body).textContent = '🧙‍♀️';
     this.reset();
+    this.onView();
   }
 
-  // הצד של הבמה: שתי פאות אבן שרואים מלמטה
-  drawBase(w, h, k) {
-    const left = [0, HEAD + h * k];
-    const bottom = [w / 2, HEAD + (w + h) * k];
-    const right = [(w + h) / 2, HEAD + w * k];
-    const pt = ([x, y], dy = 0) => `${x * 100},${(y + dy) * 100}`;
-    const side = (a, b, cls) => `<polygon class="${cls}" points="${pt(a)} ${pt(b)} ${pt(b, BASE)} ${pt(a, BASE)}"/>`
-      + `<polyline points="${pt(a, BASE / 2)} ${pt(b, BASE / 2)}"/>`;
+  // הרצפה, וצד הבמה: פאות האבן שפונות אל הצופה
+  drawGround() {
+    const { k, level: { width: w, height: h } } = this;
+    const cos = Math.cos(this.spin * Math.PI / 2);
+    const sin = Math.sin(this.spin * Math.PI / 2);
+    const matrix = [(cos - sin) / 2, (cos + sin) * k, -(cos + sin) / 2, (cos - sin) * k].map((n) => n.toFixed(5));
+    for (const floor of this.root.querySelectorAll('.floor')) floor.style.transform = `matrix(${matrix}, 0, 0) translate(-50%, -50%)`;
+
+    const corners = [[0, 0], [w, 0], [w, h], [0, h]].map(([x, y]) => {
+      const g = this.ground(x - 0.5, y - 0.5);
+      return [(w + h) / 4 + (g.x - g.y) / 2, HEAD + ((w + h) / 2 + g.x + g.y) * k];
+    });
+    const pt = ([x, y], dy = 0) => `${(x * 100).toFixed(1)},${((y + dy) * 100).toFixed(1)}`;
     const svg = this.root.querySelector('.base');
     svg.setAttribute('viewBox', `0 0 ${(w + h) * 50} ${((w + h) * k + HEAD + BASE) * 100}`);
-    svg.innerHTML = side(left, bottom, 'lit') + side(bottom, right, 'dim');
+    svg.innerHTML = corners.map((b, i) => {
+      const a = corners[(i + 1) % 4];
+      if (a[0] >= b[0] - 0.001) return ''; // פאה אחורית
+      const cls = a[1] < b[1] ? 'lit' : 'dim';
+      return `<polygon class="${cls}" points="${pt(a)} ${pt(b)} ${pt(b, BASE)} ${pt(a, BASE)}"/>`
+        + `<polyline points="${pt(a, BASE / 2)} ${pt(b, BASE / 2)}"/>`;
+    }).join('');
   }
 
   sprite(name, x, y) {
     const { w, b } = SPRITES[name];
     const node = div(`sprite s-${name}`, this.root);
     node.style.width = `calc(var(--tw) * ${w})`;
-    node.style.zIndex = String(10 + (x + y) * 10);
+    node.style.zIndex = String(10 + Math.round(this.depth(x, y) * 10));
     const img = new Image();
-    img.src = imgUrl(name);
+    img.src = this.art(name);
     img.alt = '';
     img.draggable = false;
     node.append(img);
     this.place(node, x, y, b);
+    this.sprites.push({ node, name, x, y, b });
     return node;
   }
 
@@ -152,16 +300,23 @@ export class Board {
     this.hero.classList.remove('still');
   }
 
-  put(x, y, z = x + y) {
+  // z = פונקציה ולא מספר: אם הלוח מסתובב באמצע צעד, הסדר מחושב מחדש
+  put(x, y, z = () => this.depth(x, y)) {
+    this.heroAt = [x, y, z];
     this.place(this.hero, x, y, 0.133);
-    this.hero.style.zIndex = String(15 + Math.round(z * 10));
+    this.hero.style.zIndex = String(15 + Math.round(z() * 10));
   }
 
   face(dir, x, y) {
-    const { view, side } = SCREEN[dir];
     this.arrow.classList.remove('off');
     this.arrow.style.transform = `translate(calc(var(--tw) * ${x}), calc(var(--tw) * ${y})) rotate(${TURN[dir]}deg)`;
+    this.faceView(dir);
+  }
+
+  faceView(dir) {
+    this.dir = dir;
     if (!this.views) return;
+    const { view, side } = this.onScreen(dir);
     for (const [name, node] of Object.entries(this.views)) {
       node.classList.toggle('on', name === view);
       node.classList.toggle('flip', this.avatar.char.facing[name] !== side);
@@ -178,7 +333,8 @@ export class Board {
       return wait(330);
     }
     const { dx, dy } = DELTA[from.dir];
-    const front = Math.max(from.x + from.y, to.x + to.y); // בזמן תנועה הדמות מעל שני האריחים
+    const near = () => this.depth(from.x, from.y);
+    const front = () => Math.max(near(), this.depth(to.x, to.y)); // בזמן תנועה הדמות מעל שני האריחים
     if (event === 'move' || event === 'fall_pit') {
       this.put(to.x, to.y, front);
       this.arrow.classList.add('off');
@@ -195,7 +351,7 @@ export class Board {
       return wait(60);
     }
     if (event === 'win') { // נעצרת ליד התיבה ולא עליה
-      this.put(from.x + dx * 0.4, from.y + dy * 0.4, from.x + from.y + (dx + dy > 0 ? 0 : -0.5));
+      this.put(from.x + dx * 0.4, from.y + dy * 0.4, () => near() + (this.depth(to.x, to.y) > near() ? 0 : -0.5));
       this.arrow.classList.add('off');
       this.pulse('walk');
       await wait(430);
@@ -205,7 +361,7 @@ export class Board {
       return wait(250);
     }
     // התנגשות: מתקרבים, נתקלים, חוזרים
-    this.put(from.x + dx * 0.28, from.y + dy * 0.28, from.x + from.y);
+    this.put(from.x + dx * 0.28, from.y + dy * 0.28, near);
     await wait(260);
     if (stale()) return undefined;
     const thing = this.things.get(`${to.x},${to.y}`);

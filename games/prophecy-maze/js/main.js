@@ -2,10 +2,10 @@
 
 import { LEVELS } from './levels.js?v=2';
 import { CommandMazeEngine } from './engine.js?v=1';
-import { Board } from './board.js?v=2';
+import { Board } from './board.js?v=3';
 import { GAME_ID, loadSave, completeLevel } from './save.js?v=1';
 import { sfx, initMute, toggleMute } from './sound.js?v=1';
-import { coinsAtLevel } from '../../../js/coin-rules.js?v=2';
+import { coinsAtLevel } from '../../../js/coin-rules.js?v=3';
 import { loadCatalog, mountAvatar } from '../../../js/avatar-view.js?v=1';
 import { readAvatar, resolveAvatar } from '../../../js/avatar-state.js?v=1';
 
@@ -223,6 +223,14 @@ onClick('hintBtn', () => { $('fail').hidden = true; $('hint').hidden = !$('hint'
 onClick('hintOk', () => { $('hint').hidden = true; });
 onClick('levelsBtn', showLevels);
 onClick('levelsClose', () => $('levels').close());
+onClick('spinL', () => board.rotate(1));
+onClick('spinR', () => board.rotate(-1));
+onClick('tilt', () => board.tilt());
+onClick('recenter', () => board.recenter());
+board.onView = () => {
+  $('recenter').hidden = !board.moved;
+  $('tilt').setAttribute('aria-pressed', String(board.fromAbove));
+};
 onClick('next', () => { $('win').close(); openLevel(engine.currentLevelIndex + 1); });
 onClick('again', () => { $('win').close(); backToStart(); });
 $('win').addEventListener('cancel', backToStart);
