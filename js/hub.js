@@ -93,7 +93,7 @@ function greet(profile) {
 // הוידאו לא יורד עם הדף אלא כשהכרטיס נכנס למסך, ונעצר כשהוא יוצא -
 // חצי מגה שלא נטען סתם, ובלי לשרוף סוללה על כרטיס שאף אחד לא רואה.
 function wireCardVideos() {
-  const videos = [...grid.querySelectorAll('.game-video')];
+  const videos = [...grid.querySelectorAll('video.game-video')];
   if (!videos.length) return;
 
   // מי שביקש לצמצם תנועה במערכת ההפעלה מקבל את הפוסטר בלבד - הוידאו כלל לא יורד
