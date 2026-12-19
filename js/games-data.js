@@ -5,8 +5,9 @@
 // ברירת המחדל 'שלבים'. ה-id חייב להיות זהה ל-gameId שהמשחק שולח
 // ל-reportProgress() - זה מה שמחבר את ההתקדמות לכרטיס.
 //
-// video + poster (אופציונלי, תמיד יחד): קליפ 2:1 שמחליף את האמוג'י בראש
-// הכרטיס. הפאנל גדל לגובה באנר רק בכרטיסים כאלה. הוידאו נטען ומתנגן רק
+// poster (אופציונלי): תמונה 2:1 שמחליפה את האמוג'י בראש הכרטיס. הפאנל גדל
+// לגובה באנר רק בכרטיסים כאלה.
+// video (אופציונלי, רק יחד עם poster): קליפ 2:1 במקום התמונה. נטען ומתנגן רק
 // כשהכרטיס נכנס למסך, והפוסטר הוא מה שרואים לפני ובמצב "צמצום תנועה".
 // איך מייצרים - ראו CLAUDE.md, פרק "וידאו על כרטיס".
 export const GAMES = [
@@ -58,17 +59,17 @@ export const GAMES = [
     poster: 'assets/cards/little-detective.webp',
   },
   {
-    id: 'code-a-bot',
-    emoji: '🤖',
-    name: 'מבוך הפקודות',
-    description: 'תכנתו את רובי הרובוט! בונים תוכנית מפקודות — קדימה, שמאלה, ימינה — ומובילים אותו אל הסוללה. 15 שלבים עם בורות, חיות מפחידות וכוכבים.',
-    playUrl: 'games/code-a-bot/index.html',
-    instructionsUrl: 'games/code-a-bot/instructions.html',
-    playLabel: 'לתכנת את רובי!',
-    tags: ['חשיבה תכנותית', '15 שלבים', 'גילאי 5-9'],
-    gradient: ['#7DD3FC', '#C4B5FD'],
-    video: 'assets/cards/code-a-bot.mp4',
-    poster: 'assets/cards/code-a-bot.webp',
+    id: 'prophecy-maze',
+    emoji: '📜',
+    name: 'מבוך הנבואה',
+    description: 'כותבים נבואה של צעדים: קדימה, שמאלה, ימינה. הדמות שלך מגשימה אותה עד לתיבת האוצר. 20 מבוכים בטירה עם חומות, בארות וחיות, ומטבעות לחנות הדמויות.',
+    playUrl: 'games/prophecy-maze/index.html',
+    instructionsUrl: 'games/prophecy-maze/instructions.html',
+    playLabel: 'להגשים נבואה!',
+    tags: ['חשיבה תכנותית', '20 שלבים', 'גילאי 5-9'],
+    gradient: ['#5EEAD4', '#F0BD4A'],
+    badge: 'חדש!',
+    poster: 'assets/cards/prophecy-maze.webp',
   },
   {
     id: 'alfa-town',
@@ -141,4 +142,10 @@ export const GAMES = [
     video: 'assets/cards/beat-trouble.mp4',
     poster: 'assets/cards/beat-trouble.webp',
   },
+];
+
+// משחקים שירדו מהפורטל. ההתקדמות וזמן המשחק של הבנות נשארו שמורים, ודף השיאים
+// צריך שם להציג במקום id גולמי. בלי כרטיס ובלי קישור.
+export const RETIRED_GAMES = [
+  { id: 'code-a-bot', emoji: '🤖', name: 'מבוך הפקודות' }, // הוחלף ב-prophecy-maze, 19/12/2026
 ];

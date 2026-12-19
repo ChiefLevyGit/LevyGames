@@ -4,7 +4,7 @@
 //
 // שמות פרופילים הם קלט משתמשת -> textContent בלבד, אף פעם לא innerHTML.
 
-import { GAMES } from './games-data.js?v=15';
+import { GAMES, RETIRED_GAMES } from './games-data.js?v=16';
 import { ensureProfile } from './profile-gate.js?v=2';
 import { listProfiles } from './profiles.js?v=2';
 import { readAllProgress, readFor, write, STATS_NS, dayKey } from './storage.js?v=2';
@@ -17,7 +17,7 @@ const CHART_DAYS = 14;
 const WEEKDAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
 
 const $ = (id) => document.getElementById(id);
-const gameById = Object.fromEntries(GAMES.map((g) => [g.id, g]));
+const gameById = Object.fromEntries([...GAMES, ...RETIRED_GAMES].map((g) => [g.id, g]));
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -292,7 +292,7 @@ function renderDailyChart(data) {
 function renderGameShare(data) {
   const box = $('gameShare');
   box.replaceChildren();
-  const rows = GAMES
+  const rows = [...GAMES, ...RETIRED_GAMES]
     .map((g) => ({ game: g, ms: data.stats.games[g.id]?.ms || 0, sessions: data.stats.games[g.id]?.sessions || 0 }))
     .filter((r) => r.ms > 0 || r.sessions > 0)
     .sort((a, b) => b.ms - a.ms);

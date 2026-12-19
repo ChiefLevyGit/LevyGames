@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>מבוך הנבואה | Levy Games</title>
+<meta name="description" content="כותבים נבואה של צעדים, והדמות מגשימה אותה. 20 מבוכים בטירה, עם חומות, בארות, חיות ותיבת אוצר.">
+<meta name="theme-color" content="#0b2229">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Levy Games">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="מבוך הנבואה">
+<meta property="og:description" content="כותבים נבואה של צעדים, והדמות מגשימה אותה.">
+<meta property="og:url" content="https://chieflevygit.github.io/LevyGames/games/prophecy-maze/">
+<meta property="og:image" content="https://chieflevygit.github.io/LevyGames/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Suez+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="maze.css?v=2">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-F" viewBox="0 0 24 24"><path d="M12 20V5"/><path d="m5 12 7-7 7 7"/></symbol>
+  <symbol id="i-L" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></symbol>
+  <symbol id="i-R" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></symbol>
+</svg>
+
+<header>
+  <a class="sq" href="../../index.html" aria-label="חזרה לפורטל">🏠</a>
+  <div class="title"><h1>מבוך הנבואה</h1><p><span class="no">שלב <span id="levelNo"></span><span class="wide-only"> מתוך <span id="levelTotal"></span>:</span></span> <span id="levelName"></span></p></div>
+  <button type="button" class="sq" id="levelsBtn" aria-label="בחירת שלב">🗺️</button>
+  <button type="button" class="sq" id="hintBtn" aria-label="רמז">💡</button>
+  <a class="sq wide-only" href="instructions.html" aria-label="הוראות">❓</a>
+  <button type="button" class="sq" id="mute" aria-label="השתקת צלילים">🔊</button>
+</header>
+
+<main>
+  <section class="scene" aria-label="המבוך">
+    <div class="stars" id="stars" role="img"></div>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <section class="desk" aria-label="הנבואה">
+    <div class="scroll">
+      <div class="scroll-head"><h2>הנבואה שלי</h2><span id="count" dir="ltr"></span><button type="button" id="clear">לנקות</button></div>
+      <p id="empty">בחרי צעדים, ו<span id="heroName">הדמות</span> תגשים אותם אחד אחרי השני.</p>
+      <div class="program" id="program"></div>
+      <p id="full" hidden>הנבואה מלאה. לחיצה על צעד מוחקת אותו.</p>
+    </div>
+    <div class="controls">
+    <div class="cmds" dir="ltr">
+      <button type="button" data-cmd="L" class="c-L"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-L"/></svg></span><span>פנייה שמאלה</span></button>
+      <button type="button" data-cmd="F" class="c-F"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-F"/></svg></span><span>קדימה</span></button>
+      <button type="button" data-cmd="R" class="c-R"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-R"/></svg></span><span>פנייה ימינה</span></button>
+    </div>
+    <button type="button" id="run">להגשים את הנבואה</button>
+    <!-- ההודעות יושבות על הכפתורים ולא על הלוח: ככה רואים איפה נתקענו, וגם את הצעד האדום -->
+    <div class="note" id="hint" role="status" hidden>
+      <span class="big" aria-hidden="true">💡</span><p id="hintText"></p>
+      <button type="button" id="hintOk">הבנתי</button>
+    </div>
+    <div class="note bad" id="fail" role="status" hidden>
+      <span class="big" id="failEmoji" aria-hidden="true"></span>
+      <div><strong id="failTitle"></strong><p id="failText"></p></div>
+      <button type="button" id="fix">לתקן</button>
+    </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="win" aria-labelledby="winTitle">
+  <div class="win-avatar" id="winAvatar"></div>
+  <h2 id="winTitle"></h2>
+  <div class="dots" id="winStars" aria-hidden="true"></div>
+  <p id="winStarsText"></p>
+  <div id="winPay"></div>
+  <button type="button" class="main" id="next">לשלב הבא</button>
+  <div class="row"><button type="button" id="again">לשחק שוב</button><a href="../../avatar-store.html">לחנות</a></div>
+</dialog>
+
+<dialog id="levels" aria-labelledby="levelsTitle">
+  <div class="dlg-head"><h2 id="levelsTitle">מפת הטירה</h2><button type="button" class="sq" id="levelsClose" aria-label="סגירה">✕</button></div>
+  <p><span id="levelsDone"></span> <a class="phone-only" href="instructions.html">איך משחקים?</a></p>
+  <div class="level-list" id="levelList"></div>
+</dialog>
+
+<script type="module" src="js/main.js?v=2"></script>
+</body>
+</html>

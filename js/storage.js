@@ -169,7 +169,7 @@ if (typeof window !== 'undefined') {
 // שעון זמן המשחק נטען רק בדפי משחק (games/<x>/...), לא בפורטל.
 // import דינמי ולא סטטי - playtime צריך את updateStats מכאן, ו-import סטטי היה מעגלי.
 if (typeof location !== 'undefined' && /\/games\/[^/]+\/(index\.html)?$/.test(location.pathname)) {
-  import('./playtime.js?v=3').then((m) => m.start({ updateStats, dayKey })).catch(() => {});
+  import('./playtime.js?v=4').then((m) => m.start({ updateStats, dayKey })).catch(() => {});
 }
 
 /* ================= מיגרציה חד-פעמית ================= */

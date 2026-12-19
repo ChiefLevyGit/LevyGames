@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>חנות הדמויות - Levy Games</title>
+<meta name="description" content="בוחרים דמות וקונים לה אביזרים במטבעות שמרוויחים במבוך הנבואה.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12233d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪙</text></svg>">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="avatar-store.css?v=1">
+</head>
+<body class="store-body">
+<div class="store">
+  <header class="store-bar">
+    <a class="store-back" href="index.html" aria-label="חזרה לפורטל"><span aria-hidden="true">→</span></a>
+    <h1>חנות הדמויות</h1>
+    <p class="purse" aria-live="polite"><i class="coin" aria-hidden="true"></i><strong id="balance">0</strong><span class="sr-only">מטבעות</span></p>
+    <button type="button" id="muteToggle" class="store-back" aria-pressed="false" aria-label="השתקת צלילים">🔊</button>
+  </header>
+
+  <div class="store-grid">
+    <section class="hero-card" aria-label="הדמות שלי">
+      <div class="hero-stage" id="stage"><div class="pedestal" aria-hidden="true"></div><div class="hero-avatar" id="avatar"></div></div>
+      <div class="plate"><span id="charName"></span></div>
+      <button type="button" class="turn" id="turn">לסובב ↻</button>
+      <p class="set-count" id="setCount"></p>
+    </section>
+
+    <section class="shelf-side">
+      <div class="picker" id="picker" role="group" aria-label="בחירת דמות"></div>
+      <p class="status" id="status" role="status"></p>
+      <div class="items" id="items"></div>
+      <p class="earn">מטבעות מרוויחים ב<a href="games/prophecy-maze/index.html">מבוך הנבואה</a>: 3 על כל שלב חדש, ובונוס בשלבים מיוחדים.</p>
+    </section>
+  </div>
+</div>
+<script type="module" src="js/avatar-store.js?v=2"></script>
+</body>
+</html>

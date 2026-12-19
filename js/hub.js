@@ -1,6 +1,6 @@
 // דף הבית: מוודא שיש פרופיל, ואז בונה את כרטיסי המשחקים עם ההתקדמות שלו.
 // ?v= בסוף הייבוא הוא cache-busting - ראו Design.info/tasks.md
-import { GAMES } from './games-data.js?v=15';
+import { GAMES } from './games-data.js?v=16';
 import { ensureProfile } from './profile-gate.js?v=2';
 import { readAllProgress, read, STATS_NS, dayKey } from './storage.js?v=2';
 import { summarize, computeAchievements } from './achievements.js?v=1';
@@ -49,10 +49,11 @@ function progressHTML(game, record) {
   return '';
 }
 
-// כרטיס עם וידאו מקבל פאנל באנר 2:1 במקום רצועת האמוג'י.
+// כרטיס עם תמונה או וידאו מקבל פאנל באנר 2:1 במקום רצועת האמוג'י.
 // preload="none" + data-src: הקובץ יורד רק כשהכרטיס נכנס למסך (ראו wireCardVideos).
 function panelContentHTML(game) {
-  if (!game.video) return `<span class="game-emoji" aria-hidden="true">${game.emoji}</span>`;
+  if (!game.poster) return `<span class="game-emoji" aria-hidden="true">${game.emoji}</span>`;
+  if (!game.video) return `<img class="game-video" src="${game.poster}" alt="" loading="lazy">`;
   return `
     <video class="game-video" data-src="${game.video}" poster="${game.poster}"
            muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -65,7 +66,7 @@ function cardHTML(game, record) {
   const playLabel = hasSave ? 'המשיכי! ▶' : (game.playLabel || '▶ שחקי');
   return `
     <article class="game-card" data-game-id="${game.id}">
-      <div class="game-icon-panel${game.video ? ' has-video' : ''}" style="background: linear-gradient(135deg, ${from}, ${to});">
+      <div class="game-icon-panel${game.poster ? ' has-video' : ''}" style="background: linear-gradient(135deg, ${from}, ${to});">
         ${game.badge ? `<span class="game-badge">${game.badge}</span>` : ''}
         ${panelContentHTML(game)}
       </div>

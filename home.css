@@ -68,12 +68,36 @@
 }
 @keyframes door-zoom { to { transform: scale(1.8); opacity: 0; } }
 
+/* חנות הדמויות: רצועה מתחת לדלתות, בצבעי החנות */
+.store-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 20px;
+  margin-top: 28px;
+  padding: 14px 24px;
+  border-radius: 24px;
+  border: 3px solid #f0bd4a;
+  background: linear-gradient(160deg, #1d3a63, #12233d);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease;
+}
+.store-strip:hover, .store-strip:focus-visible { transform: translateY(-3px); }
+.store-faces { display: flex; }
+.store-faces img { width: 76px; height: 76px; object-fit: contain; }
+.store-words { display: grid; gap: 2px; text-align: center; }
+.store-words strong { font-family: var(--font-heading); font-size: 1.5rem; color: #ffd76a; }
+.store-strip .door-cta { margin: 0; }
+
 .home-stats { text-align: center; margin-top: 28px; }
 .home-stats a { color: var(--primary); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
   .door-emoji, .door.opening .door-emoji { animation: none; }
-  .door, .door:hover { transform: none; }
+  .door, .door:hover, .store-strip:hover { transform: none; }
 }
 @media (max-width: 480px) {
   .door { min-height: 240px; padding: 28px 18px 22px; }

@@ -1,0 +1,1665 @@
+{
+ "v": 1,
+ "note": "Built by scripts/avatar-publish.py. Do not edit by hand.",
+ "target": 1000,
+ "characters": [
+  {
+   "id": "witch",
+   "label": "המכשפה",
+   "facing": {
+    "front": "left",
+    "back": "right"
+   },
+   "thumb": "witch/thumb.webp",
+   "base": {
+    "directions": {
+     "front": {
+      "image": "witch/base-front.webp",
+      "z": 10,
+      "anchors": {
+       "hatBand": [
+        487,
+        220
+       ],
+       "handR": [
+        340,
+        620
+       ],
+       "handL": [
+        613,
+        640
+       ],
+       "back": [
+        480,
+        450
+       ],
+       "pet": [
+        800,
+        975
+       ],
+       "neck": [
+        483,
+        428
+       ],
+       "wristR": [
+        366,
+        590
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "witch/hand-front-R.webp",
+        "z": 16
+       },
+       "handL": {
+        "image": "witch/hand-front-L.webp",
+        "z": 16
+       }
+      }
+     },
+     "back": {
+      "image": "witch/base-back.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        686,
+        622
+       ],
+       "handL": [
+        330,
+        640
+       ],
+       "wristR": [
+        664,
+        600
+       ],
+       "back": [
+        505,
+        470
+       ],
+       "pet": [
+        225,
+        975
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "witch/hand-back-R.webp",
+        "z": 16
+       }
+      }
+     }
+    }
+   },
+   "items": [
+    {
+     "id": "witch-staff",
+     "label": "מטה",
+     "slot": "handR",
+     "price": 180,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "witch/staff.webp",
+       "pivot": [
+        0.67,
+        0.518
+       ],
+       "size": [
+        203,
+        969
+       ]
+      },
+      "back": {
+       "src": "witch/staff.webp",
+       "pivot": [
+        0.67,
+        0.518
+       ],
+       "flipX": true,
+       "size": [
+        203,
+        969
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.78,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": -5,
+       "scale": 0.78,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "witch/icons/witch-staff.webp"
+    },
+    {
+     "id": "witch-broom",
+     "label": "מטאטא מעופף",
+     "slot": "back",
+     "price": 180,
+     "anchor": "back",
+     "images": {
+      "front": {
+       "src": "witch/broom.webp",
+       "pivot": [
+        0.5,
+        0.5
+       ],
+       "size": [
+        841,
+        929
+       ]
+      },
+      "back": {
+       "src": "witch/broom.webp",
+       "pivot": [
+        0.5,
+        0.5
+       ],
+       "flipX": true,
+       "size": [
+        841,
+        929
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 25,
+       "dy": -20,
+       "scale": 0.62,
+       "rot": 0,
+       "z": 5
+      },
+      "back": {
+       "dx": -20,
+       "dy": 20,
+       "scale": 0.62,
+       "rot": 0,
+       "z": 14
+      }
+     },
+     "icon": "witch/icons/witch-broom.webp"
+    },
+    {
+     "id": "witch-crystal-ball",
+     "label": "כדור בדולח",
+     "slot": "handL",
+     "price": 180,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "witch/crystal-ball.webp",
+       "pivot": [
+        0.5,
+        0.06
+       ],
+       "size": [
+        402,
+        512
+       ]
+      },
+      "back": {
+       "src": "witch/crystal-ball.webp",
+       "pivot": [
+        0.5,
+        0.06
+       ],
+       "size": [
+        402,
+        512
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.27,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.27,
+       "rot": 0,
+       "z": 5
+      }
+     },
+     "icon": "witch/icons/witch-crystal-ball.webp"
+    },
+    {
+     "id": "witch-spellbook",
+     "label": "ספר לחשים",
+     "slot": "handL",
+     "price": 90,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "witch/spellbook.webp",
+       "pivot": [
+        0.5,
+        0.1
+       ],
+       "size": [
+        507,
+        512
+       ]
+      },
+      "back": {
+       "src": "witch/spellbook.webp",
+       "pivot": [
+        0.5,
+        0.12
+       ],
+       "flipX": true,
+       "size": [
+        507,
+        512
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.25,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.25,
+       "rot": 0,
+       "z": 5
+      }
+     },
+     "icon": "witch/icons/witch-spellbook.webp"
+    },
+    {
+     "id": "witch-amulet",
+     "label": "קמע הירח",
+     "slot": "neck",
+     "price": 90,
+     "anchor": "neck",
+     "images": {
+      "front": {
+       "src": "witch/amulet.webp",
+       "pivot": [
+        0.5,
+        0
+       ],
+       "size": [
+        410,
+        600
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.145,
+       "rot": 0,
+       "z": 18
+      }
+     },
+     "icon": "witch/icons/witch-amulet.webp"
+    },
+    {
+     "id": "witch-potion",
+     "label": "שיקוי",
+     "slot": "handL",
+     "price": 52,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "witch/potion.webp",
+       "pivot": [
+        0.5,
+        0.17
+       ],
+       "size": [
+        334,
+        512
+       ]
+      },
+      "back": {
+       "src": "witch/potion.webp",
+       "pivot": [
+        0.5,
+        0.14
+       ],
+       "size": [
+        334,
+        512
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.22,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.22,
+       "rot": 0,
+       "z": 5
+      }
+     },
+     "icon": "witch/icons/witch-potion.webp"
+    },
+    {
+     "id": "witch-bracelet",
+     "label": "צמיד קסמים",
+     "slot": "wrist",
+     "price": 52,
+     "anchor": "wristR",
+     "images": {
+      "front": {
+       "src": "witch/bracelet.webp",
+       "pivot": [
+        0.47,
+        0.15
+       ],
+       "size": [
+        512,
+        333
+       ]
+      },
+      "back": {
+       "src": "witch/bracelet.webp",
+       "pivot": [
+        0.47,
+        0.15
+       ],
+       "flipX": true,
+       "size": [
+        512,
+        333
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.125,
+       "rot": 25,
+       "z": 17
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.125,
+       "rot": -25,
+       "z": 17
+      }
+     },
+     "icon": "witch/icons/witch-bracelet.webp"
+    },
+    {
+     "id": "witch-gem",
+     "label": "אבן לכובע",
+     "slot": "head",
+     "price": 34,
+     "anchor": "hatBand",
+     "images": {
+      "front": {
+       "src": "witch/hat-gem.webp",
+       "pivot": [
+        0.5,
+        0.5
+       ],
+       "size": [
+        436,
+        462
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.11,
+       "rot": 0,
+       "z": 20
+      }
+     },
+     "icon": "witch/icons/witch-gem.webp"
+    },
+    {
+     "id": "witch-cat",
+     "label": "חתול קוסמי",
+     "slot": "pet",
+     "price": 130,
+     "anchor": "pet",
+     "anchors": {
+      "front": {
+       "neck": [
+        0.614,
+        0.515
+       ]
+      },
+      "back": {
+       "neck": [
+        0.4,
+        0.47
+       ]
+      }
+     },
+     "images": {
+      "front": {
+       "src": "witch/cat-front.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        720,
+        835
+       ]
+      },
+      "back": {
+       "src": "witch/cat-back.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        663,
+        787
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.32,
+       "rot": 0,
+       "z": 20
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.33,
+       "rot": 0,
+       "z": 20
+      }
+     },
+     "icon": "witch/icons/witch-cat.webp"
+    },
+    {
+     "id": "witch-cat-collar",
+     "label": "קולר לחתול",
+     "slot": "petNeck",
+     "price": 12,
+     "anchor": "neck",
+     "parent": "witch-cat",
+     "images": {
+      "front": {
+       "src": "witch/cat-collar.webp",
+       "pivot": [
+        0.5,
+        0.3
+       ],
+       "size": [
+        512,
+        277
+       ]
+      },
+      "back": {
+       "src": "witch/cat-collar-back.webp",
+       "pivot": [
+        0.5,
+        0.5
+       ],
+       "flipX": true,
+       "size": [
+        512,
+        147
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.46,
+       "rot": 0,
+       "z": 21
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.43,
+       "rot": 0,
+       "z": 21
+      }
+     },
+     "icon": "witch/icons/witch-cat-collar.webp"
+    }
+   ]
+  },
+  {
+   "id": "ballerina",
+   "label": "הבלרינה",
+   "facing": {
+    "front": "right",
+    "back": "left"
+   },
+   "thumb": "ballerina/thumb.webp",
+   "base": {
+    "directions": {
+     "front": {
+      "image": "ballerina/base-front.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        297,
+        600
+       ],
+       "handL": [
+        712,
+        497
+       ],
+       "neck": [
+        492,
+        404
+       ],
+       "wristR": [
+        321,
+        573
+       ],
+       "pet": [
+        850,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "ballerina/hand-front-R.webp",
+        "z": 16
+       },
+       "handL": {
+        "image": "ballerina/hand-front-L.webp",
+        "z": 16
+       },
+       "armR": {
+        "image": "ballerina/hand-front-armR.webp",
+        "z": 16
+       }
+      }
+     },
+     "back": {
+      "image": "ballerina/base-back.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        740,
+        616
+       ],
+       "handL": [
+        306,
+        508
+       ],
+       "wristR": [
+        711,
+        589
+       ],
+       "pet": [
+        170,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "ballerina/hand-back-R.webp",
+        "z": 16
+       },
+       "handL": {
+        "image": "ballerina/hand-back-L.webp",
+        "z": 16
+       },
+       "armR": {
+        "image": "ballerina/hand-back-armR.webp",
+        "z": 16
+       }
+      }
+     }
+    }
+   },
+   "items": [
+    {
+     "id": "ballerina-wand",
+     "label": "שרביט סרט קסום",
+     "slot": "handR",
+     "price": 180,
+     "anchor": "handR",
+     "hand": "armR",
+     "images": {
+      "front": {
+       "src": "ballerina/wand.webp",
+       "pivot": [
+        0.39,
+        0.8
+       ],
+       "size": [
+        422,
+        800
+       ]
+      },
+      "back": {
+       "src": "ballerina/wand.webp",
+       "pivot": [
+        0.39,
+        0.8
+       ],
+       "flipX": true,
+       "size": [
+        422,
+        800
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.42,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.42,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "ballerina/icons/ballerina-wand.webp"
+    },
+    {
+     "id": "ballerina-music-box",
+     "label": "תיבת נגינה",
+     "slot": "handL",
+     "price": 180,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "ballerina/music-box.webp",
+       "pivot": [
+        0.4,
+        0.96
+       ],
+       "size": [
+        409,
+        512
+       ]
+      },
+      "back": {
+       "src": "ballerina/music-box.webp",
+       "pivot": [
+        0.4,
+        0.96
+       ],
+       "flipX": true,
+       "size": [
+        409,
+        512
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.26,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.26,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "ballerina/icons/ballerina-music-box.webp"
+    },
+    {
+     "id": "ballerina-wrap",
+     "label": "עליונית סרט זוהרת",
+     "slot": "body",
+     "price": 180,
+     "images": {
+      "front": {
+       "src": "ballerina/wrap-front.webp",
+       "replacesBase": true,
+       "size": [
+        1024,
+        1024
+       ]
+      },
+      "back": {
+       "src": "ballerina/wrap-back.webp",
+       "replacesBase": true,
+       "size": [
+        1024,
+        1024
+       ]
+      }
+     },
+     "place": {},
+     "icon": "ballerina/icons/ballerina-wrap.webp"
+    },
+    {
+     "id": "ballerina-jewelry-box",
+     "label": "תיבת תכשיטים",
+     "slot": "handL",
+     "price": 90,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "ballerina/jewelry-box.webp",
+       "pivot": [
+        0.5,
+        0.95
+       ],
+       "size": [
+        500,
+        512
+       ]
+      },
+      "back": {
+       "src": "ballerina/jewelry-box.webp",
+       "pivot": [
+        0.5,
+        0.95
+       ],
+       "flipX": true,
+       "size": [
+        500,
+        512
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.24,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.24,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "ballerina/icons/ballerina-jewelry-box.webp"
+    },
+    {
+     "id": "ballerina-fan",
+     "label": "מניפת תחרה",
+     "slot": "handR",
+     "price": 90,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "ballerina/lace-fan.webp",
+       "pivot": [
+        0.5,
+        0.87
+       ],
+       "size": [
+        600,
+        468
+       ]
+      },
+      "back": {
+       "src": "ballerina/lace-fan.webp",
+       "pivot": [
+        0.5,
+        0.87
+       ],
+       "flipX": true,
+       "size": [
+        600,
+        468
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.4,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.4,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "ballerina/icons/ballerina-fan.webp"
+    },
+    {
+     "id": "ballerina-harp",
+     "label": "תליון נבל",
+     "slot": "neck",
+     "price": 52,
+     "anchor": "neck",
+     "images": {
+      "front": {
+       "src": "ballerina/harp-pendant.webp",
+       "pivot": [
+        0.5,
+        0
+       ],
+       "size": [
+        461,
+        650
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 2,
+       "dy": 0,
+       "scale": 0.085,
+       "rot": 0,
+       "z": 18
+      }
+     },
+     "icon": "ballerina/icons/ballerina-harp.webp"
+    },
+    {
+     "id": "ballerina-shoes",
+     "label": "נעלי פואנט קסומות",
+     "slot": "feet",
+     "price": 52,
+     "images": {
+      "front": {
+       "src": "ballerina/shoes-front.webp",
+       "layer": true,
+       "z": 12,
+       "size": [
+        1024,
+        1024
+       ]
+      },
+      "back": {
+       "src": "ballerina/shoes-back.webp",
+       "layer": true,
+       "z": 12,
+       "size": [
+        1024,
+        1024
+       ]
+      }
+     },
+     "place": {},
+     "icon": "ballerina/icons/ballerina-shoes.webp"
+    },
+    {
+     "id": "ballerina-bracelet",
+     "label": "צמיד סרט אור",
+     "slot": "wrist",
+     "price": 34,
+     "anchor": "wristR",
+     "images": {
+      "front": {
+       "src": "ballerina/ribbon-bracelet.webp",
+       "pivot": [
+        0.5,
+        0.2
+       ],
+       "size": [
+        492,
+        315
+       ]
+      },
+      "back": {
+       "src": "ballerina/ribbon-bracelet.webp",
+       "pivot": [
+        0.5,
+        0.2
+       ],
+       "flipX": true,
+       "size": [
+        492,
+        315
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.09,
+       "rot": 38,
+       "z": 17
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.09,
+       "rot": -38,
+       "z": 17
+      }
+     },
+     "icon": "ballerina/icons/ballerina-bracelet.webp"
+    },
+    {
+     "id": "ballerina-swan",
+     "label": "ברבור מוזהב",
+     "slot": "pet",
+     "price": 130,
+     "anchor": "pet",
+     "anchors": {
+      "front": {
+       "head": [
+        0.784,
+        0.03
+       ]
+      },
+      "back": {
+       "head": [
+        0.2,
+        0.03
+       ]
+      }
+     },
+     "images": {
+      "front": {
+       "src": "ballerina/swan-front.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        700,
+        690
+       ]
+      },
+      "back": {
+       "src": "ballerina/swan-back.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        651,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.33,
+       "rot": 0,
+       "z": 20
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.33,
+       "rot": 0,
+       "z": 20
+      }
+     },
+     "icon": "ballerina/icons/ballerina-swan.webp"
+    },
+    {
+     "id": "ballerina-swan-crown",
+     "label": "כתר לברבור",
+     "slot": "petHead",
+     "price": 12,
+     "anchor": "head",
+     "parent": "ballerina-swan",
+     "images": {
+      "front": {
+       "src": "ballerina/swan-crown.webp",
+       "pivot": [
+        0.5,
+        0.8
+       ],
+       "size": [
+        396,
+        258
+       ]
+      },
+      "back": {
+       "src": "ballerina/swan-crown.webp",
+       "pivot": [
+        0.5,
+        0.8
+       ],
+       "flipX": true,
+       "size": [
+        396,
+        258
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.32,
+       "rot": 0,
+       "z": 21
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.32,
+       "rot": 0,
+       "z": 21
+      }
+     },
+     "icon": "ballerina/icons/ballerina-swan-crown.webp"
+    }
+   ]
+  },
+  {
+   "id": "inventor",
+   "label": "הממציאה",
+   "facing": {
+    "front": "right",
+    "back": "left"
+   },
+   "thumb": "inventor/thumb.webp",
+   "base": {
+    "directions": {
+     "front": {
+      "image": "inventor/base-front.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        334,
+        672
+       ],
+       "handL": [
+        676,
+        497
+       ],
+       "belt": [
+        530,
+        612
+       ],
+       "back": [
+        470,
+        500
+       ],
+       "pet": [
+        800,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "inventor/hand-front-R.webp",
+        "z": 16
+       },
+       "handL": {
+        "image": "inventor/hand-front-L.webp",
+        "z": 14
+       }
+      }
+     },
+     "back": {
+      "image": "inventor/base-back.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        698,
+        672
+       ],
+       "handL": [
+        334,
+        518
+       ],
+       "belt": [
+        500,
+        612
+       ],
+       "back": [
+        582,
+        500
+       ],
+       "pet": [
+        225,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "inventor/hand-back-R.webp",
+        "z": 16
+       },
+       "handL": {
+        "image": "inventor/hand-back-L.webp",
+        "z": 14
+       }
+      }
+     }
+    }
+   },
+   "items": [
+    {
+     "id": "inventor-wrench",
+     "label": "מפתח פלזמה",
+     "slot": "handR",
+     "price": 180,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "inventor/wrench.webp",
+       "pivot": [
+        0.55,
+        0.74
+       ],
+       "size": [
+        289,
+        800
+       ]
+      },
+      "back": {
+       "src": "inventor/wrench.webp",
+       "pivot": [
+        0.55,
+        0.74
+       ],
+       "flipX": true,
+       "size": [
+        289,
+        800
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "rot": -22,
+       "scale": 0.42,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 22,
+       "scale": 0.42,
+       "z": 15
+      }
+     },
+     "icon": "inventor/icons/inventor-wrench.webp"
+    },
+    {
+     "id": "inventor-gauntlet",
+     "label": "כפפת כוח מכנית",
+     "slot": "handR",
+     "price": 180,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "inventor/gauntlet.webp",
+       "pivot": [
+        0.46,
+        0.62
+       ],
+       "size": [
+        391,
+        600
+       ]
+      },
+      "back": {
+       "src": "inventor/gauntlet.webp",
+       "pivot": [
+        0.46,
+        0.62
+       ],
+       "flipX": true,
+       "size": [
+        391,
+        600
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.3,
+       "z": 17
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.3,
+       "z": 17
+      }
+     },
+     "icon": "inventor/icons/inventor-gauntlet.webp"
+    },
+    {
+     "id": "inventor-pack",
+     "label": "תיק סוללות אנרגיה",
+     "slot": "back",
+     "price": 180,
+     "anchor": "back",
+     "images": {
+      "front": {
+       "src": "inventor/pack.webp",
+       "pivot": [
+        0.5,
+        0.45
+       ],
+       "size": [
+        539,
+        600
+       ]
+      },
+      "back": {
+       "src": "inventor/pack.webp",
+       "pivot": [
+        0.5,
+        0.45
+       ],
+       "size": [
+        539,
+        600
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.44,
+       "z": 5
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.42,
+       "z": 12
+      }
+     },
+     "icon": "inventor/icons/inventor-pack.webp"
+    },
+    {
+     "id": "inventor-helmet",
+     "label": "קסדת מהנדסים",
+     "slot": "head",
+     "price": 90,
+     "images": {
+      "front": {
+       "src": "inventor/helmet-front.webp",
+       "layer": true,
+       "z": 11,
+       "size": [
+        1024,
+        1024
+       ]
+      },
+      "back": {
+       "src": "inventor/helmet-back.webp",
+       "layer": true,
+       "z": 11,
+       "size": [
+        1024,
+        1024
+       ]
+      }
+     },
+     "place": {},
+     "icon": "inventor/icons/inventor-helmet.webp"
+    },
+    {
+     "id": "inventor-drone",
+     "label": "רחפן כיס",
+     "slot": "air",
+     "price": 90,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "inventor/drone.webp",
+       "pivot": [
+        0.5,
+        1.0
+       ],
+       "size": [
+        600,
+        342
+       ]
+      },
+      "back": {
+       "src": "inventor/drone.webp",
+       "pivot": [
+        0.5,
+        1.0
+       ],
+       "flipX": true,
+       "size": [
+        600,
+        342
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 105,
+       "dy": -215,
+       "rot": 0,
+       "scale": 0.42,
+       "z": 18
+      },
+      "back": {
+       "dx": -85,
+       "dy": -225,
+       "rot": 0,
+       "scale": 0.42,
+       "z": 18
+      }
+     },
+     "icon": "inventor/icons/inventor-drone.webp"
+    },
+    {
+     "id": "inventor-toolbox",
+     "label": "ארגז כלים משוכלל",
+     "slot": "handL",
+     "price": 52,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "inventor/toolbox.webp",
+       "pivot": [
+        0.5,
+        0.95
+       ],
+       "size": [
+        512,
+        471
+       ]
+      },
+      "back": {
+       "src": "inventor/toolbox.webp",
+       "pivot": [
+        0.5,
+        0.95
+       ],
+       "flipX": true,
+       "size": [
+        512,
+        471
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 18,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.36,
+       "z": 15
+      },
+      "back": {
+       "dx": -14,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.36,
+       "z": 15
+      }
+     },
+     "icon": "inventor/icons/inventor-toolbox.webp"
+    },
+    {
+     "id": "inventor-watch",
+     "label": "שעון כיס קוונטי",
+     "slot": "belt",
+     "price": 52,
+     "anchor": "belt",
+     "images": {
+      "front": {
+       "src": "inventor/watch.webp",
+       "pivot": [
+        0.5,
+        0.03
+       ],
+       "size": [
+        296,
+        600
+       ]
+      },
+      "back": {
+       "src": "inventor/watch.webp",
+       "pivot": [
+        0.5,
+        0.03
+       ],
+       "flipX": true,
+       "size": [
+        296,
+        600
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.26,
+       "z": 13
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.26,
+       "z": 13
+      }
+     },
+     "icon": "inventor/icons/inventor-watch.webp"
+    },
+    {
+     "id": "inventor-screwdriver",
+     "label": "מברג קולי",
+     "slot": "handR",
+     "price": 34,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "inventor/screwdriver.webp",
+       "pivot": [
+        0.5,
+        0.78
+       ],
+       "size": [
+        167,
+        700
+       ]
+      },
+      "back": {
+       "src": "inventor/screwdriver.webp",
+       "pivot": [
+        0.5,
+        0.78
+       ],
+       "flipX": true,
+       "size": [
+        167,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "rot": -22,
+       "scale": 0.4,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 22,
+       "scale": 0.4,
+       "z": 15
+      }
+     },
+     "icon": "inventor/icons/inventor-screwdriver.webp"
+    },
+    {
+     "id": "inventor-puppy",
+     "label": "כלבלב רובוטי",
+     "slot": "pet",
+     "price": 130,
+     "anchor": "pet",
+     "anchors": {
+      "front": {
+       "head": [
+        0.62,
+        0.115
+       ]
+      },
+      "back": {
+       "head": [
+        0.37,
+        0.115
+       ]
+      }
+     },
+     "images": {
+      "front": {
+       "src": "inventor/puppy-front.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        593,
+        700
+       ]
+      },
+      "back": {
+       "src": "inventor/puppy-back.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "flipX": true,
+       "size": [
+        576,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.4,
+       "z": 20
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.4,
+       "z": 20
+      }
+     },
+     "icon": "inventor/icons/inventor-puppy.webp"
+    },
+    {
+     "id": "inventor-puppy-cap",
+     "label": "כובע מדחף לכלבלב",
+     "slot": "petHead",
+     "price": 12,
+     "anchor": "head",
+     "parent": "inventor-puppy",
+     "images": {
+      "front": {
+       "src": "inventor/cap.webp",
+       "pivot": [
+        0.5,
+        0.92
+       ],
+       "size": [
+        400,
+        395
+       ]
+      },
+      "back": {
+       "src": "inventor/cap.webp",
+       "pivot": [
+        0.5,
+        0.92
+       ],
+       "flipX": true,
+       "size": [
+        400,
+        395
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.62,
+       "z": 21
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "rot": 0,
+       "scale": 0.62,
+       "z": 21
+      }
+     },
+     "icon": "inventor/icons/inventor-puppy-cap.webp"
+    }
+   ]
+  }
+ ]
+}

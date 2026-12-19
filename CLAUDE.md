@@ -29,6 +29,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | בניית נתוני הפודקאסטים | `python scripts/podcasts/build_podcasts.py` → `podcasts/data/podcasts.json` |
 | יצירת סאונד (ElevenLabs) | `node scripts/generate-sound.mjs --only a,b --out <dir>` — מפתח ב-`.env.local` |
 | יצירת תמונה (Gemini) | `node scripts/gen-image.mjs --desc "..." --prompt "..." --ref a.png --out <path> [--dry-run]` — מפתח ב-`.env.local`, ledger ב-`Design.info/Design 2.0/_ledger.json`, לוח עלויות ב-`tools/cost-dashboard.html` |
+| פרסום האווטרים לאתר | `python scripts/avatar-publish.py` → `assets/avatars/` (נכשל אם סט לא מסתכם ב-1,000) |
+| ולידציית prophecy-maze | `node scripts/validate-prophecy-maze.mjs` (20 שלבים עד 7x7, כל שלב פתיר, כל המטבעות נגישים, טבלת המטבעות) |
 
 אין framework בדיקות: "בדיקה" = סקריפט ולידציה או e2e של המשחק הרלוונטי.
 
@@ -143,8 +145,8 @@ await reportProgress('my-game', { kind: 'session', hasSave: true });       // "�
 
 ## וידאו על כרטיס
 
-כרטיס יכול להציג קליפ קצר במקום האמוג'י. שני שדות ב-`js/games-data.js`,
-תמיד יחד:
+כרטיס יכול להציג קליפ קצר במקום האמוג'י. שני שדות ב-`js/games-data.js`
+(`poster` לבד = תמונה קבועה; `video` תמיד יחד עם `poster`):
 
 ```js
 video: 'assets/cards/<id>.mp4',
@@ -380,6 +382,24 @@ python -m http.server 8000     # מהשורש של LevyGames/
 
 צלילי הפורטל מסונתזים (`js/synth.js`) ולא קבצים. ההשתקה נשמרת במפתח הגלובלי
 `sound.muted`, משותף עם אלפא־טאון.
+
+---
+
+## אווטרים וחנות הדמויות (V2.0)
+
+```
+js/avatar-view.js     מנוע השכבות (ציור בלבד). החנות, המבוך ועמוד הניסיון - כולם דרכו
+js/avatar-state.js    avatar.v1: מי הדמות ומה היא לובשת. משחקים קוראים, רק החנות כותבת
+js/avatar-wallet.js   wallet.v1: מטבעות ומה קנוי
+js/coin-rules.js      כמה שווה כל שלב. פונקציות טהורות
+```
+
+- **אסור למשחק לכתוב לארנק.** הוא מדווח `reportProgress()`, והארנק משלם בכניסה לחנות.
+- **רק משחק שעבר לעיצוב של הדמויות מזכה במטבעות** (החלטת אלעד). משחק מזכה = שורה
+  ב-`LEVEL_RULES`. בלי שורה: 0. כרגע רק `prophecy-maze` (102 על כל 20 השלבים).
+- **משחק שיורד מהפורטל** עובר מ-`GAMES` ל-`RETIRED_GAMES`, כדי שדף השיאים ימשיך להציג את שמו.
+- **`assets/avatars/` נבנה, לא נערך ביד.** המקור ב-`Design.info/Design 2.0/<דמות>/`.
+- **אסור לשנות `id` של פריט** - הוא שמור בארנקים.
 
 ---
 
