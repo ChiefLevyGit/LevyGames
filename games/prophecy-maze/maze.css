@@ -83,16 +83,15 @@ main { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr)
 .sprite.nudge img { animation: nudge .4s; }
 .s-chest.open img { animation: pop .4s; }
 
-.hero { width: calc(var(--tw) * 2.05); height: calc(var(--tw) * 2.05); transition: left .42s linear, top .42s linear; }
-.hero.still { transition: none; }
+.hero { width: calc(var(--tw) * 2.05); height: calc(var(--tw) * 2.05); }
 .hero::before { inset-inline: 32%; bottom: 0; height: 10%; }
 .hero-body { position: absolute; inset: 0; transform-origin: 50% 96%; }
-.hero-view { position: absolute; inset: 0; visibility: hidden; }
+.hero-view { position: absolute; inset: 0; visibility: hidden; transform-origin: 50% 96%; }
 .hero-view.on { visibility: visible; }
-.hero-view.flip { transform: scaleX(-1); }
+.hero-view.flip { scale: -1 1; } /* לא transform: הוא של ההליכה (js/avatar-view.js) */
 .hero-emoji { position: absolute; inset: auto 0 4%; text-align: center; font-size: calc(var(--tw) * .8); line-height: 1; }
 .hop { animation: hop .3s; }
-.walk { animation: walk .42s; }
+.walk { animation: walk .52s; }
 .cheer { animation: cheer .5s 3; }
 .fall { animation: fall .65s forwards; }
 .fly {
@@ -239,5 +238,4 @@ dialog p { margin: 6px 0; font-weight: 500; }
 }
 @media (prefers-reduced-motion: reduce) {
   .s-coin img, .s-fox img, .sprite.nudge img, .s-chest.open img, .hop, .walk, .cheer { animation: none; }
-  .hero { transition-duration: .1s; }
 }

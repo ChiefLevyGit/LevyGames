@@ -55,6 +55,46 @@
         "image": "witch/hand-front-L.webp",
         "z": 16
        }
+      },
+      "legs": {
+       "under": {
+        "src": "witch/legs/base-front-under.webp",
+        "at": [
+         328,
+         718
+        ]
+       },
+       "over": {
+        "src": "witch/legs/base-front-over.webp",
+        "at": [
+         319,
+         130
+        ]
+       },
+       "a": {
+        "src": "witch/legs/base-front-a.webp",
+        "at": [
+         388,
+         690
+        ]
+       },
+       "b": {
+        "src": "witch/legs/base-front-b.webp",
+        "at": [
+         494,
+         690
+        ]
+       },
+       "pivots": {
+        "a": [
+         453,
+         721
+        ],
+        "b": [
+         523,
+         721
+        ]
+       }
       }
      },
      "back": {
@@ -86,6 +126,46 @@
        "handR": {
         "image": "witch/hand-back-R.webp",
         "z": 16
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "witch/legs/base-back-under.webp",
+        "at": [
+         417,
+         796
+        ]
+       },
+       "over": {
+        "src": "witch/legs/base-back-over.webp",
+        "at": [
+         314,
+         133
+        ]
+       },
+       "a": {
+        "src": "witch/legs/base-back-a.webp",
+        "at": [
+         426,
+         774
+        ]
+       },
+       "b": {
+        "src": "witch/legs/base-back-b.webp",
+        "at": [
+         510,
+         774
+        ]
+       },
+       "pivots": {
+        "a": [
+         464,
+         802
+        ],
+        "b": [
+         545,
+         802
+        ]
        }
       }
      }
@@ -606,6 +686,46 @@
         "image": "ballerina/hand-front-armR.webp",
         "z": 16
        }
+      },
+      "legs": {
+       "under": {
+        "src": "ballerina/legs/base-front-under.webp",
+        "at": [
+         420,
+         714
+        ]
+       },
+       "over": {
+        "src": "ballerina/legs/base-front-over.webp",
+        "at": [
+         276,
+         190
+        ]
+       },
+       "a": {
+        "src": "ballerina/legs/base-front-a.webp",
+        "at": [
+         422,
+         692
+        ]
+       },
+       "b": {
+        "src": "ballerina/legs/base-front-b.webp",
+        "at": [
+         478,
+         692
+        ]
+       },
+       "pivots": {
+        "a": [
+         461,
+         720
+        ],
+        "b": [
+         519,
+         720
+        ]
+       }
       }
      },
      "back": {
@@ -641,6 +761,46 @@
        "armR": {
         "image": "ballerina/hand-back-armR.webp",
         "z": 16
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "ballerina/legs/base-back-under.webp",
+        "at": [
+         469,
+         730
+        ]
+       },
+       "over": {
+        "src": "ballerina/legs/base-back-over.webp",
+        "at": [
+         267,
+         190
+        ]
+       },
+       "a": {
+        "src": "ballerina/legs/base-back-a.webp",
+        "at": [
+         463,
+         704
+        ]
+       },
+       "b": {
+        "src": "ballerina/legs/base-back-b.webp",
+        "at": [
+         544,
+         704
+        ]
+       },
+       "pivots": {
+        "a": [
+         516,
+         734
+        ],
+        "b": [
+         576,
+         734
+        ]
        }
       }
      }
@@ -758,7 +918,47 @@
        "size": [
         1024,
         1024
-       ]
+       ],
+       "legs": {
+        "under": {
+         "src": "ballerina/legs/wrap-front-under.webp",
+         "at": [
+          418,
+          714
+         ]
+        },
+        "over": {
+         "src": "ballerina/legs/wrap-front-over.webp",
+         "at": [
+          273,
+          191
+         ]
+        },
+        "a": {
+         "src": "ballerina/legs/wrap-front-a.webp",
+         "at": [
+          421,
+          692
+         ]
+        },
+        "b": {
+         "src": "ballerina/legs/wrap-front-b.webp",
+         "at": [
+          477,
+          692
+         ]
+        },
+        "pivots": {
+         "a": [
+          461,
+          720
+         ],
+         "b": [
+          519,
+          720
+         ]
+        }
+       }
       },
       "back": {
        "src": "ballerina/wrap-back.webp",
@@ -766,7 +966,47 @@
        "size": [
         1024,
         1024
-       ]
+       ],
+       "legs": {
+        "under": {
+         "src": "ballerina/legs/wrap-back-under.webp",
+         "at": [
+          480,
+          730
+         ]
+        },
+        "over": {
+         "src": "ballerina/legs/wrap-back-over.webp",
+         "at": [
+          265,
+          190
+         ]
+        },
+        "a": {
+         "src": "ballerina/legs/wrap-back-a.webp",
+         "at": [
+          463,
+          704
+         ]
+        },
+        "b": {
+         "src": "ballerina/legs/wrap-back-b.webp",
+         "at": [
+          544,
+          704
+         ]
+        },
+        "pivots": {
+         "a": [
+          516,
+          734
+         ],
+         "b": [
+          575,
+          734
+         ]
+        }
+       }
       }
      },
      "place": {},
@@ -913,7 +1153,33 @@
        "size": [
         1024,
         1024
-       ]
+       ],
+       "legs": {
+        "a": {
+         "src": "ballerina/legs/shoes-front-a.webp",
+         "at": [
+          421,
+          873
+         ]
+        },
+        "b": {
+         "src": "ballerina/legs/shoes-front-b.webp",
+         "at": [
+          477,
+          873
+         ]
+        },
+        "pivots": {
+         "a": [
+          461,
+          720
+         ],
+         "b": [
+          519,
+          720
+         ]
+        }
+       }
       },
       "back": {
        "src": "ballerina/shoes-back.webp",
@@ -922,7 +1188,33 @@
        "size": [
         1024,
         1024
-       ]
+       ],
+       "legs": {
+        "a": {
+         "src": "ballerina/legs/shoes-back-a.webp",
+         "at": [
+          461,
+          873
+         ]
+        },
+        "b": {
+         "src": "ballerina/legs/shoes-back-b.webp",
+         "at": [
+          544,
+          873
+         ]
+        },
+        "pivots": {
+         "a": [
+          516,
+          734
+         ],
+         "b": [
+          575,
+          734
+         ]
+        }
+       }
       }
      },
      "place": {},
@@ -1135,6 +1427,46 @@
         "image": "inventor/hand-front-L.webp",
         "z": 14
        }
+      },
+      "legs": {
+       "under": {
+        "src": "inventor/legs/base-front-under.webp",
+        "at": [
+         359,
+         710
+        ]
+       },
+       "over": {
+        "src": "inventor/legs/base-front-over.webp",
+        "at": [
+         297,
+         190
+        ]
+       },
+       "a": {
+        "src": "inventor/legs/base-front-a.webp",
+        "at": [
+         304,
+         688
+        ]
+       },
+       "b": {
+        "src": "inventor/legs/base-front-b.webp",
+        "at": [
+         457,
+         688
+        ]
+       },
+       "pivots": {
+        "a": [
+         408,
+         716
+        ],
+        "b": [
+         504,
+         716
+        ]
+       }
       }
      },
      "back": {
@@ -1170,6 +1502,46 @@
        "handL": {
         "image": "inventor/hand-back-L.webp",
         "z": 14
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "inventor/legs/base-back-under.webp",
+        "at": [
+         476,
+         710
+        ]
+       },
+       "over": {
+        "src": "inventor/legs/base-back-over.webp",
+        "at": [
+         292,
+         190
+        ]
+       },
+       "a": {
+        "src": "inventor/legs/base-back-a.webp",
+        "at": [
+         450,
+         688
+        ]
+       },
+       "b": {
+        "src": "inventor/legs/base-back-b.webp",
+        "at": [
+         573,
+         688
+        ]
+       },
+       "pivots": {
+        "a": [
+         525,
+         716
+        ],
+        "b": [
+         620,
+         716
+        ]
        }
       }
      }

@@ -15,15 +15,17 @@ export function loadCatalog() {
     return r.json();
   }).then((cat) => {
     const abs = (u) => new URL(u, CATALOG_URL).href;
+    const absLegs = (legs) => { for (const part of Object.values(legs || {})) if (part.src) part.src = abs(part.src); };
     for (const ch of cat.characters) {
       ch.thumb = abs(ch.thumb);
       for (const d of Object.values(ch.base.directions)) {
         d.image = abs(d.image);
         Object.values(d.hands || {}).forEach((h) => { h.image = abs(h.image); });
+        absLegs(d.legs);
       }
       for (const it of ch.items) {
         it.icon = abs(it.icon);
-        Object.values(it.images).forEach((im) => { im.src = abs(im.src); });
+        Object.values(it.images).forEach((im) => { im.src = abs(im.src); absLegs(im.legs); });
       }
     }
     return cat;
@@ -76,7 +78,8 @@ function boxOf(item, dir, base) {
 
 // stage = אלמנט בגודל 1024x1024 (מוקטן ב-CSS transform). מחליף את כל התוכן שלו.
 // onItem(node, item) נקרא לכל פריט שצויר - לעמוד הניסיון.
-export function drawAvatar(stage, char, worn, dir, { hideSlots = [], onItem = null } = {}) {
+// legs = לצייר את הרגליים כשכבות נפרדות, כדי ש-strideAvatar יוכל להזיז אותן. רק למי שהולך.
+export function drawAvatar(stage, char, worn, dir, { hideSlots = [], onItem = null, legs = false } = {}) {
   const base = char.base.directions[dir];
   const items = char.items.filter((i) => worn.has(i.id) && !hideSlots.includes(i.slot));
   const nodes = [];
@@ -90,8 +93,20 @@ export function drawAvatar(stage, char, worn, dir, { hideSlots = [], onItem = nu
   };
 
   // בגד שלם (עליונית): המודל צייר אותה לובשת אותו באותה תנוחה, אז הוא מחליף את הבסיס
-  const full = items.find((i) => i.images[dir]?.replacesBase);
-  nodes.push(img(full ? full.images[dir].src : base.image, `z-index:${base.z}`));
+  const full = items.find((i) => i.images[dir]?.replacesBase)?.images[dir];
+  const moving = { a: [], b: [] };
+  const part = (cut, name, z) => { // שכבה שנחתכה: at = המקום שלה על הקנבס, pivots = הנקודה שהרגל מסתובבת סביבה
+    if (!cut[name]) return;
+    const [x, y] = cut[name].at;
+    const pivot = cut.pivots[name];
+    const node = img(cut[name].src, `left:${x}px;top:${y}px;z-index:${z};pointer-events:none;`
+      + (pivot ? `transform-origin:${pivot[0] - x}px ${pivot[1] - y}px` : ''));
+    moving[name]?.push(node);
+    nodes.push(node);
+  };
+  const cut = legs && (full || base).legs;
+  if (cut) for (const name of ['under', 'b', 'a', 'over']) part(cut, name, base.z);
+  else nodes.push(img(full ? full.src : base.image, `z-index:${base.z}`));
 
   // שכבת יד: האצבעות מעל הפריט המוחזק, כדי שייראה אחוז ולא מודבק
   for (const [slot, hand] of Object.entries(base.hands || {})) {
@@ -103,7 +118,8 @@ export function drawAvatar(stage, char, worn, dir, { hideSlots = [], onItem = nu
     const p = item.place[dir];
     if (!im || im.replacesBase) continue;
     if (im.layer) { // שכבה בגודל הקנבס המלא שיושבת בדיוק על הבסיס (נעליים, קסדה)
-      nodes.push(img(im.src, `z-index:${im.z};pointer-events:none`));
+      if (cut && im.legs) for (const name of ['b', 'a']) part(im.legs, name, im.z);
+      else nodes.push(img(im.src, `z-index:${im.z};pointer-events:none`));
       continue;
     }
     if (!p) continue;
@@ -129,9 +145,31 @@ export function drawAvatar(stage, char, worn, dir, { hideSlots = [], onItem = nu
     nodes.push(node);
   }
   stage.replaceChildren(...nodes);
+  return cut ? moving : null;
 }
 
-// עוטף: יוצר בתוך host במה של 1024 שמוקטנת לרוחב שלו. מחזיר { draw(worn, dir, opts) }.
+/* ---------- הליכה ---------- */
+
+// כמה הרגל מתנופפת (מעלות), מתרוממת, ומתקרבת לצופה; וכמה הגוף יורד (%) ונוטה (מעלות) באמצע הצעד
+const WALK = { swing: 11, lift: 0.1, near: 0.04, dip: 1.2, lean: 0.8 };
+
+// תנוחה אחת באמצע צעד. p = 0..1 לאורך הצעד (ב-0 וב-1 הרגליים צמודות), lead = הרגל שיוצאת קדימה,
+// size = אורך הצעד (1 = אריח שלם). moving = מה ש-drawAvatar החזיר. host = העוטף של הבמה.
+function strideAvatar(host, moving, char, dir, p, lead, size) {
+  const open = Math.sin(Math.PI * p) * size;
+  const lift = Math.sin(2 * Math.PI * p) * size * WALK.lift; // חצי צעד לכל רגל
+  const ahead = char.facing[dir] === 'right' ? -1 : 1; // לאן "קדימה" בציור המקורי, לפני תמונת ראי
+  const near = dir === 'front' ? WALK.near : -WALK.near; // בחזית צועדים אל הצופה
+  const pose = (nodes, way, up) => {
+    for (const node of nodes) node.style.transform = `rotate(${way * ahead * WALK.swing * open}deg) scaleY(${1 + way * near * open - Math.max(0, up)})`;
+  };
+  pose(moving[lead], 1, lift);
+  pose(moving[lead === 'a' ? 'b' : 'a'], -1, -lift);
+  host.style.transform = `translateY(${WALK.dip * open}%) rotate(${-ahead * WALK.lean * open}deg)`;
+}
+
+// עוטף: יוצר בתוך host במה של 1024 שמוקטנת לרוחב שלו. מחזיר { draw(worn, dir, opts), stride(p, lead, size) }.
+// stride עובד רק אחרי draw עם legs: true, ורק לדמות שיש לה שכבות רגליים (walks). אחרת הוא לא עושה כלום.
 export function mountAvatar(host, char) {
   const stage = document.createElement('div');
   stage.style.cssText = `position:absolute;left:0;top:0;width:${CANVAS}px;height:${CANVAS}px;transform-origin:0 0;direction:ltr`;
@@ -139,5 +177,11 @@ export function mountAvatar(host, char) {
   const fit = () => { stage.style.transform = `scale(${host.clientWidth / CANVAS})`; };
   new ResizeObserver(fit).observe(host);
   fit();
-  return { stage, draw: (worn, dir, opts) => drawAvatar(stage, char, worn, dir, opts) };
+  let drawn = null;
+  return {
+    stage,
+    draw(worn, dir, opts) { drawn = { dir, moving: drawAvatar(stage, char, worn, dir, opts) }; },
+    get walks() { return Boolean(drawn?.moving); },
+    stride(p, lead = 'a', size = 1) { if (drawn?.moving) strideAvatar(host, drawn.moving, char, drawn.dir, p, lead, size); },
+  };
 }

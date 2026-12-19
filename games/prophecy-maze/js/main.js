@@ -2,11 +2,11 @@
 
 import { LEVELS } from './levels.js?v=2';
 import { CommandMazeEngine } from './engine.js?v=1';
-import { Board } from './board.js?v=3';
+import { Board } from './board.js?v=4';
 import { GAME_ID, loadSave, completeLevel } from './save.js?v=1';
 import { sfx, initMute, toggleMute } from './sound.js?v=1';
 import { coinsAtLevel } from '../../../js/coin-rules.js?v=3';
-import { loadCatalog, mountAvatar } from '../../../js/avatar-view.js?v=1';
+import { loadCatalog, mountAvatar } from '../../../js/avatar-view.js?v=2';
 import { readAvatar, resolveAvatar } from '../../../js/avatar-state.js?v=1';
 
 const $ = (id) => document.getElementById(id);
@@ -134,7 +134,8 @@ async function run() {
     drawProgram();
     if (step.event === 'turn') sfx.turn();
     else if (step.event === 'move' || step.event === 'win') sfx.step();
-    else setTimeout(step.event === 'fall_pit' ? sfx.fall : sfx.bump, 260);
+    else if (step.event === 'fall_pit') setTimeout(sfx.fall, 350);
+    else setTimeout(sfx.bump, 260);
     await board.step(step);
     if (token !== runToken) return;
     if (step.collectedStar) {

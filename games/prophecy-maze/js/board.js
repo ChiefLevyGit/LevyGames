@@ -10,13 +10,15 @@
 // מבט: spin = כמה רבעי סיבוב הלוח מסובב על המסך (עם כיוון השעון). הרשת עצמה לא מסתובבת:
 // כל מה שתלוי בכיוון על המסך עובר דרך ground() ו-onScreen(), והשלב והנבואה לא יודעים מזה.
 
-import { mountAvatar } from '../../../js/avatar-view.js?v=1';
+import { mountAvatar } from '../../../js/avatar-view.js?v=2';
 import { DELTA } from './engine.js?v=1';
 
 const K_MIN = 0.25;
 const K_MAX = 0.36;
 const K_TOP = 0.42; // כפתור "מבט מלמעלה". הציורים *-top.webp מצוירים בדיוק לזווית הזאת
 const SPIN_MS = 420;
+const STEP_MS = 520; // אריח אחד
+const BUMP = 0.2; // כמה מתקרבים (באריחים) למה שחוסם את הדרך
 const HEAD = 1.3; // מקום מעל הלוח לדמות שעומדת באריח האחורי
 const BASE = 0.2; // עובי הבמה
 const PET_SLOTS = ['pet', 'petHead', 'petNeck']; // החיה רחבה מאריח, אז היא מחכה למסך הניצחון
@@ -53,6 +55,8 @@ export class Board {
     this.spinTo = 0;
     this.fromAbove = false;
     this.pan = { x: 0, y: 0 };
+    this.lead = 'a'; // הרגל שיצאה קדימה בצעד האחרון
+    this.walked = { end: -1e9, frame: 0 }; // מתי הצעד האחרון נגמר, והשעה של הפריים שבו זה קרה
     this.onView = () => {}; // נקרא כשהמבט משתנה, כדי שהכפתורים יתעדכנו
     this.preload = STONE.map((name) => Object.assign(new Image(), { src: imgUrl(`${name}-top`) })); // שהחלפת זווית לא תהבהב
     new ResizeObserver(() => this.fit()).observe(host);
@@ -73,10 +77,8 @@ export class Board {
       230,
     ));
     this.k = Math.max(low, Math.min(Math.max(low, K_MAX), (this.host.clientHeight / tw - air) / side)); // הגובה שנשאר הולך לאריחים
-    this.noGlide(() => { // הלוח מחליף גודל בבת אחת, אז גם הדמות
-      this.root.style.setProperty('--tw', `${tw}px`);
-      this.root.style.setProperty('--k', this.k.toFixed(4));
-    });
+    this.root.style.setProperty('--tw', `${tw}px`);
+    this.root.style.setProperty('--k', this.k.toFixed(4));
     this.drawGround();
     this.moveTo(this.pan.x, this.pan.y);
   }
@@ -182,21 +184,13 @@ export class Board {
     this.host.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
   }
 
-  // משנה את מקום הדמות בלי שהיא "תלך" לשם
-  noGlide(change) {
-    this.hero?.classList.add('still');
-    change();
-    void this.hero?.offsetWidth;
-    this.hero?.classList.remove('still');
-  }
-
   drawSpin() {
     this.drawGround();
     for (const { node, x, y, b } of this.sprites) {
       this.place(node, x, y, b);
       node.style.zIndex = String(10 + Math.round(this.depth(x, y) * 10));
     }
-    this.noGlide(() => this.put(...this.heroAt)); // הסיבוב כבר מונפש בעצמו
+    this.put(...this.heroAt);
     this.faceView(this.dir);
   }
 
@@ -236,11 +230,14 @@ export class Board {
     this.hero = div('hero', this.root);
     this.body = div('hero-body', this.hero);
     this.views = null;
+    this.figures = [];
     if (this.avatar) {
       this.views = {};
       for (const view of ['front', 'back']) {
         this.views[view] = div('hero-view', this.body);
-        mountAvatar(this.views[view], this.avatar.char).draw(this.avatar.worn, view, { hideSlots: PET_SLOTS });
+        const figure = mountAvatar(this.views[view], this.avatar.char);
+        figure.draw(this.avatar.worn, view, { hideSlots: PET_SLOTS, legs: true });
+        this.figures.push(figure);
       }
     } else div('hero-emoji', this.body).textContent = '🧙‍♀️';
     this.reset();
@@ -289,22 +286,51 @@ export class Board {
   reset() {
     this.epoch = (this.epoch || 0) + 1; // עוצר צעד שעוד באוויר: הוא שייך ללוח הקודם
     const { start } = this.level;
-    this.hero.className = 'hero still';
     this.body.className = 'hero-body';
     this.put(start.x, start.y);
+    this.stride(0);
     this.face(start.dir, start.x, start.y);
     this.coins.forEach((c) => c.classList.remove('taken'));
     this.chest.classList.remove('open');
     this.chest.firstChild.src = imgUrl('chest');
-    void this.hero.offsetWidth; // בלי זה החזרה להתחלה מונפשת
-    this.hero.classList.remove('still');
   }
 
-  // z = פונקציה ולא מספר: אם הלוח מסתובב באמצע צעד, הסדר מחושב מחדש
+  // x,y יכולים להיות באמצע צעד. z = פונקציה ולא מספר: אם הלוח מסתובב באמצע, הסדר מחושב מחדש
   put(x, y, z = () => this.depth(x, y)) {
     this.heroAt = [x, y, z];
     this.place(this.hero, x, y, 0.133);
     this.hero.style.zIndex = String(15 + Math.round(z() * 10));
+  }
+
+  // שני הציורים זזים יחד, אז אם הלוח מסתובב באמצע צעד ההליכה ממשיכה מאותה תנוחה
+  stride(p, size = 1) {
+    if (reduced.matches) return;
+    for (const figure of this.figures) figure.stride(p, this.lead, size);
+  }
+
+  // הולכת ל-(x,y). מחזיר false אם עברו שלב או איפסו באמצע.
+  // הצעד הבא מתחיל בדיוק מהרגע שבו זה נגמר, אז בין אריחים אין עצירה
+  walk(x, y, time, z) {
+    const { epoch, heroAt: [fromX, fromY] } = this;
+    const ms = reduced.matches ? Math.min(time, 120) : time;
+    const size = Math.sqrt(Math.hypot(x - fromX, y - fromY)); // צעד קצר = רגליים פחות פתוחות
+    const next = performance.now() - this.walked.end < 50;
+    const now = next ? this.walked.frame : performance.now();
+    const start = next ? this.walked.end : now;
+    this.lead = this.lead === 'a' ? 'b' : 'a';
+    if (!this.figures.some((f) => f.walks)) this.pulse('walk'); // אמוג'י, או דמות בלי שכבות רגליים
+    return new Promise((done) => {
+      const frame = (t) => {
+        if (epoch !== this.epoch) { done(false); return; }
+        const p = Math.max(0, Math.min(1, (t - start) / ms));
+        this.put(fromX + (x - fromX) * p, fromY + (y - fromY) * p, z);
+        this.stride(p, size);
+        if (p < 1) { requestAnimationFrame(frame); return; }
+        this.walked = { end: start + ms, frame: t };
+        done(true);
+      };
+      frame(now);
+    });
   }
 
   face(dir, x, y) {
@@ -325,8 +351,6 @@ export class Board {
 
   // מנפיש צעד אחד של הסימולציה. נפתר כשהצעד נגמר.
   async step({ event, from, to, collectedStar }) {
-    const { epoch } = this;
-    const stale = () => epoch !== this.epoch;
     if (event === 'turn') {
       this.face(to.dir, to.x, to.y);
       this.pulse('hop');
@@ -336,11 +360,8 @@ export class Board {
     const near = () => this.depth(from.x, from.y);
     const front = () => Math.max(near(), this.depth(to.x, to.y)); // בזמן תנועה הדמות מעל שני האריחים
     if (event === 'move' || event === 'fall_pit') {
-      this.put(to.x, to.y, front);
       this.arrow.classList.add('off');
-      this.pulse('walk');
-      await wait(430);
-      if (stale()) return undefined;
+      if (!await this.walk(to.x, to.y, STEP_MS, front)) return undefined;
       this.put(to.x, to.y);
       if (event === 'fall_pit') {
         this.pulse('fall');
@@ -348,30 +369,25 @@ export class Board {
       }
       this.face(to.dir, to.x, to.y);
       if (collectedStar) this.coins.get(collectedStar).classList.add('taken');
-      return wait(60);
+      return undefined;
     }
     if (event === 'win') { // נעצרת ליד התיבה ולא עליה
-      this.put(from.x + dx * 0.4, from.y + dy * 0.4, () => near() + (this.depth(to.x, to.y) > near() ? 0 : -0.5));
       this.arrow.classList.add('off');
-      this.pulse('walk');
-      await wait(430);
-      if (stale()) return undefined;
+      if (!await this.walk(from.x + dx * 0.4, from.y + dy * 0.4, 300, () => near() + (this.depth(to.x, to.y) > near() ? 0 : -0.5))) return undefined;
       this.chest.firstChild.src = imgUrl('chest-open');
       this.chest.classList.add('open');
       return wait(250);
     }
     // התנגשות: מתקרבים, נתקלים, חוזרים
-    this.put(from.x + dx * 0.28, from.y + dy * 0.28, near);
-    await wait(260);
-    if (stale()) return undefined;
+    if (!await this.walk(from.x + dx * BUMP, from.y + dy * BUMP, 260, near)) return undefined;
     const thing = this.things.get(`${to.x},${to.y}`);
     if (thing) {
       thing.classList.remove('nudge');
       void thing.offsetWidth;
       thing.classList.add('nudge');
     }
-    this.put(from.x, from.y);
-    return wait(430);
+    if (!await this.walk(from.x, from.y, 260, near)) return undefined;
+    return wait(170);
   }
 
   pulse(name) {

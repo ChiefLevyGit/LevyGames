@@ -3,7 +3,7 @@
 // המחירים והפריטים: assets/avatars/catalog.json (נבנה ב-scripts/avatar-publish.py).
 
 import { ensureProfile } from './profile-gate.js?v=2';
-import { loadCatalog, mountAvatar, wearItem, takeOffItem } from './avatar-view.js?v=1';
+import { loadCatalog, mountAvatar, wearItem, takeOffItem } from './avatar-view.js?v=2';
 import { readAvatar, writeAvatar, resolveAvatar } from './avatar-state.js?v=1';
 import { collect, buyItem, balanceOf } from './avatar-wallet.js?v=3';
 import { playSynth, isMuted, setMuted } from './synth.js?v=1';
