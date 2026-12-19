@@ -139,6 +139,7 @@ export class Board {
   }
 
   reset() {
+    this.epoch = (this.epoch || 0) + 1; // עוצר צעד שעוד באוויר: הוא שייך ללוח הקודם
     const { start } = this.level;
     this.hero.className = 'hero still';
     this.body.className = 'hero-body';
@@ -169,6 +170,8 @@ export class Board {
 
   // מנפיש צעד אחד של הסימולציה. נפתר כשהצעד נגמר.
   async step({ event, from, to, collectedStar }) {
+    const { epoch } = this;
+    const stale = () => epoch !== this.epoch;
     if (event === 'turn') {
       this.face(to.dir, to.x, to.y);
       this.pulse('hop');
@@ -181,6 +184,7 @@ export class Board {
       this.arrow.classList.add('off');
       this.pulse('walk');
       await wait(430);
+      if (stale()) return undefined;
       this.put(to.x, to.y);
       if (event === 'fall_pit') {
         this.pulse('fall');
@@ -195,6 +199,7 @@ export class Board {
       this.arrow.classList.add('off');
       this.pulse('walk');
       await wait(430);
+      if (stale()) return undefined;
       this.chest.firstChild.src = imgUrl('chest-open');
       this.chest.classList.add('open');
       return wait(250);
@@ -202,6 +207,7 @@ export class Board {
     // התנגשות: מתקרבים, נתקלים, חוזרים
     this.put(from.x + dx * 0.28, from.y + dy * 0.28, from.x + from.y);
     await wait(260);
+    if (stale()) return undefined;
     const thing = this.things.get(`${to.x},${to.y}`);
     if (thing) {
       thing.classList.remove('nudge');
