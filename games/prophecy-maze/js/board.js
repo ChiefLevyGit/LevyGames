@@ -56,7 +56,6 @@ export class Board {
     this.fromAbove = false;
     this.pan = { x: 0, y: 0 };
     this.lead = 'a'; // הרגל שיצאה קדימה בצעד האחרון
-    this.walked = { end: -1e9, frame: 0 }; // מתי הצעד האחרון נגמר, והשעה של הפריים שבו זה קרה
     this.onView = () => {}; // נקרא כשהמבט משתנה, כדי שהכפתורים יתעדכנו
     this.preload = STONE.map((name) => Object.assign(new Image(), { src: imgUrl(`${name}-top`) })); // שהחלפת זווית לא תהבהב
     new ResizeObserver(() => this.fit()).observe(host);
@@ -287,6 +286,7 @@ export class Board {
     this.epoch = (this.epoch || 0) + 1; // עוצר צעד שעוד באוויר: הוא שייך ללוח הקודם
     const { start } = this.level;
     this.body.className = 'hero-body';
+    this.walked = { end: -1e9, frame: 0 };
     this.put(start.x, start.y);
     this.stride(0);
     this.face(start.dir, start.x, start.y);
@@ -309,12 +309,12 @@ export class Board {
   }
 
   // הולכת ל-(x,y). מחזיר false אם עברו שלב או איפסו באמצע.
-  // הצעד הבא מתחיל בדיוק מהרגע שבו זה נגמר, אז בין אריחים אין עצירה
+  // walked = מתי הצעד האחרון נגמר, והשעה של הפריים שבו זה קרה. הצעד הבא ממשיך מאותו רגע, בלי עצירה
   walk(x, y, time, z) {
     const { epoch, heroAt: [fromX, fromY] } = this;
     const ms = reduced.matches ? Math.min(time, 120) : time;
     const size = Math.sqrt(Math.hypot(x - fromX, y - fromY)); // צעד קצר = רגליים פחות פתוחות
-    const next = performance.now() - this.walked.end < 50;
+    const next = performance.now() - this.walked.end < 100; // גם אם הפריים האחרון איחר
     const now = next ? this.walked.frame : performance.now();
     const start = next ? this.walked.end : now;
     this.lead = this.lead === 'a' ? 'b' : 'a';
