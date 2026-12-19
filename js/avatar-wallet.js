@@ -1,18 +1,13 @@
-// הארנק של חנות הדמויות. אותו רקורד ואותם כללים כמו js/wallet.js שב-PR #3 (wallet.v1):
-// מטבעות הם נגזרת של חוזה ההתקדמות, paid זוכר עד איפה שולם, ומשלמים רק על מה שנוסף.
-// מה ששונה: משלמים רק על משחק שיש לו כלל ב-coin-rules.js, והפריטים מקטלוג האווטרים.
-//
-// לפני מיזוג של PR #3: חייב להישאר collect() אחד. שני מימושים על אותו מפתח = ה-PR ישלם
-// על כל המשחקים, ועל המבוך 10 לשלב במקום 3.
+// הארנק של חנות הדמויות (wallet.v1). מטבעות הם נגזרת של חוזה ההתקדמות: paid זוכר עד איפה
+// שולם, ומשלמים רק על מה שנוסף, ורק על משחק שיש לו כלל ב-coin-rules.js.
 
 import { read, write, readAllProgress } from './storage.js?v=2';
-import { coinsForLevels, WELCOME_GIFT } from './coin-rules.js?v=2';
+import { coinsForLevels, payFrom, WELCOME_GIFT } from './coin-rules.js?v=3';
 
 export const WALLET_NS = 'wallet.v1';
 const MAX_LOG = 60;
 const num = (x) => Number(x) || 0;
 
-// אותם שדות כמו ב-PR #3, כדי ששני הדפים יקראו את אותו ארנק
 const emptyWallet = () => ({
   v: 1, earned: WELCOME_GIFT, spent: 0, paid: {}, owned: [], equipped: {}, hiddenDecor: [],
   log: [{ at: Date.now(), gameId: null, coins: WELCOME_GIFT, reason: 'welcome' }],
@@ -57,10 +52,11 @@ export async function collect() {
     let gained = 0;
     for (const [gameId, record] of Object.entries(progress)) {
       const paid = wallet.paid[gameId] || {};
-      if (record.kind !== 'levels' || num(record.done) <= num(paid.done)) continue;
-      const coins = coinsForLevels(gameId, record.done) - coinsForLevels(gameId, paid.done);
-      if (!coins) continue; // משחק בלי כלל: לא משלמים, וגם לא מסמנים ב-paid כאילו שולם
-      wallet.log.push({ at: Date.now(), gameId, coins, reason: 'levels', count: num(record.done) - num(paid.done) });
+      const from = Math.max(num(paid.done), payFrom(gameId, record)); // שלבים ישנים לא משלמים
+      if (record.kind !== 'levels' || num(record.done) <= from) continue;
+      const coins = coinsForLevels(gameId, record.done) - coinsForLevels(gameId, from);
+      if (!coins) continue;
+      wallet.log.push({ at: Date.now(), gameId, coins, reason: 'levels', count: num(record.done) - from });
       wallet.paid[gameId] = { ...paid, done: num(record.done) }; // רק עולה: איפוס משחק לא משלם שוב
       gained += coins;
     }
