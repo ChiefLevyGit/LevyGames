@@ -28,8 +28,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | ולידציית math-tower | `node scripts/validate-math-tower.mjs` (1000 seeds לכל קומה/מכונה) |
 | בניית נתוני הפודקאסטים | `python scripts/podcasts/build_podcasts.py` → `podcasts/data/podcasts.json` |
 | יצירת סאונד (ElevenLabs) | `node scripts/generate-sound.mjs --only a,b --out <dir>` — מפתח ב-`.env.local` |
+| יצירת תמונה (Gemini) | `node scripts/gen-image.mjs --desc "..." --prompt "..." --ref a.png --out <path> [--dry-run]` — מפתח ב-`.env.local`, ledger ב-`Design.info/Design 2.0/_ledger.json`, לוח עלויות ב-`tools/cost-dashboard.html` |
 
 אין framework בדיקות: "בדיקה" = סקריפט ולידציה או e2e של המשחק הרלוונטי.
+
+### מודל לכל משימה (V2.0 דמויות ואביזרים)
+
+- **Opus:** תכנון מבנה השכבות והעוגנים של האווטר.
+- **Sonnet (ברירת מחדל):** כתיבת סקריפטים ועמודי ניסיון.
+- **Haiku:** עבודה מכנית על תמונות (הסרת רקע, יישור, בדיקת גדלים) דרך ה-subagent `.claude/agents/asset-processor.md`.
+- **תמונות:** `gemini-2.5-flash-image` ($0.039) לכל התמונות. Pro ($0.134) רק באישור של אלעד, לתמונה סופית מסוימת (`--allow-pro`).
+- **תקציב קשיח 20 ש"ח** לכל ייצור התמונות. `gen-image.mjs` מסרב מעל 18 ש"ח ומזהיר מ-15.
 `scripts/` בשורש = כלי נכסים אופליין (תמונות/סאונד/פודקאסטים), לא נטען באתר.
 
 **math-tower** הוא משחק סטטי (בלי build) עם לוגיקה כבדה: `games/math-tower/js/floors.js`
