@@ -11,7 +11,6 @@
   --ink: #3a2b52;
   --accent: #ff6f91;
   --accent-2: #52d6a2;
-  --accent-3: #6fa8ff;
   --radius-lg: 26px;
   --radius-md: 16px;
 }
@@ -139,72 +138,95 @@ main { width: 100%; display: flex; justify-content: center; }
   border: 0;
 }
 
-/* --- כרטיס "המשך משחק" (מופיע רק כשיש משחק שמור) --- */
-.resume-card {
+/* --- דף הכניסה: בחירת סוג משחק ---
+   בשפה של הפורטל החדש (shell.css). הצבעים מוגדרים כאן על .menu בלבד, כי לשני
+   הקבצים יש משתנים באותם שמות עם ערכים אחרים, ומסך המשחק לא אמור להשתנות. */
+.menu {
+  --m-ground: #17223F; --m-deep: #0F1830; --m-ink: #14203F; --m-text: #FBF4E4; --m-muted: #DCE3F5;
+  --m-gold: #F4C152; --m-gold-dark: #B9852B; --m-button: #2B3C6B;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--m-ground);
+  color: var(--m-text);
+}
+#app:has(> main > .menu:not(.hidden)) { padding: 0; min-height: 0; }
+html:has(.menu:not(.hidden)), html:has(.menu:not(.hidden)) body { background: #17223F; }
+.menu-hills { position: absolute; inset: auto 0 0; width: 100%; height: 360px; z-index: -1; }
+.menu-top {
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: 100%;
-  max-width: 420px;
-  margin-bottom: 18px;
-  padding: 14px 18px;
-  border: none;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.95);
-  border-bottom: 5px solid var(--gold);
-  cursor: pointer;
-  font-family: inherit;
-  text-align: start;
-  box-shadow: 0 6px 0 rgba(0,0,0,0.12), 0 10px 18px rgba(0,0,0,0.18);
-  transition: transform 0.15s ease;
+  justify-content: space-between;
+  height: calc(76px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) max(24px, calc(50% - 560px)) 0;
 }
-.resume-card:hover, .resume-card:focus-visible { transform: translateY(-3px); }
-.resume-card:active { transform: translateY(1px); }
-.resume-icon { font-size: 1.9rem; flex-shrink: 0; }
-.resume-text { display: flex; flex-direction: column; gap: 2px; }
-.resume-text strong { color: var(--ink); font-size: 1rem; }
-.resume-sub { color: #6a5a86; font-size: 0.82rem; }
+.menu-brand { display: flex; align-items: center; min-height: 48px; color: var(--m-gold); font-size: 24px; font-weight: 900; letter-spacing: -.3px; text-decoration: none; }
+.menu-how { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--m-button); box-shadow: 0 4px 0 var(--m-deep); color: var(--m-gold); font-size: 24px; font-weight: 900; text-decoration: none; }
+.menu-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 1168px; margin: 0 auto; padding: 0 24px 20px; }
+.menu-game { margin: 0 0 4px; color: var(--m-gold); font-size: 22px; font-weight: 800; }
+.menu h1 { margin: 0 0 26px; font-size: 48px; line-height: 1.1; font-weight: 900; letter-spacing: -.5px; }
+:where(.menu) button { border: 0; font: inherit; cursor: pointer; }
+.menu a, .menu button { -webkit-tap-highlight-color: transparent; transition: transform .12s ease-out; }
+.menu a:hover, .menu button:hover { transform: translateY(-3px); }
+.menu a:active, .menu button:active { transform: translateY(5px) scale(.99); }
+.menu :focus-visible { outline: 4px solid #FFF; outline-offset: 3px; }
 
-/* --- מסך התחלה --- */
-.section-title {
-  color: #fff;
-  text-shadow: 0 2px 0 rgba(0,0,0,0.15);
-  font-size: clamp(1.1rem, 3.4vw, 1.6rem);
-  margin: 8px 0 20px;
-}
-.mode-cards {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  justify-content: center;
-  width: 100%;
-}
-.mode-card {
-  flex: 1 1 260px;
-  max-width: 320px;
-  background: var(--panel);
-  border: none;
-  border-radius: var(--radius-lg);
-  padding: 22px 18px;
-  cursor: pointer;
-  text-align: center;
-  box-shadow: 0 10px 0 rgba(0,0,0,0.12), 0 14px 24px rgba(0,0,0,0.18);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-  font-family: inherit;
-}
-.mode-card:hover, .mode-card:focus-visible {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 14px 0 rgba(0,0,0,0.12), 0 20px 30px rgba(0,0,0,0.22);
-}
-.mode-card:active { transform: translateY(1px) scale(0.99); }
-.mode-icon { font-size: 2.6rem; margin-bottom: 6px; }
-.mode-card h3 { margin: 4px 0 8px; font-size: 1.2rem; color: var(--ink); }
-.mode-card p { margin: 0; font-size: 0.92rem; color: #5b4a75; line-height: 1.4; }
-.mode-rules { border-bottom: 6px solid var(--accent-2); }
-.mode-free { border-bottom: 6px solid var(--accent); }
-.mode-ai { border-bottom: 6px solid var(--accent-3); }
+.menu-resume { display: flex; align-items: center; gap: 14px; min-height: 64px; margin: 0 0 26px; padding: 8px 28px; border-radius: 32px; background: var(--m-gold); box-shadow: 0 6px 0 var(--m-gold-dark); color: var(--m-ink); font-size: 22px; font-weight: 900; text-align: start; }
+.menu-resume svg { flex: none; }
+.menu-resume small { display: block; font-size: 16px; font-weight: 700; }
 
-.footer-note { color: #fff; opacity: 0.85; margin-top: 24px; font-size: 0.9rem; }
+.mode-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; width: 100%; max-width: min(1040px, calc((100dvh - 330px) * 2.5)); min-width: min(100%, 620px); }
+.mode-card { display: flex; flex-direction: column; padding: 12px 12px 0; border-radius: 32px; background: var(--c); box-shadow: 0 9px 0 var(--d); color: var(--m-ink); text-align: center; }
+.mode-card img { display: block; width: 100%; height: auto; border-radius: 22px; }
+.mode-text { display: flex; flex-direction: column; gap: 4px; padding: 14px 4px 18px; font-size: 19px; font-weight: 700; line-height: 1.15; }
+.mode-text strong { font-size: 30px; line-height: 1.05; font-weight: 900; white-space: nowrap; }
+.mode-free { --c: #B7A6EE; --d: #7462B4; }
+.mode-ai { --c: #9CCBF0; --d: #5285AE; }
+.mode-rules { --c: #F5B27A; --d: #B5743C; }
+.menu-foot { margin: 26px 0 0; color: var(--m-muted); font-size: 15px; }
+
+/* טלפון: תמונה ליד טקסט, כדי ששלוש הבחירות ייכנסו למסך אחד בלי גלילה */
+@media (max-width: 700px) {
+  .menu-top { height: calc(64px + env(safe-area-inset-top, 0px)); padding-inline: 16px; }
+  .menu-brand { font-size: 20px; }
+  .menu-body { padding: 0 16px 16px; }
+  .menu-game { font-size: 18px; margin: 0; }
+  .menu h1 { font-size: 36px; margin-bottom: 16px; }
+  .menu-resume { width: 100%; min-height: 60px; margin-bottom: 18px; padding: 6px 20px; font-size: 19px; }
+  .mode-cards { grid-template-columns: 1fr; gap: 20px; min-width: 0; max-width: 460px; }
+  .mode-card { flex-direction: row; align-items: center; padding: 8px; border-radius: 26px; box-shadow: 0 7px 0 var(--d); }
+  .mode-card img { width: auto; height: clamp(108px, calc((100dvh - 290px) / 3), 176px); border-radius: 19px; }
+  /* כשיש משחק שמור מפנים לו מקום, כדי ששלוש הבחירות עדיין ייראו */
+  .menu-resume:not(.hidden) ~ .mode-cards { gap: 16px; }
+  .menu-resume:not(.hidden) ~ .mode-cards img { height: clamp(88px, calc((100dvh - 366px) / 3), 176px); }
+  .mode-text { flex: 1; min-width: 0; padding: 0 4px; font-size: 18px; }
+  .mode-text strong { font-size: clamp(24px, 7.4vw, 30px); }
+  .menu-foot { margin-top: 20px; }
+}
+/* טלפון שוכב */
+@media (max-height: 500px) and (min-width: 701px) {
+  .menu-top { height: 56px; }
+  .menu-body { padding-bottom: 12px; }
+  .menu-game, .menu-foot { display: none; }
+  .menu h1 { font-size: 28px; margin-bottom: 12px; }
+  .menu-resume { min-height: 48px; margin-bottom: 14px; padding: 4px 24px; font-size: 18px; }
+  .menu-resume small { display: inline; }
+  .menu-resume:not(.hidden) ~ .mode-cards { min-width: 0; max-width: 400px; }
+  .mode-cards { gap: 20px; min-width: 0; max-width: 520px; }
+  .mode-card { padding: 8px 8px 0; border-radius: 22px; box-shadow: 0 6px 0 var(--d); }
+  .mode-card img { border-radius: 15px; }
+  .mode-text { gap: 0; padding: 7px 2px 9px; font-size: 15px; }
+  .mode-text strong { font-size: 20px; }
+  .menu-resume:not(.hidden) ~ .mode-cards strong { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu a, .menu button { transition: none; }
+  .menu a:hover, .menu button:hover { transform: none; }
+}
 
 /* --- מסך משחק --- */
 .game-top {
@@ -483,5 +505,4 @@ main { width: 100%; display: flex; justify-content: center; }
 @media (max-width: 480px) {
   .game-top { max-width: 94vw; }
   .icon-btn { width: 40px; height: 40px; font-size: 1.1rem; }
-  .mode-card { padding: 16px 14px; }
 }

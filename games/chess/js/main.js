@@ -336,8 +336,8 @@ async function refreshResumeCard() {
     resumeCardEl.classList.add('hidden');
     return;
   }
-  const RESUME_MODE_LABELS = { rules: 'עם חוקי הקסם', ai: 'נגד המחשב', free: 'משחק חופשי' };
-  resumeModeEl.textContent = RESUME_MODE_LABELS[saved.mode] || 'משחק חופשי';
+  const RESUME_MODE_LABELS = { rules: '2 משתתפים', ai: 'נגד המחשב', free: 'בלי חוקים' };
+  resumeModeEl.textContent = RESUME_MODE_LABELS[saved.mode];
   resumeCardEl.classList.remove('hidden');
 }
 
@@ -601,7 +601,7 @@ function showEndModal(reason, winnerColorOverride) {
     emoji = '🤝';
   } else if (reason === 'kingCaptured') {
     title = `המלך נתפס! ניצחה ${kingdomName(winnerColorOverride)}`;
-    subtitle = 'במשחק החופשי הכל מותר... והפעם זה עבד מצוין!';
+    subtitle = 'בלי חוקים הכל מותר... והפעם זה עבד מצוין!';
     emoji = '🏆';
     celebrate = true;
   }
@@ -677,7 +677,6 @@ async function greetPlayer() {
   if (!name) return;
   const hebrew = /^[\u05d0-\u05ea]/.test(name);
   document.getElementById('logoSub').textContent = `שחמט ל${hebrew ? '' : '-'}${name}`;
-  document.getElementById('madeFor').textContent = `נוצר באהבה בשביל ${name} 💜`;
 }
 
 initBoardDOM();

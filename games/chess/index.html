@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ממלכת הקסמים - שחמט | Levy Games</title>
-<meta name="description" content="שחמט לילדות: מצב 'חוקי הקסם' שמדליק בדיוק לאן מותר לכל כלי ללכת, נגד המחשב ברמה קלה, או מצב חופשי בלי חוקים בכלל. עם ביטול מהלך, שמירת משחק והכתרה.">
-<meta name="theme-color" content="#7c5cbf">
+<meta name="description" content="שחמט לילדים: בלי חוקים, נגד המחשב ברמה קלה, או 2 משתתפים. הלוח מדליק לאן מותר לכל כלי ללכת. עם ביטול מהלך, שמירת משחק והכתרה.">
+<meta name="theme-color" content="#17223F">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Levy Games">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="ממלכת הקסמים - שחמט">
-<meta property="og:description" content="שחמט לילדות: מצב 'חוקי הקסם' שמדליק לאן מותר לזוז, נגד המחשב, או מצב חופשי בלי חוקים בכלל.">
+<meta property="og:description" content="שחמט לילדים: בלי חוקים, נגד המחשב, או 2 משתתפים. הלוח מדליק לאן מותר לזוז.">
 <meta property="og:url" content="https://chieflevygit.github.io/LevyGames/games/chess/">
 <meta property="og:image" content="https://chieflevygit.github.io/LevyGames/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,60 +23,63 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div id="app">
+  <!-- הכרזות לקוראי מסך: תור, שח, סיום משחק -->
+  <div id="liveRegion" class="sr-only" role="status" aria-live="polite"></div>
+
+  <main>
+    <section id="startScreen" class="menu">
+      <svg class="menu-hills" aria-hidden="true" viewBox="0 0 1280 360" preserveAspectRatio="xMidYMax slice">
+        <path fill="#1D2B50" d="M0 210 Q160 120 330 190 T640 170 V96 h14 V74 l18 -34 18 34 v22 h16 v-18 h12 v18 h14 v-18 h12 v18 h16 V50 l22 -42 22 42 v46 h16 v-18 h12 v18 h14 V170 Q1010 120 1280 200 V360 H0Z"/>
+        <path fill="#223259" d="M0 280 Q220 190 470 262 T930 240 T1280 270 V360 H0Z"/>
+      </svg>
+      <header class="menu-top">
+        <a class="menu-brand" href="../../games.html" dir="ltr">Levy Games</a>
+        <a class="menu-how" href="instructions.html" aria-label="איך משחקים">?</a>
+      </header>
+      <div class="menu-body">
+        <p class="menu-game">ממלכת הקסמים</p>
+        <h1>בחרו משחק</h1>
+
+        <button id="resumeCard" class="menu-resume hidden" type="button">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M18.5 3.5v17L4.5 12z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <span>ממשיכים מאיפה שעצרנו <small id="resumeMode"></small></span>
+        </button>
+
+        <div class="mode-cards">
+          <button class="mode-card mode-free" data-mode="free" type="button">
+            <img src="img/mode-free.webp?v=1" alt="" width="644" height="740">
+            <span class="mode-text"><strong>בלי חוקים</strong><span>הכל מותר!</span></span>
+          </button>
+          <button class="mode-card mode-ai" data-mode="ai" type="button">
+            <img src="img/mode-ai.webp?v=1" alt="" width="644" height="740">
+            <span class="mode-text"><strong>נגד המחשב</strong><span>מול הרובוט</span></span>
+          </button>
+          <button class="mode-card mode-rules" data-mode="rules" type="button">
+            <img src="img/mode-rules.webp?v=1" alt="" width="644" height="740">
+            <span class="mode-text"><strong>2 משתתפים</strong><span>משחקים יחד</span></span>
+          </button>
+        </div>
+        <p class="menu-foot">נוצר באהבה עבור דניאל ואופיר 💜</p>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen hidden">
   <div class="sky-bg" aria-hidden="true">
     <div class="cloud c1"></div>
     <div class="cloud c2"></div>
     <div class="cloud c3"></div>
     <div class="castle-silhouette"></div>
   </div>
-
   <a href="../../index.html" class="hub-link" title="לדף המשחקים">🎮 Levy Games</a>
 
   <header class="topbar">
     <h1 class="logo">♛ ממלכת הקסמים <span class="logo-sub" id="logoSub">שחמט</span> ♞</h1>
   </header>
-
-  <!-- הכרזות לקוראי מסך: תור, שח, סיום משחק -->
-  <div id="liveRegion" class="sr-only" role="status" aria-live="polite"></div>
-
-  <main>
-    <section id="startScreen" class="screen">
-      <h2 class="section-title">איך רוצות לשחק היום?</h2>
-
-      <button id="resumeCard" class="resume-card hidden" type="button">
-        <span class="resume-icon">⏳</span>
-        <span class="resume-text">
-          <strong>להמשיך את המשחק שלא נגמר</strong>
-          <span class="resume-sub">מצב: <span id="resumeMode"></span></span>
-        </span>
-      </button>
-
-      <div class="mode-cards">
-        <button class="mode-card mode-rules" data-mode="rules">
-          <div class="mode-icon">🏰</div>
-          <h3>עם חוקי הקסם</h3>
-          <p>לוחצות על כלי, והלוח מדליק לכן בדיוק לאן מותר לו ללכת. משבצת אדומה = אפשר לתפוס!</p>
-        </button>
-        <button class="mode-card mode-free" data-mode="free">
-          <div class="mode-icon">✨</div>
-          <h3>משחק חופשי</h3>
-          <p>בלי חוקים בכלל! מזיזות כל כלי לכל מקום שרוצות. המטרה: לתפוס את המלך של היריבה!</p>
-        </button>
-        <button class="mode-card mode-ai" data-mode="ai">
-          <div class="mode-icon">🤖</div>
-          <h3>שחקי נגד המחשב</h3>
-          <p>את מזיזה את ממלכת הזהב, המחשב מזיז את ממלכת הליל. כל חוקי הקסם הרגילים, ברמה קלה שנעים לנצח בה.</p>
-        </button>
-      </div>
-      <p class="footer-note" id="madeFor">נוצר באהבה 💜</p>
-    </section>
-
-    <section id="gameScreen" class="screen hidden">
       <div class="game-top">
         <button id="backBtn" class="icon-btn" title="חזרה לתפריט" aria-label="חזרה לתפריט">🏠</button>
         <div id="turnIndicator" class="turn-indicator"></div>
@@ -115,6 +118,6 @@
   </div>
 </div>
 
-<script type="module" src="js/main.js?v=6"></script>
+<script type="module" src="js/main.js?v=7"></script>
 </body>
 </html>
