@@ -1,7 +1,7 @@
-/* אוזניים גדולות — השפה מתוך Design.info/podcasts/*.dc.html:
-   קו כהה 3px, צל קשיח בלי טשטוש, רקע קרם, Secular One לכותרות. */
+/* אוזניים גדולות: הכרטיסים הצבעוניים עם הקו הכהה, על רקע הלילה של הפורטל.
+   הכותרת, התפריט והצבעים המשותפים ב-../shell.css, שנטען לפני הקובץ הזה. */
 :root {
-  --ink: #1F2A4D;
+  --ink: #14203F;
   --ink-soft: #3A4470;
   --cream: #FFF6E5;
   --yellow: #FFE08A;
@@ -12,26 +12,16 @@
   --mint: #8FE3D0;
   --green: #8FE3A0;
   --line: 3px solid var(--ink);
-  --head: 'Secular One', 'Rubik', sans-serif;
+  --head: Rubik, Heebo, Arial, sans-serif;
 }
 
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body {
-  background: var(--cream);
-  color: var(--ink);
-  font-family: 'Rubik', system-ui, sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
 body.has-mini { padding-bottom: 104px; }
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; color: var(--ink); }
-h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; text-wrap: balance; }
-:focus-visible { outline: 4px solid #4DA3FF; outline-offset: 3px; }
-[hidden] { display: none !important; }
-main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 56px; }
+main button { color: var(--ink); }
+h1, h2, h3 { font-family: var(--head); font-weight: 900; margin: 0; text-wrap: balance; }
+main { flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; padding: 4px 40px 56px; }
+/* משטחים בהירים: טקסט כהה. מה שיושב ישר על הלילה נשאר בהיר מ-shell.css */
+.card, .dcard, .panel, .random, .about, .ep, .mini, .tag, .pill, .hl { color: var(--ink); }
+#backBtn { margin-bottom: 18px; }
 
 /* ---------- כפתורים משותפים ---------- */
 .btn, .round-btn, .chip, .c, .play-dot, .heard-chip, .dice {
@@ -89,7 +79,7 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 
   font-size: 16px;
   font-weight: 700;
 }
-.chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.chip[aria-pressed="true"] { background: var(--gold); }
 
 .pill, .tag {
   display: inline-flex;
@@ -109,21 +99,6 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 
 .tag-big { border-width: 3px; padding: 4px 14px; font-size: 15px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 
-/* ---------- כותרת עליונה ---------- */
-.top {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 20px 40px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.logo { display: flex; align-items: center; gap: 12px; font-family: var(--head); font-size: 28px; line-height: 1; }
-.top-tools { display: flex; align-items: center; gap: 10px; }
-
 /* ---------- Hero (ביקור ראשון בלבד) ---------- */
 .hero {
   display: flex;
@@ -141,7 +116,7 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 
   padding: 0 14px;
   transform: rotate(-2deg);
 }
-.hero p { margin: 0; font-size: 19px; line-height: 1.55; color: var(--ink-soft); max-width: 520px; }
+.hero p { margin: 0; font-size: 19px; line-height: 1.55; color: var(--muted); max-width: 520px; }
 .hero-buddy { width: clamp(120px, 22vw, 220px); flex: none; animation: drift 5s ease-in-out infinite; }
 
 /* ---------- מסך ראשי: פאנל + גריד ---------- */
@@ -417,11 +392,11 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 
 .about { background: #fff; border: var(--line); border-radius: 24px; padding: 18px 22px; max-width: 640px; }
 .about h2 { font-size: 21px; margin-bottom: 6px; }
 .about p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
-.from { margin: 0; font-size: 16px; color: var(--ink-soft); }
+.from { margin: 0; font-size: 16px; color: var(--muted); }
 
 .show-grid { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; gap: 32px; align-items: start; }
 .show-grid .panel-slot { position: sticky; top: 16px; }
-.heard-sum { font-size: 17px; color: var(--ink-soft); }
+.heard-sum { font-size: 17px; color: var(--muted); }
 .jump-btn { min-height: 48px; font-size: 16px; margin-bottom: 18px; }
 .season-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 
@@ -507,19 +482,6 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 
 .c-xs { width: 44px; height: 44px; font-size: 13px; }
 .c-mini { width: 58px; height: 58px; }
 
-/* ---------- Footer ---------- */
-.foot {
-  border-top: var(--line);
-  background: var(--yellow);
-  padding: 24px 40px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 14px;
-}
-.foot-brand { font-family: var(--head); font-size: 24px; }
 .oops { grid-column: 1 / -1; text-align: center; font-size: 20px; }
 
 /* ---------- אנימציות ---------- */
@@ -543,18 +505,13 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 
   .show-grid .panel-slot { position: static; }
 }
 @media (max-width: 760px) {
-  main { padding: 0 16px 40px; }
-  .top { padding: 14px 16px; }
-  .logo { font-size: 22px; }
-  .logo svg { width: 40px; height: 40px; }
-  .back-label { display: none; }
-  #backBtn { width: 48px; padding: 0; }
+  main { padding: 4px 16px 40px; }
   .hero { padding-bottom: 20px; }
   .hero-buddy { width: 96px; }
   .sec-head h2, .random-title h2 { font-size: 28px; }
   .pod-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 12px; }
   .card-name { font-size: 17px; }
-  .card-play { width: 38px; height: 38px; }
+  .card-play { width: 44px; height: 44px; }
   .random { padding: 20px 16px; border-radius: 32px; }
   .random-title { flex-basis: 100%; }
   .dice { width: 60px; height: 60px; }
@@ -573,7 +530,6 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 
   .ep-row { gap: 8px; }
   .ep-title { font-size: 15px; }
   .play-dot { width: 44px; height: 44px; }
-  .foot { padding: 20px 16px; }
 }
 @media (max-width: 760px) {
   .list-top.with-panel > *, .show-grid > * { min-width: 0; }
@@ -598,7 +554,6 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 
   .show-info h1 { font-size: 26px; }
   .about h2 { display: none; }
   .about p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .top-tools { gap: 8px; }
 }
 @media (max-width: 760px) {
   /* צ'יפים ולשוניות עונה: שורה אחת שגוללת לצד */
@@ -611,7 +566,7 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 
     scroll-snap-type: x proximity;
   }
   .chips::-webkit-scrollbar, .season-tabs::-webkit-scrollbar { display: none; }
-  .chip { flex: none; scroll-snap-align: start; min-height: 42px; }
+  .chip { flex: none; scroll-snap-align: start; min-height: 44px; }
   .sec-head { margin-bottom: 12px; }
   .sec-head .chips { width: calc(100% + 32px); }
   /* פאנל הנגן בטלפון: אופקי וקומפקטי */
@@ -626,8 +581,6 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 
   .times { font-size: 13px; margin-top: -6px; }
   .heard-btn { min-height: 44px; font-size: 16px; box-shadow: 0 4px 0 var(--ink); }
   .list-top.with-panel { gap: 24px; padding-top: 16px; }
-  /* מסך פודקאסט: רק אייקון הלוגו */
-  body.in-show .logo span { display: none; }
   .show-info .tags { flex-wrap: nowrap; }
   .tag-big { padding: 2px 10px; font-size: 13px; }
   .about.open p { -webkit-line-clamp: unset; display: block; }
@@ -646,11 +599,15 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 
 }
 @media (max-width: 420px) {
   .mini-ctrls .c-xs { display: none; }
-  .top { flex-wrap: nowrap; }
-  .logo span { font-size: 20px; }
-  .round-btn.icon-only, #backBtn { width: 42px; min-width: 42px; height: 42px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* עם תפריט תחתון, פס הנגן יושב מעליו */
+@media (max-width: 1000px) {
+  main { padding-inline: 24px; }
+  .mini { bottom: calc(80px + env(safe-area-inset-bottom)); padding-bottom: 10px; }
+}
+@media (max-width: 760px) { main { padding-inline: 16px; } }

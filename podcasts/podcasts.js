@@ -528,7 +528,7 @@ if ('IntersectionObserver' in window) {
 }
 
 // ---------- אירועים ----------
-// hub-sounds.js מחליף את ההשתקה; קוראים את המצב החדש אחרי שהוא סיים
+// js/portal.js מחליף את ההשתקה; קוראים את המצב החדש אחרי שהוא סיים
 $('muteToggle').addEventListener('click', () => {
   setTimeout(() => { isMuted().then((m) => { muted = m; }); }, 50);
 });
@@ -544,7 +544,6 @@ $('heardBtn').addEventListener('click', () => S.cur && toggleHeard(S.cur.ep.id))
 $('panelShow').addEventListener('click', () => S.cur && openShow(S.cur.pod.id));
 $('miniOpen').addEventListener('click', () => S.cur && openShow(S.cur.pod.id));
 $('backBtn').addEventListener('click', () => { sfx('tap'); closeShow(); });
-$('logoLink').addEventListener('click', (e) => { e.preventDefault(); if (S.pid) closeShow(); });
 
 $('jumpBtn').addEventListener('click', () => {
   const pod = podById(S.pid);

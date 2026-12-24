@@ -1,5 +1,5 @@
 // מי הדמות שלה ומה היא לובשת (avatar.v1, מתוייג-פרופיל). בלי כסף: מה *קנוי* יושב בארנק.
-// משחקים קוראים מכאן כדי לצייר את הדמות. רק החנות כותבת.
+// משחקים קוראים מכאן כדי לצייר את הדמות. כותבים: בחירת השחקן (players.html) והחנות.
 
 import { read, write } from './storage.js?v=2';
 
@@ -14,6 +14,12 @@ export async function readAvatar() {
     character: (ok && typeof raw.character === 'string' && raw.character) || DEFAULT_CHARACTER,
     worn: (ok && raw.worn && typeof raw.worn === 'object') ? raw.worn : {}, // { witch: ['witch-staff', ...] }
   };
+}
+
+// האם השחקן כבר בחר דמות. בלי זה readAvatar מחזיר ברירת מחדל, וזה לא אותו דבר.
+export async function hasAvatar() {
+  const raw = await read(AVATAR_NS, null);
+  return raw?.v === 1 && typeof raw.character === 'string' && raw.character !== '';
 }
 
 export async function writeAvatar(state) {

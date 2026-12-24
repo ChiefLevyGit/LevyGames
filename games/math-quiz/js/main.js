@@ -9,7 +9,7 @@ import { loadSave, firstMiss, finishQuestion, GAME_ID } from './save.js?v=3';
 import { sfx, initMute, toggleMute } from './sound.js?v=3';
 import { coinsAtLevel } from '../../../js/coin-rules.js?v=4';
 import { loadCatalog, mountAvatar } from '../../../js/avatar-view.js?v=2';
-import { readAvatar, resolveAvatar } from '../../../js/avatar-state.js?v=1';
+import { readAvatar, resolveAvatar } from '../../../js/avatar-state.js?v=2';
 
 const TOTAL = QUESTIONS.length;
 const COINS = coinsAtLevel(GAME_ID, 1).base;

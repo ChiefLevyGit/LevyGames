@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Levy Games - משחקים ופודקאסטים לילדים</title>
 <meta name="description" content="הפורטל המשפחתי של משפחת לוי: משחקים בעברית, ופודקאסטים לילדים להאזנה ישר מהאתר. בחינם, בלי הורדות ובלי פרסומות.">
-<meta name="theme-color" content="#DB2777">
+<meta name="theme-color" content="#17223F">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Levy Games">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="Levy Games - משחקים ופודקאסטים לילדים">
-<meta property="og:description" content="משחקים בעברית ופודקאסטים לילדים להאזנה ישר מהאתר. בחינם, בלי הורדות ובלי פרסומות.">
+<meta property="og:description" content="הפורטל המשפחתי של משפחת לוי: משחקים בעברית, ופודקאסטים לילדים להאזנה ישר מהאתר. בחינם, בלי הורדות ובלי פרסומות.">
 <meta property="og:url" content="https://chieflevygit.github.io/LevyGames/">
 <meta property="og:image" content="https://chieflevygit.github.io/LevyGames/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -25,75 +25,62 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
-<link rel="stylesheet" href="home.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shell.css?v=1">
+<link rel="stylesheet" href="portal.css?v=1">
 </head>
 <body>
-<div id="app">
-
-  <header class="site-nav">
-    <a href="index.html" class="brand">
-      <span class="brand-emoji">🎮</span>
-      <span class="brand-name">Levy Games</span>
+<svg class="hills" aria-hidden="true" viewBox="0 0 1280 360" preserveAspectRatio="xMidYMax slice">
+<path fill="#1D2B50" d="M0 210 Q160 120 330 190 T640 170 V96 h14 V74 l18 -34 18 34 v22 h16 v-18 h12 v18 h14 v-18 h12 v18 h16 V50 l22 -42 22 42 v46 h16 v-18 h12 v18 h14 V170 Q1010 120 1280 200 V360 H0Z"></path>
+<path fill="#223259" d="M0 280 Q220 190 470 262 T930 240 T1280 270 V360 H0Z"></path>
+</svg>
+<header class="top">
+  <a class="brand tap" href="index.html" dir="ltr">Levy Games</a>
+  <nav class="nav" aria-label="ניווט ראשי">
+    <a class="tap" href="index.html" aria-current="page">בית</a>
+    <a class="tap" href="games.html">משחקים</a>
+    <a class="tap" href="podcasts/index.html">אוזניים גדולות</a>
+    <a class="tap" href="avatar-store.html">חנות</a>
+    <a class="tap" href="stats.html">אוצרות</a>
+  </nav>
+  <div class="tools">
+    <span class="coins"><span class="sr-only">מטבעות:</span><span data-coins></span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#D99A2B"></circle><circle cx="12" cy="11" r="9.5" fill="#F4C152"></circle><path d="M12 5.5l1.7 3.5 3.8.5-2.8 2.7.7 3.8-3.4-1.8L8.600 16l.7-3.800L6.500 9.500l3.800-.5z" fill="#D99A2B"></path></svg></span>
+    <button type="button" class="round mute tap" id="muteToggle" aria-pressed="false" aria-label="השתקת צלילים"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <a class="face me-chip tap" id="meChip" href="players.html" aria-label="החלפת שחקן"></a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hello">
+    <a class="tap" id="avatar" href="avatar-store.html" aria-label="הדמות שלי, לחנות הדמויות"></a>
+    <h1>היי <span data-player></span>, לאן היום?</h1>
+  </div>
+  <div class="doors">
+    <a class="door tap" data-sound="launch" href="games.html" style="--c:var(--teal);--d:var(--teal-dark);--l:var(--teal-light)">
+      <span id="doorGames" class="slot"></span>
+      <span class="door-row">לשחק<i><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M18.500 3.500v17L4.500 12z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></i></span>
     </a>
-    <nav class="nav-links" aria-label="ניווט ראשי">
-      <a href="index.html" class="nav-link active" aria-current="page">ראשי</a>
-      <a href="games.html" class="nav-link">משחקים</a>
-      <a href="avatar-store.html" class="nav-link">🪙 חנות הדמויות</a>
-      <a href="podcasts/index.html" class="nav-link">🎧 אוזניים גדולות</a>
-      <a href="stats.html" class="nav-link">🏆 שיאים והישגים</a>
-    </nav>
-    <div class="nav-tools">
-      <button type="button" id="accountBtn" class="icon-btn account-btn" hidden aria-label="התחברות לחשבון משפחתי">👤</button>
-      <button type="button" id="muteToggle" class="icon-btn" aria-pressed="false" aria-label="השתקת צלילים">🔊</button>
-    </div>
-  </header>
-
-  <main id="top" class="home">
-    <section class="home-hero">
-      <p class="hero-badge">✨ ברוכות הבאות לממלכה של לוי!</p>
-      <!-- js/home.js מחליף את הטקסט בשם הפרופיל הפעיל -->
-      <h1 class="home-title" id="heroTitle">מה בא לך עכשיו?</h1>
-      <p class="home-sub">לשחק או להקשיב? בוחרים דלת ונכנסים.</p>
-    </section>
-
-    <section class="doors" aria-label="לאן הולכים">
-      <a href="games.html" class="door door-games">
-        <span class="door-glow" aria-hidden="true"></span>
-        <span class="door-emoji" aria-hidden="true">🎮</span>
-        <span class="door-title">משחקים</span>
-        <span class="door-text">חידות, חשבון, שחמט ומבוכים</span>
-        <span class="door-cta">יאללה לשחק ←</span>
-      </a>
-      <a href="podcasts/index.html" class="door door-pods">
-        <span class="door-glow" aria-hidden="true"></span>
-        <span class="door-emoji" aria-hidden="true">🎧</span>
-        <span class="door-title">אוזניים גדולות</span>
-        <span class="door-text">פודקאסטים לילדים סקרנים: סיפורים, היסטוריה, מדע וטבע</span>
-        <span class="door-cta">יאללה להקשיב ←</span>
-      </a>
-    </section>
-
-    <a href="avatar-store.html" class="store-strip">
-      <span class="store-faces" aria-hidden="true">
-        <img src="assets/avatars/witch/thumb.webp" alt=""><img src="assets/avatars/ballerina/thumb.webp" alt=""><img src="assets/avatars/inventor/thumb.webp" alt="">
-      </span>
-      <span class="store-words"><strong>חנות הדמויות</strong><span>בוחרים דמות ומלבישים אותה</span></span>
-      <span class="door-cta">לחנות ←</span>
+    <a class="door tap" data-sound="launch" href="podcasts/index.html" style="--c:var(--lilac);--d:var(--lilac-dark);--l:var(--lilac-light)">
+      <span class="slot"><span class="media filled"><img src="assets/portal/fox.webp" alt=""></span></span>
+      <span class="door-row">להקשיב<i><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 15v-2.500a8 8 0 0 1 16 0V15"/><rect x="3" y="14" width="4.500" height="6.500" rx="2" fill="currentColor"/><rect x="16.500" y="14" width="4.500" height="6.500" rx="2" fill="currentColor"/></svg></i></span>
     </a>
-
-    <p class="home-stats"><a href="stats.html">🏆 לשיאים ולהישגים שלי</a></p>
-  </main>
-
-  <footer class="site-footer">
-    <p>כל הזכויות שמורות למשפחת לוי © <span id="year"></span> · נוצר באהבה 💜</p>
-  </footer>
-</div>
-
-<script type="module" src="js/home.js?v=1"></script>
-<script type="module" src="js/hub-sounds.js?v=3"></script>
-<script type="module" src="js/account-ui.js?v=1"></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </div>
+  <div class="tiles">
+    <a class="tile go tap" id="continue" data-sound="launch" href="games.html" hidden></a>
+    <a class="tile tap" href="avatar-store.html"><img class="hop" src="assets/treasures/backpack.webp" alt="">חנות</a>
+    <a class="tile tap" href="stats.html"><img class="hop" src="assets/treasures/chest.webp" alt="">האוצרות שלי</a>
+  </div>
+</main>
+<footer class="foot">
+  <span>© משפחת לוי · בלי פרסומות</span>
+  <a class="tap" href="dashboard.html"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.500 10L5 3h5l2 4 2-4h5l-3.500 7"/></svg>הישגים</a>
+</footer>
+<nav class="tabs" aria-label="ניווט תחתון">
+  <a href="index.html" aria-current="page"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8.500a1 1 0 0 1-1 1h-4.500v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>בית</a>
+  <a href="games.html"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.500 7h9a5 5 0 0 1 4.900 6l-.8 3.600a2.400 2.400 0 0 1-4.200 1L14.500 15h-5l-1.900 2.600a2.400 2.400 0 0 1-4.200-1L2.600 13a5 5 0 0 1 4.900-6zM7 11h3M8.500 9.500v3M16 11h.01"/></svg>משחקים</a>
+  <a href="podcasts/index.html"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2.500a8 8 0 0 1 16 0V15M4 14.500h2.500v5H5a1 1 0 0 1-1-1zM20 14.500h-2.500v5H19a1 1 0 0 0 1-1z"/></svg>להקשיב</a>
+  <a href="avatar-store.html"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.500h14l1 11.500H4zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></svg>חנות</a>
+  <a href="stats.html"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V9a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2zM4 11h16v8H4zM10.500 11v3h3v-3"/></svg>אוצרות</a>
+</nav>
+<script type="module" src="js/page-home.js?v=1"></script>
 </body>
 </html>

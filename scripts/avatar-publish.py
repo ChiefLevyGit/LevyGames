@@ -20,7 +20,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "Design.info" / "Design 2.0"
 OUT = ROOT / "assets" / "avatars"
 # לאן הדמות מסתכלת בציור. המבוך משקף לפי זה כדי לקבל 4 כיוונים מ-2 ציורים.
-CHARS = {"witch": {"front": "left", "back": "right"}, "ballerina": {"front": "right", "back": "left"}, "inventor": {"front": "right", "back": "left"}}
+CHARS = {"witch": {"front": "left", "back": "right"}, "ballerina": {"front": "right", "back": "left"}, "inventor": {"front": "right", "back": "left"},
+         "navigator": {"front": "right", "back": "left"}, "alchemist": {"front": "right", "back": "left"},
+         "dancer": {"front": "right", "back": "left"}, "pirate": {"front": "right", "back": "left"},
+         "guardian": {"front": "right", "back": "left"}}
 ICON = 256
 UP, SOFT = 34, 12  # כמה הרגל נמשכת מתחת לבד, וכמה פיקסלים התפר נמוג
 

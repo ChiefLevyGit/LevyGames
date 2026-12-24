@@ -1,104 +1,74 @@
-/* חנות הדמויות. לפי קונספט "עמוד החנות" של Design 2.0: כחול כהה, מסגרות זהב. */
-html:has(.store-body) { background: #0e1c33; }
-.store-body {
-  --navy: #0e1c33; --navy-2: #16304f; --blue: #2a5a8c; --blue-2: #3f7fb8; --line: #4d82b5;
-  --gold: #e8bd62; --gold-2: #a8742c; --cream: #f4ecd8; --soft: #a9c3de;
-  color: var(--cream);
-  background: radial-gradient(120% 80% at 50% 0%, #24507c 0%, var(--navy-2) 45%, var(--navy) 100%) no-repeat;
-  background-size: 100% 1100px; background-color: var(--navy);
-  font-family: var(--font-body);
-}
-.store { max-width: 1180px; margin-inline: auto; padding: 14px clamp(10px, 2.5vw, 28px) 40px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.store :focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 12px; }
+/* חנות הדמויות. הכותרת, הצבעים ומסגרות האליפסה ב-shell.css. */
+.store { padding-bottom: 32px; }
+.store-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 24px; }
+.status { flex: 1; min-height: 1.4em; font-size: 20px; font-weight: 800; color: var(--gold); }
 
-/* סרגל */
-.store-bar { display: flex; align-items: center; gap: 10px; padding-block-end: 12px; }
-.store-bar h1 { flex: 1; margin: 0; font-size: clamp(1.35rem, 4.5vw, 2rem); font-weight: 800; color: var(--gold); }
-.store-back { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--navy-2); color: var(--cream); font-size: 1.2rem; text-decoration: none; cursor: pointer; }
-.purse { display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 16px 6px 12px; border-radius: 12px; background: #0a1628; border: 2px solid var(--gold-2); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
-.coin { display: inline-block; width: 1.25em; height: 1.25em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3bd, #f7c83f 45%, #c98612 100%); box-shadow: inset 0 0 0 2px #b9770f; flex: none; }
+.picker { display: flex; justify-content: center; gap: 26px; margin: 14px 0 26px; }
+.picker .pick { width: 96px; gap: 10px; font-size: 16px; white-space: nowrap; }
 
-/* הדמות משמאל ונשארת במקום, האביזרים מימין ונגללים */
-.store-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: start; }
-.hero-card { grid-column: 2; grid-row: 1; }
+/* הדמות נשארת במקום, האביזרים נגללים לידה */
+.store-grid { display: grid; gap: 28px; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); align-items: start; }
+.hero-card { grid-column: 2; grid-row: 1; position: sticky; top: 12px; height: calc(100dvh - 24px); max-height: 680px; min-height: 360px; display: flex; flex-direction: column; padding: 14px 14px 18px; border-radius: 32px; background: var(--panel); text-align: center; }
 .shelf-side { grid-column: 1; grid-row: 1; min-width: 0; }
-
-/* הדמות */
-.hero-card { position: sticky; top: 10px; display: flex; flex-direction: column; height: calc(100dvh - 84px); min-height: 380px; text-align: center; border-radius: 18px; border: 3px solid var(--gold); background: radial-gradient(80% 60% at 50% 45%, #5f9fd6 0%, #2f5f94 48%, #1b3960 100%); padding: 8px 8px 10px; }
-.hero-stage { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; border-radius: 12px; }
-/* ריבוע הקנבס של הדמות. הגודל והמקום: frameHero() ב-avatar-store.js */
+.hero-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 22px; }
+.hero-stage::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(86%, 440px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--moon); }
+/* ריבוע הקנבס של הדמות. הגודל והמקום: js/avatar-frame.js */
 .hero-avatar { position: absolute; left: 0; top: 0; }
-.pedestal { position: absolute; inset-inline: 8%; bottom: 0; height: min(13%, 70px); border-radius: 50%; background: radial-gradient(closest-side, #fff0bd 0%, #e0b25a 55%, #7a5526 78%, transparent 80%); opacity: .75; }
+.pedestal { position: absolute; inset-inline: 10%; bottom: 0; height: min(13%, 66px); border-radius: 50%; background: radial-gradient(closest-side, var(--gold-light) 0 78%, var(--gold) 79% 97%, transparent 98%); }
 .hero-stage.cheer .hero-avatar { animation: hop .6s cubic-bezier(.3, 1.6, .5, 1); }
-.hero-stage.cheer::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgb(255 240 180 / .85), transparent 62%); animation: flash .7s ease-out forwards; pointer-events: none; }
-@keyframes hop { 0% { transform: none; } 40% { transform: translateY(-4%) scale(1.03); } 100% { transform: none; } }
-@keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+.hero-stage.cheer::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgb(255 240 180 / .85), transparent 62%); animation: flash .7s ease-out forwards; pointer-events: none; }
+@keyframes hop { 40% { transform: translateY(-4%) scale(1.03); } }
+@keyframes flash { to { opacity: 0; } }
+.turn { position: absolute; z-index: 60; inset-inline-end: 6px; top: 6px; font-size: 26px; font-weight: 700; }
+.name { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-top: 12px; }
+.name strong { font-size: 26px; font-weight: 900; }
+.name span { font-size: 17px; font-weight: 700; color: var(--muted); }
 
-/* לוחית שם עם מסמרות, כמו בגיליונות הקונספט */
-.plate { display: inline-flex; align-items: center; align-self: center; gap: 12px; margin-block: 8px 0; padding: 4px 14px; border-radius: 10px; background: linear-gradient(#2b5078, #1a3556); border: 3px solid var(--gold); font-weight: 800; font-size: 1.2rem; }
-.plate::before, .plate::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: inset 0 0 0 2px var(--gold-2); }
-.turn { position: absolute; z-index: 60; inset-inline-end: 4px; top: 4px; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid var(--line); background: var(--navy-2); color: var(--cream); font: 700 1.4rem var(--font-body); cursor: pointer; }
-.set-count { margin: 6px 0 0; color: var(--cream); }
+/* אביזרים */
+.items { display: grid; gap: 22px 18px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.item { display: flex; flex-direction: column; padding: 8px 8px 14px; border-radius: 26px; background: #9CCBF0; color: var(--ink); box-shadow: 0 7px 0 #5285AE; text-align: center; }
+.item .pic { order: -1; display: grid; place-items: center; height: 124px; border-radius: 19px; background: #C7E3F8; }
+.item .pic img { max-width: 78%; height: 104px; object-fit: contain; }
+.item h2 { display: grid; place-items: center; min-height: 2.5em; margin-top: 8px; font-size: 18px; line-height: 1.15; }
+.item.flag { background: var(--lilac); box-shadow: 0 7px 0 var(--lilac-dark); }
+.item.flag .pic { background: var(--lilac-light); }
+.item.mine { background: var(--teal); box-shadow: 0 7px 0 var(--teal-dark); }
+.item.mine .pic { background: var(--teal-light); }
+.price { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.price b { font-weight: 900; }
+.price.owned { font-size: 17px; }
+.coin { width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--gold); box-shadow: inset 0 0 0 3px #D99A2B; }
+.buy { min-height: 48px; margin: 0 4px; border-radius: 24px; font-size: 18px; font-weight: 900; transition: transform .12s ease-out; }
+.buy:not(:disabled):active { transform: translateY(3px); }
+.buy.can { background: var(--gold); box-shadow: 0 4px 0 var(--gold-dark); }
+.buy.sure { background: #B5D88F; box-shadow: 0 4px 0 #74984E; }
+.buy.own { background: var(--cream); box-shadow: 0 4px 0 var(--teal-dark); }
+.buy.on { background: var(--ink); color: var(--text); }
+.buy.off { background: rgb(20 32 63 / .12); font-size: 16px; font-weight: 700; cursor: default; }
+.earn { margin-top: 28px; font-size: 18px; color: var(--muted); }
+.earn a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 2px; color: var(--gold); font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 
-/* בחירת דמות */
-.picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.pick { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; height: 60px; padding: 2px 8px; overflow: hidden; border-radius: 12px; border: 2px solid var(--line); background: linear-gradient(var(--navy-2), #10233d); color: var(--soft); font: 700 1rem var(--font-body); cursor: pointer; }
-.pick img { width: 46px; height: 54px; object-fit: cover; object-position: top; }
-.pick[aria-pressed="true"] { border-color: var(--gold); background: linear-gradient(var(--blue-2), var(--blue)); color: #fff; }
-
-.status { min-height: 1.6em; margin: 0 2px 8px; font-weight: 600; color: #ffe29a; }
-
-/* פריטים */
-.items { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); }
-.item { display: flex; flex-direction: column; border-radius: 14px; border: 2px solid #6fa9d8; background: linear-gradient(#2b5c8d, #234a73); overflow: hidden; text-align: center; }
-.item h2 { display: grid; place-items: center; margin: 0; min-height: 2.9em; padding: 4px 8px; font-size: .95rem; line-height: 1.2; font-weight: 700; color: #fff; background: #1d3f64; }
-.item .pic { display: grid; place-items: center; aspect-ratio: 1.25; background: radial-gradient(closest-side, #8fd0f5 0%, #4c93c9 60%, #356fa4 100%); }
-.item .pic img { width: 74%; height: 92px; object-fit: contain; filter: drop-shadow(0 4px 5px rgb(0 20 50 / .35)); }
-.item.flag { border-color: #c79bf0; background: linear-gradient(#5a3f8f, #45307a); }
-.item.flag h2 { background: #3f2c70; }
-.item.flag .pic { background: radial-gradient(closest-side, #d9b8ff 0%, #9668d6 60%, #6f48ad 100%); }
-.item.mine { border-color: var(--gold); }
-.price { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 8px 0 6px; min-height: 1.6em; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
-.price.owned { font-weight: 700; color: #ffe29a; font-size: 1rem; }
-.buy { margin: 0 8px 10px; min-height: 44px; border-radius: 10px; border: 0; font: 800 1rem var(--font-body); cursor: pointer; }
-.buy.can { color: #4a2c00; background: linear-gradient(#ffdc6b, #f0a922); box-shadow: inset 0 -3px 0 #c07a10; }
-.buy.sure { background: linear-gradient(#b8f0a0, #5fc04a); box-shadow: inset 0 -3px 0 #3a8a2a; color: #0d3106; }
-.buy.own { color: #10233d; background: #cfe4f7; box-shadow: inset 0 -3px 0 #8fb4d6; }
-.buy.on { color: var(--cream); background: transparent; box-shadow: inset 0 0 0 2px var(--gold); }
-.buy.off { color: #c9d8e8; background: #14283f; cursor: not-allowed; font-weight: 600; font-size: .92rem; }
-.earn { margin: 18px 2px 0; color: var(--soft); }
-.earn a { color: #ffe29a; }
-
-@media (hover: hover) { .buy:not(.off):hover, .pick:hover, .turn:hover, .store-back:hover { filter: brightness(1.12); } }
-
-/* צר: רק הפרצוף בכפתור הדמות. השם שלה כתוב על הלוחית */
 @media (max-width: 1000px) {
-  .pick { padding: 2px; }
-  .pick span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero-card { height: calc(100dvh - 110px); max-height: 620px; }
 }
 /* טלפון: אותו סידור. הדמות מקבלת יותר מחצי, והאביזרים בטור אחד */
-@media (max-width: 819px) {
-  .store { padding-inline: 8px; }
-  .store-grid { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 6px; }
-  .hero-card { padding: 5px 5px 8px; height: calc(100dvh - 80px); }
-  .picker { gap: 4px; }
-  .pick { height: 54px; }
-  .pick img { width: 42px; height: 48px; }
-  .plate { font-size: 1.05rem; padding: 3px 10px; gap: 8px; }
-  .set-count { font-size: .95rem; }
-  .items { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .item h2 { min-height: 0; padding: 5px 6px; }
-  .item .pic { aspect-ratio: auto; height: 88px; }
-  .item .pic img { height: 78px; }
-  .price { margin: 4px 0; }
-  .buy { margin: 0 6px 7px; }
-  .status { font-size: .98rem; }
+@media (max-width: 760px) {
+  .store.wrap { padding-inline: 10px; }
+  .picker { gap: 10px; margin: 10px 0 18px; }
+  .picker .pick { width: auto; flex: 1; max-width: 84px; }
+  .picker .pick > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .picker .oval { border-width: 4px; }
+  .store-grid { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); gap: 10px; }
+  .hero-card { padding: 8px 8px 12px; border-radius: 26px; height: calc(100dvh - 104px); max-height: 560px; }
+  .name { flex-direction: column; align-items: center; gap: 2px; margin-top: 8px; }
+  .name strong { font-size: 21px; }
+  .items { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .item .pic { height: 96px; }
+  .item .pic img { height: 80px; }
+  .item h2 { min-height: 0; font-size: 17px; }
+  .buy.off { font-size: 15px; }
 }
-@media (min-width: 600px) and (max-width: 819px) { .items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* טלפון לרוחב */
-@media (max-height: 520px) {
-  .hero-card { height: calc(100dvh - 20px); min-height: 0; }
-  .plate, .set-count { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage.cheer .hero-avatar, .hero-stage.cheer::after { animation: none; }
+  .hero-stage.cheer::after { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-stage.cheer .hero-avatar, .hero-stage.cheer::after { animation: none; opacity: 1; } .hero-stage.cheer::after { display: none; } }

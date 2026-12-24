@@ -2032,6 +2032,3382 @@
      "icon": "inventor/icons/inventor-puppy-cap.webp"
     }
    ]
+  },
+  {
+   "id": "navigator",
+   "label": "נווט השמיים",
+   "facing": {
+    "front": "right",
+    "back": "left"
+   },
+   "thumb": "navigator/thumb.webp",
+   "base": {
+    "directions": {
+     "front": {
+      "image": "navigator/base-front.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        340,
+        640
+       ],
+       "handL": [
+        672,
+        428
+       ],
+       "belt": [
+        542,
+        622
+       ],
+       "back": [
+        468,
+        500
+       ],
+       "neck": [
+        420,
+        480
+       ],
+       "pet": [
+        812,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "navigator/hand-front-R.webp",
+        "z": 16
+       },
+       "handL": {
+        "image": "navigator/hand-front-L.webp",
+        "z": 14
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "navigator/legs/base-front-under.webp",
+        "at": [
+         363,
+         700
+        ]
+       },
+       "over": {
+        "src": "navigator/legs/base-front-over.webp",
+        "at": [
+         289,
+         188
+        ]
+       },
+       "a": {
+        "src": "navigator/legs/base-front-a.webp",
+        "at": [
+         320,
+         678
+        ]
+       },
+       "b": {
+        "src": "navigator/legs/base-front-b.webp",
+        "at": [
+         470,
+         678
+        ]
+       },
+       "pivots": {
+        "a": [
+         417,
+         706
+        ],
+        "b": [
+         522,
+         706
+        ]
+       }
+      }
+     },
+     "back": {
+      "image": "navigator/base-back.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        688,
+        628
+       ],
+       "handL": [
+        345,
+        446
+       ],
+       "belt": [
+        512,
+        622
+       ],
+       "back": [
+        578,
+        500
+       ],
+       "pet": [
+        205,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "navigator/hand-back-R.webp",
+        "z": 16
+       },
+       "handL": {
+        "image": "navigator/hand-back-L.webp",
+        "z": 14
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "navigator/legs/base-back-under.webp",
+        "at": [
+         485,
+         700
+        ]
+       },
+       "over": {
+        "src": "navigator/legs/base-back-over.webp",
+        "at": [
+         272,
+         187
+        ]
+       },
+       "a": {
+        "src": "navigator/legs/base-back-a.webp",
+        "at": [
+         450,
+         678
+        ]
+       },
+       "b": {
+        "src": "navigator/legs/base-back-b.webp",
+        "at": [
+         598,
+         678
+        ]
+       },
+       "pivots": {
+        "a": [
+         537,
+         706
+        ],
+        "b": [
+         644,
+         706
+        ]
+       }
+      }
+     }
+    }
+   },
+   "items": [
+    {
+     "id": "navigator-wings-pin",
+     "label": "סיכת כנפי דאייה",
+     "slot": "pin",
+     "price": 180,
+     "anchor": "neck",
+     "images": {
+      "front": {
+       "src": "navigator/wings-pin.webp",
+       "pivot": [
+        0.5,
+        0.5
+       ],
+       "size": [
+        512,
+        106
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 12,
+       "dy": -50,
+       "scale": 0.205,
+       "rot": 14,
+       "z": 19
+      }
+     },
+     "icon": "navigator/icons/navigator-wings-pin.webp"
+    },
+    {
+     "id": "navigator-spyglass",
+     "label": "משקפת שמיים",
+     "slot": "handR",
+     "price": 180,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "navigator/spyglass.webp",
+       "pivot": [
+        0.5,
+        0.82
+       ],
+       "size": [
+        232,
+        700
+       ]
+      },
+      "back": {
+       "src": "navigator/spyglass.webp",
+       "pivot": [
+        0.5,
+        0.82
+       ],
+       "flipX": true,
+       "size": [
+        232,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.42,
+       "rot": -20,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.42,
+       "rot": 20,
+       "z": 15
+      }
+     },
+     "icon": "navigator/icons/navigator-spyglass.webp"
+    },
+    {
+     "id": "navigator-compass",
+     "label": "מצפן רוחות קסום",
+     "slot": "air",
+     "price": 180,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "navigator/compass.webp",
+       "pivot": [
+        0.48,
+        1
+       ],
+       "size": [
+        512,
+        388
+       ]
+      },
+      "back": {
+       "src": "navigator/compass.webp",
+       "pivot": [
+        0.48,
+        1
+       ],
+       "flipX": true,
+       "size": [
+        512,
+        388
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 75,
+       "dy": -185,
+       "scale": 0.4,
+       "rot": 0,
+       "z": 18
+      },
+      "back": {
+       "dx": -45,
+       "dy": -185,
+       "scale": 0.4,
+       "rot": 0,
+       "z": 18
+      }
+     },
+     "icon": "navigator/icons/navigator-compass.webp"
+    },
+    {
+     "id": "navigator-starmap",
+     "label": "מפת כוכבים נגללת",
+     "slot": "handL",
+     "price": 90,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "navigator/starmap.webp",
+       "pivot": [
+        0.5,
+        0.86
+       ],
+       "size": [
+        600,
+        437
+       ]
+      },
+      "back": {
+       "src": "navigator/starmap.webp",
+       "pivot": [
+        0.5,
+        0.86
+       ],
+       "flipX": true,
+       "size": [
+        600,
+        437
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 25,
+       "dy": -6,
+       "scale": 0.4,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": -15,
+       "dy": -6,
+       "scale": 0.4,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "navigator/icons/navigator-starmap.webp"
+    },
+    {
+     "id": "navigator-parachute",
+     "label": "מצנח חירום",
+     "slot": "back",
+     "price": 90,
+     "anchor": "back",
+     "images": {
+      "front": {
+       "src": "navigator/parachute.webp",
+       "pivot": [
+        0.46,
+        0.5
+       ],
+       "size": [
+        572,
+        640
+       ]
+      },
+      "back": {
+       "src": "navigator/parachute.webp",
+       "pivot": [
+        0.46,
+        0.5
+       ],
+       "size": [
+        572,
+        640
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": -40,
+       "dy": 0,
+       "scale": 0.42,
+       "rot": 0,
+       "z": 5
+      },
+      "back": {
+       "dx": 0,
+       "dy": -5,
+       "scale": 0.42,
+       "rot": 0,
+       "z": 12
+      }
+     },
+     "icon": "navigator/icons/navigator-parachute.webp"
+    },
+    {
+     "id": "navigator-altimeter",
+     "label": "מד גובה",
+     "slot": "belt",
+     "price": 52,
+     "anchor": "belt",
+     "images": {
+      "front": {
+       "src": "navigator/altimeter.webp",
+       "pivot": [
+        0.5,
+        0.03
+       ],
+       "size": [
+        270,
+        512
+       ]
+      },
+      "back": {
+       "src": "navigator/altimeter.webp",
+       "pivot": [
+        0.5,
+        0.03
+       ],
+       "flipX": true,
+       "size": [
+        270,
+        512
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.27,
+       "rot": -4,
+       "z": 13
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.27,
+       "rot": 4,
+       "z": 13
+      }
+     },
+     "icon": "navigator/icons/navigator-altimeter.webp"
+    },
+    {
+     "id": "navigator-glove",
+     "label": "כפפת ניווט",
+     "slot": "handR",
+     "price": 52,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "navigator/glove.webp",
+       "pivot": [
+        0.44,
+        0.55
+       ],
+       "size": [
+        354,
+        640
+       ]
+      },
+      "back": {
+       "src": "navigator/glove.webp",
+       "pivot": [
+        0.44,
+        0.55
+       ],
+       "flipX": true,
+       "size": [
+        354,
+        640
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.31,
+       "rot": 6,
+       "z": 17
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.31,
+       "rot": -6,
+       "z": 17
+      }
+     },
+     "icon": "navigator/icons/navigator-glove.webp"
+    },
+    {
+     "id": "navigator-pin",
+     "label": "סיכת כנפי טיס",
+     "slot": "neck",
+     "price": 34,
+     "anchor": "neck",
+     "images": {
+      "front": {
+       "src": "navigator/pin.webp",
+       "pivot": [
+        0.5,
+        0.5
+       ],
+       "size": [
+        512,
+        260
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 8,
+       "dy": 32,
+       "scale": 0.17,
+       "rot": 4,
+       "z": 18
+      }
+     },
+     "icon": "navigator/icons/navigator-pin.webp"
+    },
+    {
+     "id": "navigator-falcon",
+     "label": "בז מכני",
+     "slot": "pet",
+     "price": 130,
+     "anchor": "pet",
+     "anchors": {
+      "front": {
+       "head": [
+        0.76,
+        0.13
+       ]
+      },
+      "back": {
+       "head": [
+        0.26,
+        0.13
+       ]
+      }
+     },
+     "images": {
+      "front": {
+       "src": "navigator/falcon-front.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        574,
+        700
+       ]
+      },
+      "back": {
+       "src": "navigator/falcon-back.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "flipX": true,
+       "size": [
+        517,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.4,
+       "rot": 0,
+       "z": 20
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.4,
+       "rot": 0,
+       "z": 20
+      }
+     },
+     "icon": "navigator/icons/navigator-falcon.webp"
+    },
+    {
+     "id": "navigator-falcon-cap",
+     "label": "כובע טייסים לבז",
+     "slot": "petHead",
+     "price": 12,
+     "anchor": "head",
+     "parent": "navigator-falcon",
+     "images": {
+      "front": {
+       "src": "navigator/falcon-cap.webp",
+       "pivot": [
+        0.5,
+        0.9
+       ],
+       "size": [
+        400,
+        342
+       ]
+      },
+      "back": {
+       "src": "navigator/falcon-cap.webp",
+       "pivot": [
+        0.5,
+        0.9
+       ],
+       "flipX": true,
+       "size": [
+        400,
+        342
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": -10,
+       "dy": -12,
+       "scale": 0.46,
+       "rot": -4,
+       "z": 21
+      },
+      "back": {
+       "dx": 10,
+       "dy": -12,
+       "scale": 0.46,
+       "rot": 4,
+       "z": 21
+      }
+     },
+     "icon": "navigator/icons/navigator-falcon-cap.webp"
+    }
+   ]
+  },
+  {
+   "id": "alchemist",
+   "label": "האלכימאי",
+   "facing": {
+    "front": "right",
+    "back": "left"
+   },
+   "thumb": "alchemist/thumb.webp",
+   "base": {
+    "directions": {
+     "front": {
+      "image": "alchemist/base-front.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        318,
+        688
+       ],
+       "handL": [
+        668,
+        512
+       ],
+       "belt": [
+        540,
+        620
+       ],
+       "back": [
+        470,
+        540
+       ],
+       "neck": [
+        478,
+        418
+       ],
+       "pet": [
+        812,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "alchemist/hand-front-R.webp",
+        "z": 16
+       },
+       "handL": {
+        "image": "alchemist/hand-front-L.webp",
+        "z": 14
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "alchemist/legs/base-front-under.webp",
+        "at": [
+         347,
+         860
+        ]
+       },
+       "over": {
+        "src": "alchemist/legs/base-front-over.webp",
+        "at": [
+         284,
+         188
+        ]
+       },
+       "a": {
+        "src": "alchemist/legs/base-front-a.webp",
+        "at": [
+         325,
+         838
+        ]
+       },
+       "b": {
+        "src": "alchemist/legs/base-front-b.webp",
+        "at": [
+         490,
+         838
+        ]
+       },
+       "pivots": {
+        "a": [
+         370,
+         866
+        ],
+        "b": [
+         522,
+         866
+        ]
+       }
+      }
+     },
+     "back": {
+      "image": "alchemist/base-back.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        688,
+        686
+       ],
+       "handL": [
+        335,
+        508
+       ],
+       "belt": [
+        500,
+        620
+       ],
+       "back": [
+        570,
+        540
+       ],
+       "pet": [
+        200,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "alchemist/hand-back-R.webp",
+        "z": 16
+       },
+       "handL": {
+        "image": "alchemist/hand-back-L.webp",
+        "z": 14
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "alchemist/legs/base-back-under.webp",
+        "at": [
+         465,
+         854
+        ]
+       },
+       "over": {
+        "src": "alchemist/legs/base-back-over.webp",
+        "at": [
+         285,
+         187
+        ]
+       },
+       "a": {
+        "src": "alchemist/legs/base-back-a.webp",
+        "at": [
+         421,
+         832
+        ]
+       },
+       "b": {
+        "src": "alchemist/legs/base-back-b.webp",
+        "at": [
+         618,
+         832
+        ]
+       },
+       "pivots": {
+        "a": [
+         502,
+         860
+        ],
+        "b": [
+         643,
+         860
+        ]
+       }
+      }
+     }
+    }
+   },
+   "items": [
+    {
+     "id": "alchemist-flame",
+     "label": "להב אש קסום",
+     "slot": "handL",
+     "price": 180,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "alchemist/flame.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        323,
+        600
+       ]
+      },
+      "back": {
+       "src": "alchemist/flame.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "flipX": true,
+       "size": [
+        323,
+        600
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 18,
+       "dy": -10,
+       "scale": 0.37,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": -18,
+       "dy": -10,
+       "scale": 0.37,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "alchemist/icons/alchemist-flame.webp"
+    },
+    {
+     "id": "alchemist-crystal",
+     "label": "קריסטל אנרגיה",
+     "slot": "air",
+     "price": 180,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "alchemist/crystal.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        348,
+        600
+       ]
+      },
+      "back": {
+       "src": "alchemist/crystal.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "flipX": true,
+       "size": [
+        348,
+        600
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 75,
+       "dy": -190,
+       "scale": 0.32,
+       "rot": 8,
+       "z": 18
+      },
+      "back": {
+       "dx": -60,
+       "dy": -190,
+       "scale": 0.32,
+       "rot": -8,
+       "z": 18
+      }
+     },
+     "icon": "alchemist/icons/alchemist-crystal.webp"
+    },
+    {
+     "id": "alchemist-scales",
+     "label": "מאזני אלכימיה מוזהבים",
+     "slot": "handR",
+     "price": 180,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "alchemist/scales.webp",
+       "pivot": [
+        0.5,
+        0.55
+       ],
+       "size": [
+        700,
+        562
+       ]
+      },
+      "back": {
+       "src": "alchemist/scales.webp",
+       "pivot": [
+        0.5,
+        0.55
+       ],
+       "flipX": true,
+       "size": [
+        700,
+        562
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 8,
+       "dy": 0,
+       "scale": 0.36,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": -4,
+       "dy": 0,
+       "scale": 0.36,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "alchemist/icons/alchemist-scales.webp"
+    },
+    {
+     "id": "alchemist-goggles",
+     "label": "משקפי אלכימיה",
+     "slot": "head",
+     "price": 90,
+     "images": {
+      "front": {
+       "src": "alchemist/goggles-front.webp",
+       "layer": true,
+       "z": 17,
+       "size": [
+        1024,
+        1024
+       ]
+      },
+      "back": {
+       "src": "alchemist/goggles-back.webp",
+       "layer": true,
+       "z": 17,
+       "size": [
+        1024,
+        1024
+       ]
+      }
+     },
+     "place": {},
+     "icon": "alchemist/icons/alchemist-goggles.webp"
+    },
+    {
+     "id": "alchemist-grimoire",
+     "label": "ספר מתכונים סודי",
+     "slot": "handL",
+     "price": 90,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "alchemist/grimoire.webp",
+       "pivot": [
+        0.5,
+        0.93
+       ],
+       "size": [
+        600,
+        542
+       ]
+      },
+      "back": {
+       "src": "alchemist/grimoire.webp",
+       "pivot": [
+        0.5,
+        0.93
+       ],
+       "flipX": true,
+       "size": [
+        600,
+        542
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 22,
+       "dy": 0,
+       "scale": 0.34,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": -22,
+       "dy": 0,
+       "scale": 0.34,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "alchemist/icons/alchemist-grimoire.webp"
+    },
+    {
+     "id": "alchemist-mortar",
+     "label": "מכתש ועלי",
+     "slot": "handL",
+     "price": 52,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "alchemist/mortar.webp",
+       "pivot": [
+        0.45,
+        0.96
+       ],
+       "size": [
+        599,
+        600
+       ]
+      },
+      "back": {
+       "src": "alchemist/mortar.webp",
+       "pivot": [
+        0.45,
+        0.96
+       ],
+       "flipX": true,
+       "size": [
+        599,
+        600
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 20,
+       "dy": 0,
+       "scale": 0.3,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": -20,
+       "dy": 0,
+       "scale": 0.3,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "alchemist/icons/alchemist-mortar.webp"
+    },
+    {
+     "id": "alchemist-potion",
+     "label": "שיקוי אש",
+     "slot": "handR",
+     "price": 52,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "alchemist/potion.webp",
+       "pivot": [
+        0.5,
+        0.2
+       ],
+       "size": [
+        374,
+        700
+       ]
+      },
+      "back": {
+       "src": "alchemist/potion.webp",
+       "pivot": [
+        0.5,
+        0.2
+       ],
+       "flipX": true,
+       "size": [
+        374,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.27,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.27,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "alchemist/icons/alchemist-potion.webp"
+    },
+    {
+     "id": "alchemist-vial",
+     "label": "מבחנת אבקת כוכבים",
+     "slot": "neck",
+     "price": 34,
+     "anchor": "neck",
+     "images": {
+      "front": {
+       "src": "alchemist/vial.webp",
+       "pivot": [
+        0.42,
+        0.0
+       ],
+       "size": [
+        458,
+        600
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 4,
+       "dy": 26,
+       "scale": 0.24,
+       "rot": 0,
+       "z": 18
+      }
+     },
+     "icon": "alchemist/icons/alchemist-vial.webp"
+    },
+    {
+     "id": "alchemist-dragon",
+     "label": "דרקון כיס",
+     "slot": "pet",
+     "price": 130,
+     "anchor": "pet",
+     "anchors": {
+      "front": {
+       "head": [
+        0.62,
+        0.12
+       ]
+      },
+      "back": {
+       "head": [
+        0.42,
+        0.12
+       ]
+      }
+     },
+     "images": {
+      "front": {
+       "src": "alchemist/dragon-front.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        560,
+        700
+       ]
+      },
+      "back": {
+       "src": "alchemist/dragon-back.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        653,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.36,
+       "rot": 0,
+       "z": 20
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.36,
+       "rot": 0,
+       "z": 20
+      }
+     },
+     "icon": "alchemist/icons/alchemist-dragon.webp"
+    },
+    {
+     "id": "alchemist-dragon-hat",
+     "label": "כובע קוסם לדרקון",
+     "slot": "petHead",
+     "price": 12,
+     "anchor": "head",
+     "parent": "alchemist-dragon",
+     "images": {
+      "front": {
+       "src": "alchemist/dragon-hat.webp",
+       "pivot": [
+        0.5,
+        0.9
+       ],
+       "size": [
+        400,
+        291
+       ]
+      },
+      "back": {
+       "src": "alchemist/dragon-hat.webp",
+       "pivot": [
+        0.5,
+        0.9
+       ],
+       "flipX": true,
+       "size": [
+        400,
+        291
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.55,
+       "rot": 4,
+       "z": 21
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.55,
+       "rot": -4,
+       "z": 21
+      }
+     },
+     "icon": "alchemist/icons/alchemist-dragon-hat.webp"
+    }
+   ]
+  },
+  {
+   "id": "dancer",
+   "label": "הרקדנית",
+   "facing": {
+    "front": "right",
+    "back": "left"
+   },
+   "thumb": "dancer/thumb.webp",
+   "base": {
+    "directions": {
+     "front": {
+      "image": "dancer/base-front.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        303,
+        520
+       ],
+       "handL": [
+        690,
+        512
+       ],
+       "back": [
+        495,
+        560
+       ],
+       "wristR": [
+        318,
+        560
+       ],
+       "pet": [
+        830,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "dancer/hand-front-R.webp",
+        "z": 16
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "dancer/legs/base-front-under.webp",
+        "at": [
+         376,
+         723
+        ]
+       },
+       "over": {
+        "src": "dancer/legs/base-front-over.webp",
+        "at": [
+         278,
+         188
+        ]
+       },
+       "a": {
+        "src": "dancer/legs/base-front-a.webp",
+        "at": [
+         324,
+         701
+        ]
+       },
+       "b": {
+        "src": "dancer/legs/base-front-b.webp",
+        "at": [
+         501,
+         701
+        ]
+       },
+       "pivots": {
+        "a": [
+         433,
+         729
+        ],
+        "b": [
+         553,
+         729
+        ]
+       }
+      }
+     },
+     "back": {
+      "image": "dancer/base-back.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        700,
+        512
+       ],
+       "handL": [
+        335,
+        508
+       ],
+       "back": [
+        520,
+        570
+       ],
+       "wristR": [
+        690,
+        560
+       ],
+       "pet": [
+        185,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "dancer/hand-back-R.webp",
+        "z": 16
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "dancer/legs/base-back-under.webp",
+        "at": [
+         416,
+         723
+        ]
+       },
+       "over": {
+        "src": "dancer/legs/base-back-over.webp",
+        "at": [
+         285,
+         188
+        ]
+       },
+       "a": {
+        "src": "dancer/legs/base-back-a.webp",
+        "at": [
+         381,
+         701
+        ]
+       },
+       "b": {
+        "src": "dancer/legs/base-back-b.webp",
+        "at": [
+         523,
+         701
+        ]
+       },
+       "pivots": {
+        "a": [
+         463,
+         729
+        ],
+        "b": [
+         580,
+         729
+        ]
+       }
+      }
+     }
+    }
+   },
+   "items": [
+    {
+     "id": "dancer-boombox",
+     "label": "בומבוקס זוהר",
+     "slot": "handL",
+     "price": 180,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "dancer/boombox.webp",
+       "pivot": [
+        0.5,
+        0.97
+       ],
+       "size": [
+        640,
+        409
+       ]
+      },
+      "back": {
+       "src": "dancer/boombox.webp",
+       "pivot": [
+        0.5,
+        0.97
+       ],
+       "flipX": true,
+       "size": [
+        640,
+        409
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 50,
+       "dy": 0,
+       "scale": 0.33,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": -40,
+       "dy": 0,
+       "scale": 0.33,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "dancer/icons/dancer-boombox.webp"
+    },
+    {
+     "id": "dancer-speakers",
+     "label": "תיק רמקולים",
+     "slot": "back",
+     "price": 180,
+     "anchor": "back",
+     "images": {
+      "front": {
+       "src": "dancer/speakers.webp",
+       "pivot": [
+        0.5,
+        0.5
+       ],
+       "size": [
+        450,
+        640
+       ]
+      },
+      "back": {
+       "src": "dancer/speakers.webp",
+       "pivot": [
+        0.5,
+        0.5
+       ],
+       "size": [
+        450,
+        640
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": -8,
+       "scale": 0.52,
+       "rot": 0,
+       "z": 5
+      },
+      "back": {
+       "dx": 0,
+       "dy": 20,
+       "scale": 0.45,
+       "rot": 0,
+       "z": 12
+      }
+     },
+     "icon": "dancer/icons/dancer-speakers.webp"
+    },
+    {
+     "id": "dancer-jacket",
+     "label": "ז'קט כוכבים",
+     "slot": "body",
+     "price": 180,
+     "images": {
+      "front": {
+       "src": "dancer/jacket-front.webp",
+       "replacesBase": true,
+       "size": [
+        1024,
+        1024
+       ],
+       "legs": {
+        "under": {
+         "src": "dancer/legs/jacket-front-under.webp",
+         "at": [
+          377,
+          723
+         ]
+        },
+        "over": {
+         "src": "dancer/legs/jacket-front-over.webp",
+         "at": [
+          279,
+          188
+         ]
+        },
+        "a": {
+         "src": "dancer/legs/jacket-front-a.webp",
+         "at": [
+          324,
+          701
+         ]
+        },
+        "b": {
+         "src": "dancer/legs/jacket-front-b.webp",
+         "at": [
+          501,
+          701
+         ]
+        },
+        "pivots": {
+         "a": [
+          433,
+          729
+         ],
+         "b": [
+          553,
+          729
+         ]
+        }
+       }
+      },
+      "back": {
+       "src": "dancer/jacket-back.webp",
+       "replacesBase": true,
+       "size": [
+        1024,
+        1024
+       ],
+       "legs": {
+        "under": {
+         "src": "dancer/legs/jacket-back-under.webp",
+         "at": [
+          416,
+          723
+         ]
+        },
+        "over": {
+         "src": "dancer/legs/jacket-back-over.webp",
+         "at": [
+          285,
+          188
+         ]
+        },
+        "a": {
+         "src": "dancer/legs/jacket-back-a.webp",
+         "at": [
+          381,
+          701
+         ]
+        },
+        "b": {
+         "src": "dancer/legs/jacket-back-b.webp",
+         "at": [
+          523,
+          701
+         ]
+        },
+        "pivots": {
+         "a": [
+          463,
+          729
+         ],
+         "b": [
+          580,
+          729
+         ]
+        }
+       }
+      }
+     },
+     "place": {},
+     "icon": "dancer/icons/dancer-jacket.webp"
+    },
+    {
+     "id": "dancer-mic",
+     "label": "מיקרופון זהב",
+     "slot": "handR",
+     "price": 90,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "dancer/mic.webp",
+       "pivot": [
+        0.5,
+        0.62
+       ],
+       "size": [
+        198,
+        700
+       ]
+      },
+      "back": {
+       "src": "dancer/mic.webp",
+       "pivot": [
+        0.5,
+        0.62
+       ],
+       "flipX": true,
+       "size": [
+        198,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.3,
+       "rot": 16,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.3,
+       "rot": -16,
+       "z": 15
+      }
+     },
+     "icon": "dancer/icons/dancer-mic.webp"
+    },
+    {
+     "id": "dancer-skates",
+     "label": "גלגיליות אור",
+     "slot": "feet",
+     "price": 90,
+     "images": {
+      "front": {
+       "src": "dancer/skates-front.webp",
+       "layer": true,
+       "z": 12,
+       "size": [
+        1024,
+        1024
+       ],
+       "legs": {
+        "a": {
+         "src": "dancer/legs/skates-front-a.webp",
+         "at": [
+          324,
+          870
+         ]
+        },
+        "b": {
+         "src": "dancer/legs/skates-front-b.webp",
+         "at": [
+          543,
+          856
+         ]
+        },
+        "pivots": {
+         "a": [
+          433,
+          729
+         ],
+         "b": [
+          553,
+          729
+         ]
+        }
+       }
+      },
+      "back": {
+       "src": "dancer/skates-back.webp",
+       "layer": true,
+       "z": 12,
+       "size": [
+        1024,
+        1024
+       ],
+       "legs": {
+        "a": {
+         "src": "dancer/legs/skates-back-a.webp",
+         "at": [
+          364,
+          823
+         ]
+        },
+        "b": {
+         "src": "dancer/legs/skates-back-b.webp",
+         "at": [
+          571,
+          850
+         ]
+        },
+        "pivots": {
+         "a": [
+          463,
+          729
+         ],
+         "b": [
+          580,
+          729
+         ]
+        }
+       }
+      }
+     },
+     "place": {},
+     "icon": "dancer/icons/dancer-skates.webp"
+    },
+    {
+     "id": "dancer-vinyl",
+     "label": "תקליט קסם",
+     "slot": "handL",
+     "price": 52,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "dancer/vinyl.webp",
+       "pivot": [
+        0.5,
+        0.97
+       ],
+       "size": [
+        600,
+        598
+       ]
+      },
+      "back": {
+       "src": "dancer/vinyl.webp",
+       "pivot": [
+        0.5,
+        0.97
+       ],
+       "flipX": true,
+       "size": [
+        600,
+        598
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 20,
+       "dy": 0,
+       "scale": 0.31,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": -16,
+       "dy": 0,
+       "scale": 0.31,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "dancer/icons/dancer-vinyl.webp"
+    },
+    {
+     "id": "dancer-wristband",
+     "label": "צמיד אורות",
+     "slot": "wrist",
+     "price": 52,
+     "anchor": "wristR",
+     "images": {
+      "front": {
+       "src": "dancer/wristband-worn.webp",
+       "pivot": [
+        0.5,
+        0.6
+       ],
+       "size": [
+        400,
+        207
+       ]
+      },
+      "back": {
+       "src": "dancer/wristband-worn.webp",
+       "pivot": [
+        0.5,
+        0.6
+       ],
+       "flipX": true,
+       "size": [
+        400,
+        207
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 8,
+       "dy": 3,
+       "scale": 0.122,
+       "rot": -28,
+       "z": 17
+      },
+      "back": {
+       "dx": -8,
+       "dy": 3,
+       "scale": 0.122,
+       "rot": 28,
+       "z": 17
+      }
+     },
+     "icon": "dancer/icons/dancer-wristband.webp"
+    },
+    {
+     "id": "dancer-headband",
+     "label": "סרט ניאון",
+     "slot": "head",
+     "price": 34,
+     "images": {
+      "front": {
+       "src": "dancer/headband-front.webp",
+       "layer": true,
+       "z": 11,
+       "size": [
+        1024,
+        1024
+       ]
+      },
+      "back": {
+       "src": "dancer/headband-back.webp",
+       "layer": true,
+       "z": 11,
+       "size": [
+        1024,
+        1024
+       ]
+      }
+     },
+     "place": {},
+     "icon": "dancer/icons/dancer-headband.webp"
+    },
+    {
+     "id": "dancer-meerkat",
+     "label": "סוריקטה רוקדת",
+     "slot": "pet",
+     "price": 130,
+     "anchor": "pet",
+     "anchors": {
+      "front": {
+       "head": [
+        0.6,
+        0.06
+       ]
+      },
+      "back": {
+       "head": [
+        0.42,
+        0.08
+       ]
+      }
+     },
+     "images": {
+      "front": {
+       "src": "dancer/meerkat-front.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        428,
+        700
+       ]
+      },
+      "back": {
+       "src": "dancer/meerkat-back.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "flipX": true,
+       "size": [
+        479,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.42,
+       "rot": 0,
+       "z": 20
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.42,
+       "rot": 0,
+       "z": 20
+      }
+     },
+     "icon": "dancer/icons/dancer-meerkat.webp"
+    },
+    {
+     "id": "dancer-meerkat-cap",
+     "label": "כובע מצחייה לסוריקטה",
+     "slot": "petHead",
+     "price": 12,
+     "anchor": "head",
+     "parent": "dancer-meerkat",
+     "images": {
+      "front": {
+       "src": "dancer/meerkat-cap.webp",
+       "pivot": [
+        0.5,
+        0.86
+       ],
+       "size": [
+        400,
+        381
+       ]
+      },
+      "back": {
+       "src": "dancer/meerkat-cap-back.webp",
+       "pivot": [
+        0.5,
+        0.86
+       ],
+       "flipX": true,
+       "size": [
+        400,
+        381
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.5,
+       "rot": -4,
+       "z": 21
+      },
+      "back": {
+       "dx": 0,
+       "dy": 14,
+       "scale": 0.5,
+       "rot": 4,
+       "z": 21
+      }
+     },
+     "icon": "dancer/icons/dancer-meerkat-cap.webp"
+    }
+   ]
+  },
+  {
+   "id": "pirate",
+   "label": "הפיראטית",
+   "facing": {
+    "front": "right",
+    "back": "left"
+   },
+   "thumb": "pirate/thumb.webp",
+   "base": {
+    "directions": {
+     "front": {
+      "image": "pirate/base-front.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        340,
+        664
+       ],
+       "handL": [
+        660,
+        572
+       ],
+       "belt": [
+        552,
+        626
+       ],
+       "back": [
+        468,
+        520
+       ],
+       "lapel": [
+        441,
+        518
+       ],
+       "hat": [
+        372,
+        300
+       ],
+       "pet": [
+        812,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "pirate/hand-front-R.webp",
+        "z": 16
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "pirate/legs/base-front-under.webp",
+        "at": [
+         360,
+         760
+        ]
+       },
+       "over": {
+        "src": "pirate/legs/base-front-over.webp",
+        "at": [
+         303,
+         190
+        ]
+       },
+       "a": {
+        "src": "pirate/legs/base-front-a.webp",
+        "at": [
+         339,
+         738
+        ]
+       },
+       "b": {
+        "src": "pirate/legs/base-front-b.webp",
+        "at": [
+         460,
+         738
+        ]
+       },
+       "pivots": {
+        "a": [
+         407,
+         766
+        ],
+        "b": [
+         513,
+         766
+        ]
+       }
+      }
+     },
+     "back": {
+      "image": "pirate/base-back.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        652,
+        652
+       ],
+       "handL": [
+        335,
+        570
+       ],
+       "belt": [
+        505,
+        626
+       ],
+       "back": [
+        565,
+        520
+       ],
+       "hat": [
+        650,
+        296
+       ],
+       "pet": [
+        205,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "pirate/hand-back-R.webp",
+        "z": 16
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "pirate/legs/base-back-under.webp",
+        "at": [
+         463,
+         760
+        ]
+       },
+       "over": {
+        "src": "pirate/legs/base-back-over.webp",
+        "at": [
+         295,
+         187
+        ]
+       },
+       "a": {
+        "src": "pirate/legs/base-back-a.webp",
+        "at": [
+         431,
+         738
+        ]
+       },
+       "b": {
+        "src": "pirate/legs/base-back-b.webp",
+        "at": [
+         570,
+         738
+        ]
+       },
+       "pivots": {
+        "a": [
+         511,
+         766
+        ],
+        "b": [
+         619,
+         766
+        ]
+       }
+      }
+     }
+    }
+   },
+   "items": [
+    {
+     "id": "pirate-cutlass",
+     "label": "חרב הזהב",
+     "slot": "handR",
+     "price": 180,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "pirate/cutlass.webp",
+       "pivot": [
+        0.6,
+        0.86
+       ],
+       "size": [
+        253,
+        900
+       ]
+      },
+      "back": {
+       "src": "pirate/cutlass.webp",
+       "pivot": [
+        0.6,
+        0.86
+       ],
+       "flipX": true,
+       "size": [
+        253,
+        900
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.44,
+       "rot": -14,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.44,
+       "rot": 14,
+       "z": 15
+      }
+     },
+     "icon": "pirate/icons/pirate-cutlass.webp"
+    },
+    {
+     "id": "pirate-chest",
+     "label": "תיבת אוצר",
+     "slot": "handL",
+     "price": 180,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "pirate/chest.webp",
+       "pivot": [
+        0.45,
+        0.99
+       ],
+       "size": [
+        600,
+        554
+       ]
+      },
+      "back": {
+       "src": "pirate/chest-back.webp",
+       "pivot": [
+        0.45,
+        0.99
+       ],
+       "flipX": true,
+       "size": [
+        600,
+        536
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 22,
+       "dy": 0,
+       "scale": 0.34,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": -22,
+       "dy": 0,
+       "scale": 0.34,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "pirate/icons/pirate-chest.webp"
+    },
+    {
+     "id": "pirate-coat",
+     "label": "מעיל הקפטנית",
+     "slot": "body",
+     "price": 180,
+     "images": {
+      "front": {
+       "src": "pirate/coat-front.webp",
+       "replacesBase": true,
+       "size": [
+        1024,
+        1024
+       ],
+       "legs": {
+        "under": {
+         "src": "pirate/legs/coat-front-under.webp",
+         "at": [
+          338,
+          760
+         ]
+        },
+        "over": {
+         "src": "pirate/legs/coat-front-over.webp",
+         "at": [
+          304,
+          190
+         ]
+        },
+        "a": {
+         "src": "pirate/legs/coat-front-a.webp",
+         "at": [
+          339,
+          738
+         ]
+        },
+        "b": {
+         "src": "pirate/legs/coat-front-b.webp",
+         "at": [
+          460,
+          738
+         ]
+        },
+        "pivots": {
+         "a": [
+          407,
+          766
+         ],
+         "b": [
+          513,
+          766
+         ]
+        }
+       }
+      },
+      "back": {
+       "src": "pirate/coat-back.webp",
+       "replacesBase": true,
+       "size": [
+        1024,
+        1024
+       ],
+       "legs": {
+        "under": {
+         "src": "pirate/legs/coat-back-under.webp",
+         "at": [
+          463,
+          760
+         ]
+        },
+        "over": {
+         "src": "pirate/legs/coat-back-over.webp",
+         "at": [
+          295,
+          187
+         ]
+        },
+        "a": {
+         "src": "pirate/legs/coat-back-a.webp",
+         "at": [
+          431,
+          738
+         ]
+        },
+        "b": {
+         "src": "pirate/legs/coat-back-b.webp",
+         "at": [
+          570,
+          738
+         ]
+        },
+        "pivots": {
+         "a": [
+          512,
+          766
+         ],
+         "b": [
+          619,
+          766
+         ]
+        }
+       }
+      }
+     },
+     "place": {},
+     "icon": "pirate/icons/pirate-coat.webp"
+    },
+    {
+     "id": "pirate-spyglass",
+     "label": "משקפת קפטן",
+     "slot": "handR",
+     "price": 90,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "pirate/spyglass.webp",
+       "pivot": [
+        0.5,
+        0.84
+       ],
+       "size": [
+        224,
+        700
+       ]
+      },
+      "back": {
+       "src": "pirate/spyglass.webp",
+       "pivot": [
+        0.5,
+        0.84
+       ],
+       "flipX": true,
+       "size": [
+        224,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.38,
+       "rot": -18,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.38,
+       "rot": 18,
+       "z": 15
+      }
+     },
+     "icon": "pirate/icons/pirate-spyglass.webp"
+    },
+    {
+     "id": "pirate-wheel-pin",
+     "label": "סיכת הגה הספינה",
+     "slot": "pin",
+     "price": 90,
+     "anchor": "lapel",
+     "images": {
+      "front": {
+       "src": "pirate/wheel-pin.webp",
+       "pivot": [
+        0.5,
+        0.5
+       ],
+       "size": [
+        511,
+        512
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.11,
+       "rot": 0,
+       "z": 13
+      }
+     },
+     "icon": "pirate/icons/pirate-wheel-pin.webp"
+    },
+    {
+     "id": "pirate-compass",
+     "label": "מצפן קסום",
+     "slot": "belt",
+     "price": 52,
+     "anchor": "belt",
+     "images": {
+      "front": {
+       "src": "pirate/compass.webp",
+       "pivot": [
+        0.5,
+        0.02
+       ],
+       "size": [
+        229,
+        600
+       ]
+      },
+      "back": {
+       "src": "pirate/compass.webp",
+       "pivot": [
+        0.5,
+        0.02
+       ],
+       "flipX": true,
+       "size": [
+        229,
+        600
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.27,
+       "rot": 4,
+       "z": 13
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.27,
+       "rot": -4,
+       "z": 13
+      }
+     },
+     "icon": "pirate/icons/pirate-compass.webp"
+    },
+    {
+     "id": "pirate-map",
+     "label": "מפת האוצר",
+     "slot": "handL",
+     "price": 52,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "pirate/map.webp",
+       "pivot": [
+        0.5,
+        0.96
+       ],
+       "size": [
+        640,
+        391
+       ]
+      },
+      "back": {
+       "src": "pirate/map.webp",
+       "pivot": [
+        0.5,
+        0.96
+       ],
+       "flipX": true,
+       "size": [
+        640,
+        391
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 28,
+       "dy": 0,
+       "scale": 0.34,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": -24,
+       "dy": 0,
+       "scale": 0.34,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "pirate/icons/pirate-map.webp"
+    },
+    {
+     "id": "pirate-feather",
+     "label": "נוצה לכובע",
+     "slot": "head",
+     "price": 34,
+     "anchor": "hat",
+     "images": {
+      "front": {
+       "src": "pirate/feather.webp",
+       "pivot": [
+        0.38,
+        0.97
+       ],
+       "flipX": true,
+       "size": [
+        300,
+        640
+       ]
+      },
+      "back": {
+       "src": "pirate/feather.webp",
+       "pivot": [
+        0.38,
+        0.97
+       ],
+       "size": [
+        300,
+        640
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.34,
+       "rot": 6,
+       "z": 9
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.34,
+       "rot": -6,
+       "z": 9
+      }
+     },
+     "icon": "pirate/icons/pirate-feather.webp"
+    },
+    {
+     "id": "pirate-monkey",
+     "label": "קוף שובב",
+     "slot": "pet",
+     "price": 130,
+     "anchor": "pet",
+     "anchors": {
+      "front": {
+       "head": [
+        0.46,
+        0.1
+       ]
+      },
+      "back": {
+       "head": [
+        0.43,
+        0.1
+       ]
+      }
+     },
+     "images": {
+      "front": {
+       "src": "pirate/monkey-front.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        562,
+        700
+       ]
+      },
+      "back": {
+       "src": "pirate/monkey-back.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        477,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.38,
+       "rot": 0,
+       "z": 20
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.38,
+       "rot": 0,
+       "z": 20
+      }
+     },
+     "icon": "pirate/icons/pirate-monkey.webp"
+    },
+    {
+     "id": "pirate-monkey-bandana",
+     "label": "בנדנה לקוף",
+     "slot": "petHead",
+     "price": 12,
+     "anchor": "head",
+     "parent": "pirate-monkey",
+     "images": {
+      "front": {
+       "src": "pirate/monkey-bandana.webp",
+       "pivot": [
+        0.56,
+        0.72
+       ],
+       "size": [
+        400,
+        239
+       ]
+      },
+      "back": {
+       "src": "pirate/monkey-bandana-back.webp",
+       "pivot": [
+        0.56,
+        0.72
+       ],
+       "flipX": true,
+       "size": [
+        400,
+        239
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.62,
+       "rot": 0,
+       "z": 21
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.62,
+       "rot": 0,
+       "z": 21
+      }
+     },
+     "icon": "pirate/icons/pirate-monkey-bandana.webp"
+    }
+   ]
+  },
+  {
+   "id": "guardian",
+   "label": "שומר היער",
+   "facing": {
+    "front": "right",
+    "back": "left"
+   },
+   "thumb": "guardian/thumb.webp",
+   "base": {
+    "directions": {
+     "front": {
+      "image": "guardian/base-front.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        312,
+        768
+       ],
+       "handL": [
+        742,
+        652
+       ],
+       "back": [
+        480,
+        560
+       ],
+       "top": [
+        517,
+        300
+       ],
+       "pet": [
+        850,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "guardian/hand-front-R.webp",
+        "z": 16
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "guardian/legs/base-front-under.webp",
+        "at": [
+         276,
+         804
+        ]
+       },
+       "over": {
+        "src": "guardian/legs/base-front-over.webp",
+        "at": [
+         212,
+         188
+        ]
+       },
+       "a": {
+        "src": "guardian/legs/base-front-a.webp",
+        "at": [
+         317,
+         782
+        ]
+       },
+       "b": {
+        "src": "guardian/legs/base-front-b.webp",
+        "at": [
+         507,
+         782
+        ]
+       },
+       "pivots": {
+        "a": [
+         419,
+         810
+        ],
+        "b": [
+         577,
+         810
+        ]
+       }
+      }
+     },
+     "back": {
+      "image": "guardian/base-back.webp",
+      "z": 10,
+      "anchors": {
+       "handR": [
+        728,
+        765
+       ],
+       "handL": [
+        280,
+        650
+       ],
+       "back": [
+        588,
+        560
+       ],
+       "top": [
+        552,
+        300
+       ],
+       "pet": [
+        170,
+        985
+       ]
+      },
+      "hands": {
+       "handR": {
+        "image": "guardian/hand-back-R.webp",
+        "z": 16
+       }
+      },
+      "legs": {
+       "under": {
+        "src": "guardian/legs/base-back-under.webp",
+        "at": [
+         411,
+         804
+        ]
+       },
+       "over": {
+        "src": "guardian/legs/base-back-over.webp",
+        "at": [
+         210,
+         187
+        ]
+       },
+       "a": {
+        "src": "guardian/legs/base-back-a.webp",
+        "at": [
+         368,
+         782
+        ]
+       },
+       "b": {
+        "src": "guardian/legs/base-back-b.webp",
+        "at": [
+         570,
+         782
+        ]
+       },
+       "pivots": {
+        "a": [
+         464,
+         810
+        ],
+        "b": [
+         617,
+         810
+        ]
+       }
+      }
+     }
+    }
+   },
+   "items": [
+    {
+     "id": "guardian-staff",
+     "label": "מטה היער",
+     "slot": "handR",
+     "price": 180,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "guardian/staff.webp",
+       "pivot": [
+        0.76,
+        0.655
+       ],
+       "size": [
+        263,
+        923
+       ]
+      },
+      "back": {
+       "src": "guardian/staff.webp",
+       "pivot": [
+        0.76,
+        0.655
+       ],
+       "flipX": true,
+       "size": [
+        263,
+        923
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.64,
+       "rot": -7,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.64,
+       "rot": 7,
+       "z": 15
+      }
+     },
+     "icon": "guardian/icons/guardian-staff.webp"
+    },
+    {
+     "id": "guardian-wings",
+     "label": "כנפי עלים",
+     "slot": "back",
+     "price": 180,
+     "anchor": "back",
+     "images": {
+      "front": {
+       "src": "guardian/wings.webp",
+       "pivot": [
+        0.5,
+        0.84
+       ],
+       "size": [
+        962,
+        520
+       ]
+      },
+      "back": {
+       "src": "guardian/wings.webp",
+       "pivot": [
+        0.5,
+        0.84
+       ],
+       "size": [
+        962,
+        520
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.88,
+       "rot": 0,
+       "z": 5
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.88,
+       "rot": 0,
+       "z": 12
+      }
+     },
+     "icon": "guardian/icons/guardian-wings.webp"
+    },
+    {
+     "id": "guardian-cloud",
+     "label": "ענן גשם קטן",
+     "slot": "air",
+     "price": 180,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "guardian/cloud.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        566,
+        620
+       ]
+      },
+      "back": {
+       "src": "guardian/cloud.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        566,
+        620
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 115,
+       "dy": -235,
+       "scale": 0.33,
+       "rot": 0,
+       "z": 18
+      },
+      "back": {
+       "dx": -110,
+       "dy": -235,
+       "scale": 0.33,
+       "rot": 0,
+       "z": 18
+      }
+     },
+     "icon": "guardian/icons/guardian-cloud.webp"
+    },
+    {
+     "id": "guardian-mushroom",
+     "label": "תיק בית-פטרייה",
+     "slot": "back",
+     "price": 90,
+     "anchor": "back",
+     "images": {
+      "front": {
+       "src": "guardian/mushroom.webp",
+       "pivot": [
+        0.5,
+        0.5
+       ],
+       "size": [
+        640,
+        614
+       ]
+      },
+      "back": {
+       "src": "guardian/mushroom.webp",
+       "pivot": [
+        0.5,
+        0.5
+       ],
+       "size": [
+        640,
+        614
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": -60,
+       "scale": 0.8,
+       "rot": 0,
+       "z": 5
+      },
+      "back": {
+       "dx": 0,
+       "dy": -5,
+       "scale": 0.52,
+       "rot": 0,
+       "z": 12
+      }
+     },
+     "icon": "guardian/icons/guardian-mushroom.webp"
+    },
+    {
+     "id": "guardian-seedling",
+     "label": "שתיל קסום",
+     "slot": "handL",
+     "price": 90,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "guardian/seedling.webp",
+       "pivot": [
+        0.5,
+        0.97
+       ],
+       "size": [
+        372,
+        600
+       ]
+      },
+      "back": {
+       "src": "guardian/seedling.webp",
+       "pivot": [
+        0.5,
+        0.97
+       ],
+       "flipX": true,
+       "size": [
+        372,
+        600
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.38,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.38,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "guardian/icons/guardian-seedling.webp"
+    },
+    {
+     "id": "guardian-jar",
+     "label": "צנצנת גחליליות",
+     "slot": "handL",
+     "price": 52,
+     "anchor": "handL",
+     "images": {
+      "front": {
+       "src": "guardian/jar.webp",
+       "pivot": [
+        0.5,
+        0.97
+       ],
+       "size": [
+        488,
+        560
+       ]
+      },
+      "back": {
+       "src": "guardian/jar.webp",
+       "pivot": [
+        0.5,
+        0.97
+       ],
+       "flipX": true,
+       "size": [
+        488,
+        560
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.33,
+       "rot": 0,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.33,
+       "rot": 0,
+       "z": 15
+      }
+     },
+     "icon": "guardian/icons/guardian-jar.webp"
+    },
+    {
+     "id": "guardian-flute",
+     "label": "חליל עץ",
+     "slot": "handR",
+     "price": 52,
+     "anchor": "handR",
+     "images": {
+      "front": {
+       "src": "guardian/flute.webp",
+       "pivot": [
+        0.55,
+        0.8
+       ],
+       "size": [
+        133,
+        700
+       ]
+      },
+      "back": {
+       "src": "guardian/flute.webp",
+       "pivot": [
+        0.55,
+        0.8
+       ],
+       "flipX": true,
+       "size": [
+        133,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.46,
+       "rot": -24,
+       "z": 15
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.46,
+       "rot": 24,
+       "z": 15
+      }
+     },
+     "icon": "guardian/icons/guardian-flute.webp"
+    },
+    {
+     "id": "guardian-nest",
+     "label": "קן עם ציפור",
+     "slot": "head",
+     "price": 34,
+     "anchor": "top",
+     "images": {
+      "front": {
+       "src": "guardian/nest.webp",
+       "pivot": [
+        0.5,
+        0.93
+       ],
+       "size": [
+        512,
+        379
+       ]
+      },
+      "back": {
+       "src": "guardian/nest.webp",
+       "pivot": [
+        0.5,
+        0.93
+       ],
+       "flipX": true,
+       "size": [
+        512,
+        379
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.33,
+       "rot": 0,
+       "z": 12
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.33,
+       "rot": 0,
+       "z": 12
+      }
+     },
+     "icon": "guardian/icons/guardian-nest.webp"
+    },
+    {
+     "id": "guardian-fox",
+     "label": "גור שועל",
+     "slot": "pet",
+     "price": 130,
+     "anchor": "pet",
+     "anchors": {
+      "front": {
+       "head": [
+        0.6,
+        0.13
+       ]
+      },
+      "back": {
+       "head": [
+        0.4,
+        0.13
+       ]
+      }
+     },
+     "images": {
+      "front": {
+       "src": "guardian/fox-front.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "size": [
+        467,
+        700
+       ]
+      },
+      "back": {
+       "src": "guardian/fox-back.webp",
+       "pivot": [
+        0.5,
+        1
+       ],
+       "flipX": true,
+       "size": [
+        478,
+        700
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.36,
+       "rot": 0,
+       "z": 20
+      },
+      "back": {
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.36,
+       "rot": 0,
+       "z": 20
+      }
+     },
+     "icon": "guardian/icons/guardian-fox.webp"
+    },
+    {
+     "id": "guardian-acorn-hat",
+     "label": "כובע בלוט לשועל",
+     "slot": "petHead",
+     "price": 12,
+     "anchor": "head",
+     "parent": "guardian-fox",
+     "images": {
+      "front": {
+       "src": "guardian/acorn-hat.webp",
+       "pivot": [
+        0.42,
+        0.9
+       ],
+       "size": [
+        400,
+        227
+       ]
+      },
+      "back": {
+       "src": "guardian/acorn-hat.webp",
+       "pivot": [
+        0.42,
+        0.9
+       ],
+       "flipX": true,
+       "size": [
+        400,
+        227
+       ]
+      }
+     },
+     "place": {
+      "front": {
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.5,
+       "rot": -3,
+       "z": 21
+      },
+      "back": {
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.5,
+       "rot": 3,
+       "z": 21
+      }
+     },
+     "icon": "guardian/icons/guardian-acorn-hat.webp"
+    }
+   ]
   }
  ]
 }

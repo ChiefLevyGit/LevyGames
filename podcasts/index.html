@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>אוזניים גדולות - פודקאסטים לילדים</title>
 <meta name="description" content="אוזניים גדולות: פודקאסטים לילדים סקרנים, בעברית. היסטוריה, מדע, טבע וסיפורים. מקשיבים ישר מהאתר.">
-<meta name="theme-color" content="#FFB400">
+<meta name="theme-color" content="#17223F">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Levy Games">
@@ -22,36 +22,33 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="podcasts.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shell.css?v=1">
+<link rel="stylesheet" href="podcasts.css?v=5">
 </head>
 <body>
 
 <header class="top">
-  <a href="index.html" class="logo" id="logoLink">
-    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="26" r="16" fill="#FFB400" stroke="#1F2A4D" stroke-width="3"/>
-      <path d="M8 28 C8 12 18 7 24 7 C30 7 40 12 40 28" fill="none" stroke="#1F2A4D" stroke-width="4" stroke-linecap="round"/>
-      <rect x="4" y="22" width="8" height="15" rx="4" fill="#1F2A4D"/>
-      <rect x="36" y="22" width="8" height="15" rx="4" fill="#1F2A4D"/>
-      <circle cx="19" cy="25" r="2.4" fill="#1F2A4D"/><circle cx="29" cy="25" r="2.4" fill="#1F2A4D"/>
-      <path d="M19 31 Q24 36 29 31" fill="none" stroke="#1F2A4D" stroke-width="2.4" stroke-linecap="round"/>
-    </svg>
-    <span>אוזניים גדולות</span>
-  </a>
-  <div class="top-tools">
-    <button type="button" class="round-btn" id="backBtn" hidden aria-label="לכל הפודקאסטים">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      <span class="back-label">כל הפודקאסטים</span>
-    </button>
-    <button type="button" class="round-btn icon-only" id="muteToggle" aria-pressed="false" aria-label="השתקת צלילים">🔊</button>
-    <a href="../index.html" class="round-btn icon-only" aria-label="חזרה ל-Levy Games" title="Levy Games">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F2A4D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
-    </a>
+  <a class="brand tap" href="../index.html" dir="ltr">Levy Games</a>
+  <nav class="nav" aria-label="ניווט ראשי">
+    <a class="tap" href="../index.html">בית</a>
+    <a class="tap" href="../games.html">משחקים</a>
+    <a class="tap" href="../podcasts/index.html" aria-current="page">אוזניים גדולות</a>
+    <a class="tap" href="../avatar-store.html">חנות</a>
+    <a class="tap" href="../stats.html">אוצרות</a>
+  </nav>
+  <div class="tools">
+    <span class="coins"><span class="sr-only">מטבעות:</span><span data-coins></span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#D99A2B"></circle><circle cx="12" cy="11" r="9.5" fill="#F4C152"></circle><path d="M12 5.5l1.7 3.5 3.8.5-2.8 2.7.7 3.8-3.4-1.8L8.600 16l.7-3.800L6.500 9.500l3.800-.5z" fill="#D99A2B"></path></svg></span>
+    <button type="button" class="round mute tap" id="muteToggle" aria-pressed="false" aria-label="השתקת צלילים"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <a class="face me-chip tap" id="meChip" href="../players.html" aria-label="החלפת שחקן"></a>
   </div>
 </header>
 
 <main>
+  <button type="button" class="round-btn" id="backBtn" hidden aria-label="לכל הפודקאסטים">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span class="back-label">כל הפודקאסטים</span>
+    </button>
 
   <!-- ===== מסך ראשי ===== -->
   <div id="listView">
@@ -172,9 +169,16 @@
 </main>
 
 <footer class="foot">
-  <span class="foot-brand">אוזניים גדולות</span>
   <span>הפודקאסטים שייכים ליוצריהם ומנוגנים ישירות מהפיד שלהם · נאסף דרך podcastim.org.il</span>
+  <a class="tap" href="../dashboard.html"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.500 10L5 3h5l2 4 2-4h5l-3.500 7"/></svg>הישגים</a>
 </footer>
+<nav class="tabs" aria-label="ניווט תחתון">
+  <a href="../index.html"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8.500a1 1 0 0 1-1 1h-4.500v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>בית</a>
+  <a href="../games.html"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.500 7h9a5 5 0 0 1 4.900 6l-.8 3.600a2.400 2.400 0 0 1-4.200 1L14.500 15h-5l-1.900 2.600a2.400 2.400 0 0 1-4.200-1L2.600 13a5 5 0 0 1 4.900-6zM7 11h3M8.500 9.500v3M16 11h.01"/></svg>משחקים</a>
+  <a href="../podcasts/index.html" aria-current="page"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2.500a8 8 0 0 1 16 0V15M4 14.500h2.500v5H5a1 1 0 0 1-1-1zM20 14.500h-2.500v5H19a1 1 0 0 0 1-1z"/></svg>להקשיב</a>
+  <a href="../avatar-store.html"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.500h14l1 11.500H4zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></svg>חנות</a>
+  <a href="../stats.html"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V9a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2zM4 11h16v8H4zM10.500 11v3h3v-3"/></svg>אוצרות</a>
+</nav>
 
 <!-- ===== פס נגן תחתון ===== -->
 <div class="mini" id="mini" hidden>
@@ -195,7 +199,7 @@
 </div>
 <audio id="audio" preload="none"></audio>
 
-<script type="module" src="podcasts.js?v=5"></script>
-<script type="module" src="../js/hub-sounds.js?v=3"></script>
+<script type="module" src="podcasts.js?v=6"></script>
+<script type="module" src="page-podcasts.js?v=1"></script>
 </body>
 </html>

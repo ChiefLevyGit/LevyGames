@@ -45,17 +45,33 @@ function update(mutate) {
 
 export const readWallet = async () => normalize(await read(WALLET_NS, null));
 
+// כמה מגיע על התקדמות שעוד לא שולמה: [{ gameId, record, paid, from, coins }]. לא משנה כלום.
+function dueCoins(wallet, progress) {
+  const due = [];
+  for (const [gameId, record] of Object.entries(progress)) {
+    const paid = wallet.paid[gameId] || {};
+    const from = Math.max(num(paid.done), payFrom(gameId, record)); // שלבים ישנים לא משלמים
+    if (record.kind !== 'levels' || num(record.done) <= from) continue;
+    const coins = coinsForLevels(gameId, record.done) - coinsForLevels(gameId, from);
+    if (coins) due.push({ gameId, record, paid, from, coins });
+  }
+  return due;
+}
+
+// לתצוגה בפורטל: כולל מטבעות שהרוויחו במשחק ועוד לא נאספו בחנות. רק קורא, החנות היא שאוספת.
+// balance = מה יש לבזבז. earned = כל מה שהרוויחו אי פעם (לדרגת הגיבור).
+export async function peek() {
+  const [wallet, progress] = await Promise.all([readWallet(), readAllProgress()]);
+  const waiting = dueCoins(wallet, progress).reduce((sum, d) => sum + d.coins, 0);
+  return { wallet, balance: balanceOf(wallet) + waiting, earned: num(wallet.earned) + waiting };
+}
+
 // משלם על התקדמות חדשה במשחקים שמזכים במטבעות. נקרא בכניסה לחנות. מחזיר { wallet, gained, fresh }
 export async function collect() {
   const progress = await readAllProgress();
   return update((wallet) => {
     let gained = 0;
-    for (const [gameId, record] of Object.entries(progress)) {
-      const paid = wallet.paid[gameId] || {};
-      const from = Math.max(num(paid.done), payFrom(gameId, record)); // שלבים ישנים לא משלמים
-      if (record.kind !== 'levels' || num(record.done) <= from) continue;
-      const coins = coinsForLevels(gameId, record.done) - coinsForLevels(gameId, from);
-      if (!coins) continue;
+    for (const { gameId, record, paid, from, coins } of dueCoins(wallet, progress)) {
       wallet.log.push({ at: Date.now(), gameId, coins, reason: 'levels', count: num(record.done) - from });
       wallet.paid[gameId] = { ...paid, done: num(record.done) }; // רק עולה: איפוס משחק לא משלם שוב
       gained += coins;

@@ -21,15 +21,15 @@
 
 ## פרופילים והתקדמות
 
-לאתר יש פרופיל אחד לכל מי שמשחקת במכשיר. בכניסה הראשונה הוא שואל שם ואמוג'י,
+לאתר יש פרופיל אחד לכל מי שמשחקת במכשיר. בכניסה הראשונה בוחרים שם ודמות,
 וכל שמירה מתויגת אליו (`levygames.<profileId>.<namespace>`). ההתקדמות מוצגת
-על כרטיסי המשחקים בדף הבית.
+על כרטיסי המשחקים ב-`games.html`.
 
 ```
 js/local-store.js   הדרייבר היחיד שנוגע ב-localStorage
 js/profiles.js      רג'יסטרי הפרופילים
 js/storage.js       ה-API שכל המשחקים עובדים מולו (אסינכרוני)
-js/profile-gate.js  מסך "איך קוראים לך?" + המיגרציה מהשמירות הישנות
+js/page-players.js  מסך "איך קוראים לך?" + המיגרציה מהשמירות הישנות
 js/levygames-bridge.js  אותה שכבה, ל-<script> קלאסי ול-bundle של Vite
 ```
 
@@ -46,6 +46,7 @@ js/levygames-bridge.js  אותה שכבה, ל-<script> קלאסי ול-bundle ש
 ```js
 {
   id: 'my-game',                  // חייב להיות זהה ל-gameId בדיווח ההתקדמות
+  card: { name: 'שם קצר', topic: 'חשבון', level: 1, colors: ['#F4C86A', '#B98A2F', '#FBE1A6'], hero: 'witch' },
   emoji: '🎯',
   name: 'שם המשחק',
   description: 'משפט אחד שמסביר מה עושים.',
@@ -82,11 +83,11 @@ js/levygames-bridge.js  אותה שכבה, ל-<script> קלאסי ול-bundle ש
 index.html                 ההב
 404.html                   דף שגיאה (מוגש אוטומטית; הנתיבים בו מוחלטים בכוונה)
 manifest.webmanifest       הוספה למסך הבית
-style.css                  עיצוב ההב
+shell.css, portal.css      העיצוב: מעטפת משותפת, ודפי הפורטל
 CLAUDE.md                  הנחיות הפיתוח המחייבות
 assets/                    צלילי UI, אייקונים, תמונת שיתוף (og.png)
 js/games-data.js           רשימת המשחקים - המקום היחיד שצריך לערוך
-js/hub.js                  בונה את כרטיסי המשחקים (כולל ההתקדמות)
+js/portal.js               המעטפת המשותפת; js/page-*.js - מודול לכל דף
 js/storage.js              שכבת האחסון - כל שמירה באתר עוברת דרכה
 js/sfx.js                  שכבת נכסי הצליל (נתיבים מול import.meta.url)
 games/<id>/                משחק עצמאי, כולל הנכסים הייחודיים שלו
