@@ -95,14 +95,14 @@ export class Engine {
   }
 
   /** נקרא כשכספת נפתחת. מחזיר מה השתנה, כדי שמסך הסיום ידע מה לחגוג. */
-  async recordResult(id: number, stars: number): Promise<{ improved: boolean; firstTime: boolean; secretJustUnlocked: boolean }> {
+  async recordResult(id: number, stars: number): Promise<{ improved: boolean; firstTime: boolean; secretJustUnlocked: boolean; coins: number }> {
     const prev = this.stars(id);
     const wasSecretOpen = this.totalStars() >= SECRET_UNLOCK_STARS;
     const improved = stars > prev;
     if (improved) this.save.stars[id] = stars;
     const secretJustUnlocked = !wasSecretOpen && this.totalStars() >= SECRET_UNLOCK_STARS;
-    await store.save(this.save);
-    return { improved, firstTime: prev === 0, secretJustUnlocked };
+    const coins = await store.save(this.save);
+    return { improved, firstTime: prev === 0, secretJustUnlocked, coins };
   }
 
   async markTutorialSeen(): Promise<void> {

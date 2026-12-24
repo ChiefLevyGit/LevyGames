@@ -6,9 +6,10 @@ import {
 } from './chessEngine.js?v=3';
 import { pieceSVG, PIECE_NAMES_HE } from './pieceArt.js?v=3';
 import { unlockAudio, playSelect, playMove, playCapture, playIllegal, playCheck, playWin } from './sounds.js?v=3';
-import { saveGame, loadGame, clearGame, saveLook, loadLook } from './storage.js?v=6';
+import { saveGame, loadGame, clearGame, saveLook, loadLook, recordWin } from './storage.js?v=7';
 import { chooseAIMove } from './chessAI.js?v=3';
 import { getActiveProfile } from '../../../js/profiles.js?v=2';
+import { coinsPerWin } from '../../../js/coin-rules.js?v=5';
 
 const startScreenEl = document.getElementById('startScreen');
 const gameScreenEl = document.getElementById('gameScreen');
@@ -29,6 +30,7 @@ const endModalEl = document.getElementById('endModal');
 const endEmojiEl = document.getElementById('endEmoji');
 const endTitleEl = document.getElementById('endTitle');
 const endSubtitleEl = document.getElementById('endSubtitle');
+const endCoinsEl = document.getElementById('endCoins');
 const playAgainBtn = document.getElementById('playAgainBtn');
 const menuFromEndBtn = document.getElementById('menuFromEndBtn');
 const stageEl = document.getElementById('stage3d');
@@ -51,6 +53,7 @@ let gameOver = false;
 let capturedByWhite = [];
 let capturedByBlack = [];
 let undoStack = [];
+let winPaid = false; // המשחק הזה כבר זיכה. נשמר איתו, כדי שביטול המט ומט חוזר לא יזכו שוב
 let focusedSquare = { r: 7, c: 4 };
 
 const squareEls = Array.from({ length: 8 }, () => Array(8).fill(null));
@@ -428,6 +431,7 @@ function persist() {
     capturedByWhite,
     capturedByBlack,
     undoStack: undoStack.slice(-MAX_UNDO),
+    winPaid,
   });
 }
 
@@ -496,6 +500,7 @@ async function resumeGame() {
   capturedByWhite = saved.capturedByWhite || [];
   capturedByBlack = saved.capturedByBlack || [];
   undoStack = Array.isArray(saved.undoStack) ? saved.undoStack : [];
+  winPaid = saved.winPaid === true;
   gameOver = false;
   selected = null;
   legalTargets = [];
@@ -606,6 +611,16 @@ function endSoon(show) {
   setTimeout(() => { if (gameState === final && mode) show(); }, beat(260, 1100));
 }
 
+// ניצחון שמזכה במטבעות: מט על המחשב, או מט במשחק של שניים (לא משנה מי ניצח, זה אותו שחקן בפורטל).
+// תיקו, הפסד למחשב ומשחק בלי חוקים לא מזכים. מחזיר כמה מטבעות להציג.
+function rewardWin(winner) {
+  if (winPaid || (mode === 'ai' && winner === AI_COLOR)) return 0;
+  const type = mode === 'ai' ? 'ai' : 'duo';
+  winPaid = true;
+  recordWin(type);
+  return coinsPerWin('chess', type);
+}
+
 function performRulesMove(from, to, promotionType) {
   const moverColor = gameState.turn;
   pushUndoSnapshot();
@@ -642,7 +657,8 @@ function performRulesMove(from, to, promotionType) {
   playLanding(capturedPiece);
 
   if (status === 'checkmate') {
-    endSoon(() => { playWin(); showEndModal('checkmate'); });
+    const coins = rewardWin(moverColor);
+    endSoon(() => { playWin(); showEndModal('checkmate', moverColor, coins); });
   } else if (DRAW_REASONS[status]) {
     endSoon(() => showEndModal(status));
   } else if (status === 'check') {
@@ -738,7 +754,7 @@ function spawnConfetti(container) {
   }
 }
 
-function showEndModal(reason, winnerColorOverride) {
+function showEndModal(reason, winnerColorOverride, coins = 0) {
   gameOver = true;
   let title = '';
   let subtitle = '';
@@ -770,9 +786,11 @@ function showEndModal(reason, winnerColorOverride) {
   endEmojiEl.textContent = emoji;
   endTitleEl.textContent = title;
   endSubtitleEl.textContent = subtitle;
+  endCoinsEl.hidden = !coins;
+  endCoinsEl.querySelector('b').textContent = `+${coins}`;
   endModalEl.querySelectorAll('.confetti-piece').forEach((e) => e.remove());
   endModalEl.classList.remove('hidden');
-  announce(title);
+  announce(coins ? `${title} הרווחתם ${coins} מטבעות` : title);
   if (celebrate) spawnConfetti(endModalEl.querySelector('.modal-card'));
   playAgainBtn.focus();
 }
@@ -788,6 +806,7 @@ function startGame(chosenMode) {
   capturedByWhite = [];
   capturedByBlack = [];
   undoStack = [];
+  winPaid = false;
   focusedSquare = { r: 7, c: 4 };
 
   clearAllSquareClasses();

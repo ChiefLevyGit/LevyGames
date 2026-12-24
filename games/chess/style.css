@@ -520,6 +520,9 @@ html:has(.menu:not(.hidden)), html:has(.menu:not(.hidden)) body { background: #1
 .end-emoji { font-size: 3.4rem; }
 .end-card h2 { margin: 6px 0; color: var(--ink); }
 .end-card p { color: #6a5a86; }
+.end-card .end-coins:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 4px 0 8px; color: var(--ink); font-size: 1.5rem; font-weight: 800; }
+.end-coins i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #d99a1c; background: #ffe07a; }
+.end-coins b { direction: ltr; unicode-bidi: isolate; }
 .primary-btn, .ghost-btn {
   font-family: inherit;
   font-size: 1rem;

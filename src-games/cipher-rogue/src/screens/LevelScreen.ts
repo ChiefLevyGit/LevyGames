@@ -425,6 +425,7 @@ export class LevelScreen implements Screen {
       firstTime: res.firstTime,
       nextLabel,
       secretJustUnlocked: res.secretJustUnlocked,
+      coins: res.coins,
     });
     if (this.destroyed) return;
     const hadFinale = await this.engine.maybeFinale(this.level.id);

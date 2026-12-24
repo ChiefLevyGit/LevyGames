@@ -18,6 +18,7 @@ export type LevyStorage = {
   readGlobal: (key: string, fallback?: unknown) => Promise<unknown>;
   writeGlobal: (key: string, data: unknown) => Promise<unknown>;
   reportProgress: (gameId: string, record: Record<string, unknown>) => Promise<unknown>;
+  readProgress: (gameId: string) => Promise<unknown>;
 };
 
 type BridgeWindow = {
@@ -50,20 +51,45 @@ export interface SaveStoreOptions<T> {
   fallbackKey: string;
   /** ממיר מידע גולמי (או null) למצב תקין. כאן יושבת הוולידציה של המשחק. */
   sanitize: (raw: unknown) => T;
+  /** המשחק מזכה במטבעות (יש לו שורה ב-LEVEL_RULES ב-js/coin-rules.js). להדליק רק יחד עם השורה. */
+  paysCoins?: boolean;
 }
 
 export interface SaveStore<T> {
   load(): Promise<T>;
-  /** `progress` (אופציונלי) מדווח לכרטיס בפורטל. הוא נגזרת של השמירה ולכן באותה קריאה. */
-  save(data: T, progress?: ProgressRecord): Promise<void>;
+  /**
+   * `progress` (אופציונלי) מדווח לכרטיס בפורטל. הוא נגזרת של השמירה ולכן באותה קריאה.
+   * מחזיר כמה מטבעות השמירה הזו הוסיפה, רק להצגה: מי שמשלם הוא הארנק של הפורטל.
+   */
+  save(data: T, progress?: ProgressRecord): Promise<number>;
+}
+
+const num = (x: unknown): number => Number(x) || 0;
+
+type CoinRules = { coinsForLevels: (gameId: string, done: number) => number };
+
+/**
+ * טבלת המטבעות של הפורטל, נטענת בזמן ריצה כדי שלא יהיה כאן עותק שלה. null = לא נטענה:
+ * רק התצוגה נפגעת, הארנק ישלם כרגיל.
+ */
+async function loadCoinRules(): Promise<CoinRules | null> {
+  try {
+    const url = new URL('../../js/coin-rules.js?v=5', document.baseURI).href;
+    return (await import(/* @vite-ignore */ url)) as CoinRules;
+  } catch {
+    return null;
+  }
 }
 
 /** התקדמות המשחק: טעינה, שמירה ודיווח. */
 export function createSaveStore<T>(opts: SaveStoreOptions<T>): SaveStore<T> {
-  const { gameId, namespace, fallbackKey, sanitize } = opts;
+  const { gameId, namespace, fallbackKey, sanitize, paysCoins } = opts;
+  let rules: Promise<CoinRules | null> | null = null;
   return {
     async load() {
       const s = await getPortalStorage();
+      // כבר בפתיחה, כדי שמסך הניצחון לא יחכה לרשת
+      if (s && paysCoins) rules = loadCoinRules();
       if (s) return sanitize(await s.read(namespace, null));
       try {
         return sanitize(JSON.parse(localStorage.getItem(fallbackKey) ?? 'null'));
@@ -76,14 +102,26 @@ export function createSaveStore<T>(opts: SaveStoreOptions<T>): SaveStore<T> {
       const s = await getPortalStorage();
       if (s) {
         await s.write(namespace, data);
-        if (progress) await s.reportProgress(gameId, progress);
-        return;
+        if (!progress) return 0;
+        if (!paysCoins) {
+          await s.reportProgress(gameId, progress);
+          return 0;
+        }
+        // payFrom = כמה שלבים כבר היו גמורים כשהמשחק התחיל לזכות. נקבע פעם אחת ועובר הלאה.
+        const prev = (await s.readProgress(gameId)) as { done?: unknown; payFrom?: unknown } | null;
+        const payFrom = num(prev?.payFrom ?? prev?.done);
+        await s.reportProgress(gameId, { ...progress, payFrom });
+        const from = Math.max(num(prev?.done), payFrom);
+        const done = num(progress.done);
+        const table = done > from ? await rules : null;
+        return table ? table.coinsForLevels(gameId, done) - table.coinsForLevels(gameId, from) : 0;
       }
       try {
         localStorage.setItem(fallbackKey, JSON.stringify(data));
       } catch {
         /* מצב פרטי / אחסון מלא - המשחק ממשיך, פשוט בלי שמירה */
       }
+      return 0;
     },
   };
 }

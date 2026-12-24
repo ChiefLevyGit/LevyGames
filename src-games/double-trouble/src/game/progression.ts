@@ -30,6 +30,7 @@ const store = createSaveStore<SaveData>({
   namespace: 'doubleTrouble.v1',
   fallbackKey: 'doubletrouble:v1',
   sanitize,
+  paysCoins: true,
 });
 
 export class Progress {
@@ -55,12 +56,12 @@ export class Progress {
     return { done, total: STAGES.length, stars };
   }
 
-  /** שומר רק שיפור. מחזיר true אם זה שיא חדש. */
-  async record(stageId: string, stars: number): Promise<boolean> {
-    if (stars <= this.starsFor(stageId)) return false;
+  /** שומר רק שיפור. best = שיא חדש, coins = כמה מטבעות השלב הוסיף (רק בפעם הראשונה שמסיימים אותו). */
+  async record(stageId: string, stars: number): Promise<{ best: boolean; coins: number }> {
+    if (stars <= this.starsFor(stageId)) return { best: false, coins: 0 };
     this.data.stars[stageId] = stars;
     const done = STAGES.filter((s) => this.starsFor(s.id) > 0).length;
-    await store.save(this.data, { kind: 'levels', done, total: STAGES.length });
-    return true;
+    const coins = await store.save(this.data, { kind: 'levels', done, total: STAGES.length });
+    return { best: true, coins };
   }
 }

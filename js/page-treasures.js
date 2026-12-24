@@ -1,6 +1,6 @@
 // האוצרות שלי: הדמות והדרגה, רצף ימים, מדף האוצרות והמסע בין המשחקים.
 // אוצר = הישג מ-js/achievements.js עם תמונה. אין לו מצב שמור, חוץ מ"אילו כבר חגגנו".
-import { $, currentPlayer, paintPlayer, drawStand, gameFace, plate, url, esc, el, pct, calm } from './portal.js?v=3';
+import { $, currentPlayer, paintPlayer, drawStand, gameFace, plate, url, esc, el, pct, calm } from './portal.js?v=4';
 import { PORTAL_GAMES } from './games-data.js?v=22';
 import { read, write } from './storage.js?v=2';
 import { loadStats, fmtDays } from './player-stats.js?v=2';

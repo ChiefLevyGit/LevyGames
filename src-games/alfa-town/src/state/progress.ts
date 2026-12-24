@@ -45,7 +45,7 @@ function sane(raw: unknown): SavedProgress {
 
 export interface ProgressStore {
   load(): Promise<SavedProgress>;
-  save(p: SavedProgress, total: number): Promise<void>;
+  save(p: SavedProgress, total: number): Promise<number>;
   loadMuted(): Promise<boolean>;
   saveMuted(v: boolean): Promise<void>;
 }

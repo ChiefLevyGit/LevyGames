@@ -42,7 +42,7 @@ const progressStore = createSaveStore<number[]>({
 
 const loadProgress = (): Promise<number[]> => progressStore.load()
 
-const saveProgress = (completed: number[], total: number): Promise<void> =>
+const saveProgress = (completed: number[], total: number): Promise<number> =>
   // דיווח ההתקדמות הוא נגזרת של השמירה - לכן הוא באותה קריאה
   progressStore.save(completed, { kind: 'levels', done: completed.length, total })
 

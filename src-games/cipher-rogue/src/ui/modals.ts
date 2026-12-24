@@ -172,6 +172,7 @@ export interface CompleteInfo {
   firstTime: boolean;
   nextLabel: string | null;
   secretJustUnlocked: boolean;
+  coins: number;
 }
 
 export function showComplete(info: CompleteInfo): Promise<'next' | 'replay' | 'map'> {
@@ -194,6 +195,7 @@ export function showComplete(info: CompleteInfo): Promise<'next' | 'replay' | 'm
       h('h2', { class: 'complete-title' }, 'הכספת נפתחה!'),
       starsEl,
       info.improved && !info.firstTime ? h('p', { class: 'badge-new' }, 'שיא חדש!') : null,
+      info.coins ? h('p', { class: 'complete-coins' }, h('i', { 'aria-hidden': 'true' }), h('b', {}, `+${info.coins}`), ' מטבעות') : null,
       h('p', { class: 'complete-reason' }, reason),
       h(
         'div',

@@ -1,8 +1,8 @@
 // הארנק של חנות הדמויות (wallet.v1). מטבעות הם נגזרת של חוזה ההתקדמות: paid זוכר עד איפה
-// שולם, ומשלמים רק על מה שנוסף, ורק על משחק שיש לו כלל ב-coin-rules.js.
+// שולם ({ done } לשלבים, { wins } לניצחונות), ומשלמים רק על מה שנוסף, ורק על משחק שיש לו כלל ב-coin-rules.js.
 
 import { read, write, readAllProgress } from './storage.js?v=2';
-import { coinsForLevels, payFrom, WELCOME_GIFT } from './coin-rules.js?v=4';
+import { coinsForLevels, coinsPerWin, payFrom, WELCOME_GIFT } from './coin-rules.js?v=5';
 
 export const WALLET_NS = 'wallet.v1';
 const MAX_LOG = 60;
@@ -45,18 +45,33 @@ function update(mutate) {
 
 export const readWallet = async () => normalize(await read(WALLET_NS, null));
 
-// כמה מגיע על התקדמות שעוד לא שולמה: [{ gameId, record, paid, from, coins }]. לא משנה כלום.
-function dueCoins(wallet, progress) {
-  const due = [];
-  for (const [gameId, record] of Object.entries(progress)) {
-    const paid = wallet.paid[gameId] || {};
-    const from = Math.max(num(paid.done), payFrom(gameId, record)); // שלבים ישנים לא משלמים
-    if (record.kind !== 'levels' || num(record.done) <= from) continue;
-    const coins = coinsForLevels(gameId, record.done) - coinsForLevels(gameId, from);
-    if (coins) due.push({ gameId, record, paid, from, coins });
-  }
-  return due;
+function dueLevels(gameId, record, paid) {
+  const from = Math.max(num(paid.done), payFrom(gameId, record)); // שלבים ישנים לא משלמים
+  if (record.kind !== 'levels' || num(record.done) <= from) return null;
+  const coins = coinsForLevels(gameId, record.done) - coinsForLevels(gameId, from);
+  return { gameId, coins, reason: 'levels', count: num(record.done) - from, paid: { ...paid, done: num(record.done) } };
 }
+
+function dueWins(gameId, record, paid) {
+  const wins = { ...paid.wins };
+  let coins = 0;
+  let count = 0;
+  for (const [type, total] of Object.entries(record.wins || {})) {
+    const added = num(total) - num(wins[type]);
+    const each = coinsPerWin(gameId, type);
+    if (added <= 0 || !each) continue;
+    coins += added * each;
+    count += added;
+    wins[type] = num(total);
+  }
+  return { gameId, coins, reason: 'wins', count, paid: { ...paid, wins } };
+}
+
+// כמה מגיע על מה שעוד לא שולם: [{ gameId, coins, reason, count, paid }]. לא משנה כלום.
+// paid = מה לרשום בארנק אחרי התשלום. משחק מדווח שלבים או ניצחונות, לא את שניהם.
+const dueCoins = (wallet, progress) => Object.entries(progress)
+  .map(([gameId, record]) => (record.wins ? dueWins : dueLevels)(gameId, record, wallet.paid[gameId] || {}))
+  .filter((due) => due?.coins > 0);
 
 // לתצוגה בפורטל: כולל מטבעות שהרוויחו במשחק ועוד לא נאספו בחנות. רק קורא, החנות היא שאוספת.
 // balance = מה יש לבזבז. earned = כל מה שהרוויחו אי פעם (לדרגת הגיבור).
@@ -71,9 +86,9 @@ export async function collect() {
   const progress = await readAllProgress();
   return update((wallet) => {
     let gained = 0;
-    for (const { gameId, record, paid, from, coins } of dueCoins(wallet, progress)) {
-      wallet.log.push({ at: Date.now(), gameId, coins, reason: 'levels', count: num(record.done) - from });
-      wallet.paid[gameId] = { ...paid, done: num(record.done) }; // רק עולה: איפוס משחק לא משלם שוב
+    for (const { gameId, coins, reason, count, paid } of dueCoins(wallet, progress)) {
+      wallet.log.push({ at: Date.now(), gameId, coins, reason, count });
+      wallet.paid[gameId] = paid; // רק עולה: איפוס משחק לא משלם שוב
       gained += coins;
     }
     wallet.earned = num(wallet.earned) + gained;

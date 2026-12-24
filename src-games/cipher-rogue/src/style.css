@@ -1882,6 +1882,29 @@ img {
   font-weight: 900;
 }
 
+.complete-coins {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #ffe07a;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.complete-coins i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #d99a1c;
+  background: #ffe07a;
+}
+
+.complete-coins b {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 .treasure-return {
   margin: 10px 0;
   padding: 10px 14px;

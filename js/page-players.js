@@ -5,13 +5,13 @@
 //   ?next=games.html      לאן ממשיכים אחר כך
 //
 // הדמות נשמרת ב-avatar.v1 של השחקן, אותו מקום שהחנות והמשחקים קוראים.
-import { $, esc, el, heroOval, drawFigure, drawStand } from './portal.js?v=3';
+import { $, esc, el, heroOval, drawFigure, drawStand } from './portal.js?v=4';
 import { listProfiles, getActiveProfile, setActiveProfile, createProfile } from './profiles.js?v=2';
 import { AVATAR_NS, readAvatar, writeAvatar, resolveAvatar, hasAvatar } from './avatar-state.js?v=2';
 import { loadCatalog } from './avatar-view.js?v=2';
 import { readFor, migrateLegacyData } from './storage.js?v=2';
 import { heroesFor, lookOf } from './heroes.js?v=4';
-import { WALLET_NS } from './avatar-wallet.js?v=5';
+import { WALLET_NS } from './avatar-wallet.js?v=6';
 import { playSynth } from './synth.js?v=1';
 
 const LONG_NAME = 8; // מעל זה הכתב קטן יותר, כדי שהשם לא ייגע בשולי הכרטיס

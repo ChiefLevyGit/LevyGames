@@ -478,10 +478,11 @@ export class Game {
       const stars = run.stars();
       const idx = STAGES.indexOf(this.stage);
       const next = STAGES[idx + 1];
-      void this.progress.record(this.stage.id, stars).then((best) => {
+      void this.progress.record(this.stage.id, stars).then(({ best, coins }) => {
         this.screens.complete(
           stars,
           best,
+          coins,
           !!next,
           () => next && this.transition(() => this.startStage(next)),
           () => this.transition(() => this.startStage(this.stage)),
@@ -530,10 +531,11 @@ export class Game {
       this.mode = 'modal';
       const stars = b.run.stars();
       const next = STAGES[STAGES.indexOf(this.stage) + 1];
-      void this.progress.record(this.stage.id, stars).then((best) => {
+      void this.progress.record(this.stage.id, stars).then(({ best, coins }) => {
         this.screens.complete(
           stars,
           best,
+          coins,
           !!next,
           () => next && this.transition(() => this.startStage(next)),
           () => this.transition(() => this.startStage(this.stage)),

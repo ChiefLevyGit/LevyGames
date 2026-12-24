@@ -7,7 +7,7 @@ import { drawIn, writeText, write, eraseOut, skip, stop } from './lines.js?v=3';
 import { SOLUTIONS } from './solutions.js?v=3';
 import { loadSave, firstMiss, finishQuestion, GAME_ID } from './save.js?v=3';
 import { sfx, initMute, toggleMute } from './sound.js?v=3';
-import { coinsAtLevel } from '../../../js/coin-rules.js?v=4';
+import { coinsAtLevel } from '../../../js/coin-rules.js?v=5';
 import { loadCatalog, mountAvatar } from '../../../js/avatar-view.js?v=2';
 import { readAvatar, resolveAvatar } from '../../../js/avatar-state.js?v=2';
 

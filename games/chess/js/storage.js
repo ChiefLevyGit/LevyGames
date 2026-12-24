@@ -6,6 +6,27 @@ import { read, write, clear, reportProgress } from '../../../js/storage.js?v=2';
 
 const NS = 'chess.v1';
 const GAME_ID = 'chess'; // חייב להיות זהה ל-id ב-js/games-data.js
+const WINS_NS = 'chess.wins.v1'; // { ai, duo }: כמה ניצחונות מזכים, רק עולה. הארנק משלם לפיו
+
+// הכתיבות בטור: כל דיווח מחליף את כל הרקורד, ומחיקת השמירה בסיום רצה יחד עם רישום הניצחון
+let queue = Promise.resolve();
+function inTurn(job) {
+  const run = queue.then(job);
+  queue = run.catch((err) => console.warn('שמירת השחמט נכשלה', err));
+  return run;
+}
+
+async function report(hasSave) {
+  const { ai = 0, duo = 0 } = await read(WINS_NS, null) || {};
+  await reportProgress(GAME_ID, { kind: 'session', hasSave, wins: { ai, duo } });
+}
+
+// type: 'ai' או 'duo', כמו ב-WIN_RULES ב-js/coin-rules.js
+export const recordWin = (type) => inTurn(async () => {
+  const wins = await read(WINS_NS, null) || {};
+  await write(WINS_NS, { v: 1, ai: 0, duo: 0, ...wins, [type]: (Number(wins[type]) || 0) + 1 });
+  await report(false);
+});
 
 function looksLikeBoard(board) {
   return Array.isArray(board) && board.length === 8 && board.every(
@@ -25,11 +46,11 @@ function isValidSave(data) {
     && Array.isArray(data.capturedByBlack);
 }
 
-export async function saveGame(data) {
+export const saveGame = (data) => inTurn(async () => {
   await write(NS, { v: 1, ...data });
   // דיווח ההתקדמות הוא נגזרת של השמירה - לכן הוא כאן, באותו מקום בדיוק
-  await reportProgress(GAME_ID, { kind: 'session', hasSave: true });
-}
+  await report(true);
+});
 
 // הרקע והמבט שנבחרו. שייך לשחקן ולא למכשיר: כל אחת והלוח שלה
 const LOOK_NS = 'chess.look.v1';
@@ -49,7 +70,7 @@ export async function loadGame() {
   return data;
 }
 
-export async function clearGame() {
+export const clearGame = () => inTurn(async () => {
   await clear(NS);
-  await reportProgress(GAME_ID, { kind: 'session', hasSave: false });
-}
+  await report(false);
+});

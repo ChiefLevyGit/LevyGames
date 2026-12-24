@@ -1,5 +1,5 @@
 // הכותרת המשותפת בדף הפודקאסטים. להקשיב אפשר גם בלי לבחור שחקן, ולכן required: false.
-import { currentPlayer, paintPlayer, $ } from '../js/portal.js?v=3';
+import { currentPlayer, paintPlayer, $ } from '../js/portal.js?v=4';
 
 currentPlayer({ required: false }).then((me) => {
   if (me) { paintPlayer(me); return; }

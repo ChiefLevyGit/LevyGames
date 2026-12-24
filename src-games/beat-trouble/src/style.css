@@ -630,6 +630,29 @@ body {
   color: var(--palm-700);
 }
 
+.result-coins {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 14px;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.result-coins i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #d99a1c;
+  background: #ffe07a;
+}
+
+.result-coins b {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 .result-stars {
   display: flex;
   justify-content: center;

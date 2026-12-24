@@ -54,14 +54,16 @@ const saves = createSaveStore<SaveData>({
   namespace: STORE_NS,
   fallbackKey: FALLBACK_KEY,
   sanitize: sane,
+  paysCoins: true,
 });
 const mute = createMuteStore(FALLBACK_MUTE);
 
 export const store = {
   load: (): Promise<SaveData> => saves.load(),
 
-  // הכספת הסודית היא בונוס ולא נספרת בפס ההתקדמות של הכרטיס.
-  save: (data: SaveData): Promise<void> =>
+  // הכספת הסודית היא בונוס ולא נספרת בפס ההתקדמות של הכרטיס, ולכן גם לא מזכה במטבעות.
+  // מחזיר כמה מטבעות השמירה הוסיפה (לתצוגה בלבד).
+  save: (data: SaveData): Promise<number> =>
     saves.save(data, { kind: 'levels', done: completedMain(data), total: MAIN_TOTAL }),
 
   loadMuted: (): Promise<boolean> => mute.load(),

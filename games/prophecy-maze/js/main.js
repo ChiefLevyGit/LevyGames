@@ -5,7 +5,7 @@ import { CommandMazeEngine } from './engine.js?v=1';
 import { Board } from './board.js?v=5';
 import { GAME_ID, loadSave, completeLevel } from './save.js?v=1';
 import { sfx, initMute, toggleMute } from './sound.js?v=1';
-import { coinsAtLevel } from '../../../js/coin-rules.js?v=3';
+import { coinsAtLevel } from '../../../js/coin-rules.js?v=5';
 import { loadCatalog, mountAvatar } from '../../../js/avatar-view.js?v=2';
 import { readAvatar, resolveAvatar } from '../../../js/avatar-state.js?v=2';
 

@@ -47,7 +47,7 @@ export class Screens {
     map.mount(this.el);
   }
 
-  complete(stars: number, newBest: boolean, hasNext: boolean, onNext: () => void, onAgain: () => void, onMenu: () => void): void {
+  complete(stars: number, newBest: boolean, coins: number, hasNext: boolean, onNext: () => void, onAgain: () => void, onMenu: () => void): void {
     sound.play('stage_win');
     // כוכב לכל כוכב שהושג, בתזמון של אנימציית star-pop (style.css: i*0.18s + 0.15s)
     for (let i = 0; i < stars; i++) sound.play('star_pop', { delay: 0.15 + i * 0.18 + 0.12, rate: 1 + i * 0.12 });
@@ -63,6 +63,7 @@ export class Screens {
           ...[0, 1, 2].map((i) => h('span', { class: `rstar${i < stars ? ' on' : ''}`, style: `--i:${i}` }, starSvg())),
         ),
         newBest ? h('p', { class: 'result-best' }, 'שיא חדש!') : null,
+        coins ? h('p', { class: 'result-coins' }, h('i', { 'aria-hidden': 'true' }), h('b', {}, `+${coins}`), ' מטבעות') : null,
         hasNext ? h('button', { class: 'btn btn-primary', type: 'button', onclick: onNext }, 'לשלב הבא') : null,
         h('button', { class: 'btn', type: 'button', onclick: onAgain }, 'עוד פעם'),
         h('button', { class: 'btn btn-ghost', type: 'button', onclick: onMenu }, 'למפה'),

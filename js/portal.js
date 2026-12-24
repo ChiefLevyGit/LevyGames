@@ -7,7 +7,7 @@ import { getActiveProfile } from './profiles.js?v=2';
 import { loadCatalog, mountAvatar } from './avatar-view.js?v=2';
 import { readAvatar, resolveAvatar, hasAvatar } from './avatar-state.js?v=2';
 import { frameAvatar, PET_SLOTS } from './avatar-frame.js?v=1';
-import { peek } from './avatar-wallet.js?v=5';
+import { peek } from './avatar-wallet.js?v=6';
 import { lookOf, THUMB_HEIGHT } from './heroes.js?v=4';
 import { playSynth, isMuted, setMuted } from './synth.js?v=1';
 
