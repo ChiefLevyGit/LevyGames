@@ -559,3 +559,6 @@ html:has(.menu:not(.hidden)), html:has(.menu:not(.hidden)) body { background: #1
   .game-top { max-width: 94vw; }
   .icon-btn { width: 40px; height: 40px; font-size: 1.1rem; }
 }
+@media (max-width: 380px) {
+  .is-3d .turn-indicator { gap: 6px; padding: 8px 12px; font-size: .8rem; }
+}

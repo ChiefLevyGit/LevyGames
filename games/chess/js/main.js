@@ -598,8 +598,10 @@ function playLanding(captured) {
   setTimeout(captured ? playCapture : playMove, beat(0, 330));
 }
 
-// חלון הסיום מחכה שהמהלך האחרון ייראה. אם בינתיים ביטלו או יצאו, הוא לא נפתח
+// חלון הסיום מחכה שהמהלך האחרון ייראה. אם בינתיים ביטלו או יצאו, הוא לא נפתח.
+// המשחק עצמו נגמר כבר עכשיו: אין עוד מהלכים, ו-persist() שאחרי זה מוחק את השמירה
 function endSoon(show) {
+  gameOver = true;
   const final = gameState;
   setTimeout(() => { if (gameState === final && mode) show(); }, beat(260, 1100));
 }

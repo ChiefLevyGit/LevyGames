@@ -198,12 +198,15 @@ export async function createBoard({ host, base, version = 1, onSquare, onLost, i
         const s = Math.sin(t * Math.PI) * 0.1;
         p.obj.scale.set(1 + s, 1 - s, 1 + s);
       });
-    });
+    }).hop = true;
   }
   function lift(p, y) {
-    if (!p || [...moves].some((m) => m.piece === p)) return;
+    if (!p) return;
+    const running = [...moves].filter((m) => m.piece === p);
+    if (running.some((m) => m.hop)) return; // הנחיתה מחזירה אותו לגובה הלוח
+    running.filter((m) => m.lift).forEach((m) => moves.delete(m));
     const from = p.obj.position.y;
-    if (from !== y) animate(p, 140, (t) => { p.obj.position.y = from + (y - from) * smooth(t); });
+    if (from !== y) animate(p, 140, (t) => { p.obj.position.y = from + (y - from) * smooth(t); }).lift = true;
   }
 
   /* ---------- מצלמה ---------- */
@@ -434,7 +437,7 @@ export async function createBoard({ host, base, version = 1, onSquare, onLost, i
     // לבדיקות בלבד (scripts/smoke.mjs)
     inspect: () => ({
       busy: moves.size > 0,
-      pieces: pieces.map(({ r, c, type, color, obj }) => ({ r, c, type, color, x: obj.position.x, z: obj.position.z })),
+      pieces: pieces.map(({ r, c, type, color, obj }) => ({ r, c, type, color, x: obj.position.x, y: obj.position.y, z: obj.position.z })),
       falling: falling.length,
       calls: renderer.info.render.calls,
       frame: renderer.info.render.frame,

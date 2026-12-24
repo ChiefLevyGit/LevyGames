@@ -14202,14 +14202,17 @@ async function Ku({ host: e, base: t, version: n = 1, onSquare: r, onLost: i, in
 				let t = Math.sin(e * Math.PI) * .1;
 				n.obj.scale.set(1 + t, 1 - t, 1 + t);
 			});
-		});
+		}).hop = !0;
 	}
 	function le(e, t) {
-		if (!e || [...re].some((t) => t.piece === e)) return;
-		let n = e.obj.position.y;
-		n !== t && se(e, 140, (r) => {
-			e.obj.position.y = n + (t - n) * Gu(r);
-		});
+		if (!e) return;
+		let n = [...re].filter((t) => t.piece === e);
+		if (n.some((e) => e.hop)) return;
+		n.filter((e) => e.lift).forEach((e) => re.delete(e));
+		let r = e.obj.position.y;
+		r !== t && (se(e, 140, (n) => {
+			e.obj.position.y = r + (t - r) * Gu(n);
+		}).lift = !0);
 	}
 	let ue = 9.6, B = [-1, 1].flatMap((e) => [-1, 1].flatMap((t) => [new G(e * ue, -.4, t * ue), new G(e * 8.6, 3.4, t * 8.6)])), de = new G(), fe = Tu[0], pe = 0, me = fe.pitch, he = 1, V = {
 		w: 0,
@@ -14364,6 +14367,7 @@ async function Ku({ host: e, base: t, version: n = 1, onSquare: r, onLost: i, in
 				type: n,
 				color: r,
 				x: i.position.x,
+				y: i.position.y,
 				z: i.position.z
 			})),
 			falling: te.length,

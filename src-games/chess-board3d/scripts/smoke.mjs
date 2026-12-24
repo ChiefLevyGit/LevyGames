@@ -157,9 +157,41 @@ async function rules() {
   await g.load('rules', [...K, [1, 0, 'r', 'w'], [7, 1, 'r', 'w']]);
   await g.tap(7, 1); await g.tap(0, 1); await page.click('#undoBtn'); await page.waitForTimeout(1400);
   ok(!(await page.isVisible('#endModal')) && await g.same(), 'undo right after mate: no late end window');
+  await g.load('rules', [...K, [1, 0, 'r', 'w'], [7, 1, 'r', 'w']]);
+  await g.tap(7, 1); await g.tap(0, 1); await page.click('#backBtn'); await page.waitForTimeout(1400);
+  ok(!(await page.isVisible('#resumeCard')) && !(await page.isVisible('#endModal')), 'home right after mate: a finished game is not saved');
+  await g.load('rules', [...K, [4, 0, 'r', 'w'], [4, 2, 'r', 'w'], [4, 6, 'r', 'w']]);
+  for (const c of [0, 2, 6, 0, 2]) { const [x, y] = await page.evaluate((c) => document.getElementById('stage3d').board3d.screen(4, c, 1), c); await page.mouse.click(x, y); }
+  await g.tap(3, 7); await g.idle();
+  const up = await page.evaluate(() => document.getElementById('stage3d').board3d.inspect().pieces.filter((p) => Math.abs(p.y) > 0.001).length);
+  ok(up === 0 && await g.chosen() === '', `quick taps leave no piece in the air (${up})`);
   await g.load('rules', [...K, [4, 0, 'r', 'w']]);
   await g.tap(4, 0); await g.tap(4, 4); await g.idle(); await page.waitForTimeout(100); await g.shot('check');
   ok(await page.locator('.square.in-check').count() === 1, 'check is marked');
+  await page.close();
+}
+
+// הרבה כלים שנתפסו: המגשים לא מכסים משבצות או כפתורים
+async function trays(name, w, h) {
+  const g = await open({ w, h, touch: true });
+  const { page } = g;
+  await g.load('rules', [[7, 4, 'k', 'w'], [0, 4, 'k', 'b']]);
+  await page.evaluate(async () => {
+    const { loadGame, saveGame } = await import('./js/storage.js?v=6');
+    const saved = await loadGame();
+    const all = (color) => [...'pppppppprrnnbbq'].map((type) => ({ type, color }));
+    await saveGame({ ...saved, capturedByWhite: all('b'), capturedByBlack: all('w') });
+  });
+  await page.reload(); await page.click('#resumeCard'); await g.ready(); await page.waitForTimeout(300);
+  await g.shot(`trays-${name}`);
+  const hidden = await page.evaluate(() => {
+    const b = document.getElementById('stage3d').board3d;
+    const out = [];
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const [x, y] = b.screen(r, c); if (document.elementFromPoint(x, y)?.tagName !== 'CANVAS') out.push(`${r},${c}`); }
+    for (const id of ['backBtn', 'undoBtn', 'resetBtn', 'viewBtn', 'themeBtn']) { const q = document.getElementById(id).getBoundingClientRect(); if (!document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)?.closest(`#${id}`)) out.push(id); }
+    return out;
+  });
+  ok(!hidden.length, `${name}: 15 captured pieces a side cover nothing ${hidden.join(' ')}`);
   await page.close();
 }
 
@@ -171,6 +203,10 @@ async function free() {
   await g.tap(7, 1, 1.7); ok(await g.chosen() === '7,1', 'no rules: picking another piece instead');
   await g.tap(0, 4); await page.waitForSelector('#endModal:not(.hidden)');
   ok((await page.textContent('#endTitle')).includes('המלך נתפס'), 'no rules: a knight takes the king from anywhere');
+  await page.click('#playAgainBtn'); await page.waitForTimeout(150);
+  await g.tap(7, 1, 1.7); await g.tap(0, 4); await g.tap(1, 0, 1); await g.tap(4, 4);
+  await page.waitForSelector('#endModal:not(.hidden)', { timeout: 3000 }).catch(() => {});
+  ok(await page.isVisible('#endModal') && (await g.label(1, 0)).includes('הליל'), 'no rules: nobody can move after the king was taken');
   await page.close();
 }
 
@@ -233,7 +269,8 @@ async function keyboard() {
 }
 
 const jobs = [
-  [() => screen('desk', 1280, 800, false), () => rules(), () => free()],
+  [() => screen('desk', 1280, 800, false), () => rules()],
+  [() => free(), () => trays('small', 360, 640), () => trays('side', 844, 390), () => trays('desk', 1280, 800)],
   [() => screen('phone', 390, 844, true), () => computer()],
   [() => screen('phone-side', 844, 390, true), () => screen('tablet', 1024, 768, true), () => fallback(), () => keyboard()],
 ];
