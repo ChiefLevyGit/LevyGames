@@ -1,7 +1,7 @@
 // דף המשחקים: כרטיסים עם הסרטון המקורי, סינון לפי נושא, והתקדמות.
 // הדף לא מכיר אף משחק: הכל מ-js/games-data.js ומחוזה ההתקדמות (js/storage.js).
 import { $, currentPlayer, paintPlayer, gameMedia, watchVideos, esc, pct } from './portal.js?v=2';
-import { PORTAL_GAMES } from './games-data.js?v=21';
+import { PORTAL_GAMES } from './games-data.js?v=22';
 import { readAllProgress } from './storage.js?v=2';
 import { playSynth } from './synth.js?v=1';
 

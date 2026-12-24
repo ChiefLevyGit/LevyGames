@@ -1,6 +1,6 @@
 // בית: ברכה, שתי דלתות, "ממשיכים" למשחק האחרון, חנות ואוצרות.
 import { $, currentPlayer, paintPlayer, drawStand, gameFace, esc, PLAY } from './portal.js?v=2';
-import { PORTAL_GAMES } from './games-data.js?v=21';
+import { PORTAL_GAMES } from './games-data.js?v=22';
 import { readAllProgress } from './storage.js?v=2';
 
 const MAX_STEPS = 12;

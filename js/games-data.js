@@ -31,6 +31,8 @@ export const GAMES = [
     playLabel: 'כנסי לממלכה!',
     tags: ['משחק לשניים', 'נגד המחשב', 'חוקי קסם'],
     gradient: ['#C4B5FD', '#F0ABFC'],
+    video: 'assets/cards/chess.mp4',
+    poster: 'assets/cards/chess.webp',
   },
   {
     id: 'tasks',

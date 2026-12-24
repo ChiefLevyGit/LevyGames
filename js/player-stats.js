@@ -1,5 +1,5 @@
 // הנתונים של שחקן אחד, לדף האוצרות ולדף ההישגים. רק קורא.
-import { GAMES, PORTAL_GAMES, RETIRED_GAMES } from './games-data.js?v=21';
+import { GAMES, PORTAL_GAMES, RETIRED_GAMES } from './games-data.js?v=22';
 import { readAllProgress, readFor, STATS_NS, dayKey } from './storage.js?v=2';
 import { summarize, computeAchievements } from './achievements.js?v=1';
 
