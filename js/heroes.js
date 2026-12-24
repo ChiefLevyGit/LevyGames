@@ -22,5 +22,10 @@ const FALLBACK = HEROES.witch;
 export const lookOf = (id) => HEROES[id] || FALLBACK;
 export const THUMB_HEIGHT = 400;
 
-// הדמויות לבחירה בכניסה הראשונה. מי שכבר בחרה דמות אחרת (הממציאה) ממשיכה איתה.
-export const heroesFor = (catalog) => HERO_IDS.map((id) => catalog.characters.find((c) => c.id === id)).filter(Boolean);
+// הדמויות לבחירה: של הגרסה הזו, ועוד דמות שהשחקן כבר בחר או קנה לה משהו (הממציאה הייתה
+// בחנות לפני הגרסה הזו), כדי שהחלפת דמות לא תאבד אותה.
+export function heroesFor(catalog, { character, owned = [] } = {}) {
+  const mine = (c) => c.id === character || c.items.some((i) => owned.includes(i.id));
+  return [...HERO_IDS.map((id) => catalog.characters.find((c) => c.id === id)).filter(Boolean),
+    ...catalog.characters.filter((c) => !HERO_IDS.includes(c.id) && mine(c))];
+}
