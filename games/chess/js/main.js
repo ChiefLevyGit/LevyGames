@@ -8,6 +8,7 @@ import { pieceSVG, PIECE_NAMES_HE } from './pieceArt.js?v=3';
 import { unlockAudio, playSelect, playMove, playCapture, playIllegal, playCheck, playWin } from './sounds.js?v=3';
 import { saveGame, loadGame, clearGame } from './storage.js?v=5';
 import { chooseAIMove } from './chessAI.js?v=3';
+import { getActiveProfile } from '../../../js/profiles.js?v=2';
 
 const startScreenEl = document.getElementById('startScreen');
 const gameScreenEl = document.getElementById('gameScreen');
@@ -670,5 +671,15 @@ playAgainBtn.addEventListener('click', () => startGame(mode));
 menuFromEndBtn.addEventListener('click', backToMenu);
 resumeCardEl?.addEventListener('click', resumeGame);
 
+// השם שהשחקן הזין בפורטל. בלי פרופיל נשאר הנוסח הכללי מה-HTML
+async function greetPlayer() {
+  const name = (await getActiveProfile())?.name;
+  if (!name) return;
+  const hebrew = /^[\u05d0-\u05ea]/.test(name);
+  document.getElementById('logoSub').textContent = `שחמט ל${hebrew ? '' : '-'}${name}`;
+  document.getElementById('madeFor').textContent = `נוצר באהבה בשביל ${name} 💜`;
+}
+
 initBoardDOM();
 refreshResumeCard();
+greetPlayer();

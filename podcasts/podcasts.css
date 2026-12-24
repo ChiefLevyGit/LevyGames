@@ -395,7 +395,7 @@ main { flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; padding: 4px 40p
 .from { margin: 0; font-size: 16px; color: var(--muted); }
 
 .show-grid { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; gap: 32px; align-items: start; }
-.show-grid .panel-slot { position: sticky; top: 16px; }
+.show-grid .panel-slot { position: sticky; top: calc(var(--bar) + 16px); }
 .heard-sum { font-size: 17px; color: var(--muted); }
 .jump-btn { min-height: 48px; font-size: 16px; margin-bottom: 18px; }
 .season-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }

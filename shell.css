@@ -7,6 +7,7 @@
   --gold: #F4C152; --gold-dark: #B9852B; --gold-light: #FFE09A; --moon: #FBE9B8;
   --teal: #7CCFC4; --teal-dark: #3F8F86; --teal-light: #A5E0D7;
   --lilac: #B7A6EE; --lilac-dark: #7462B4; --lilac-light: #D2C6F7;
+  --bar: calc(84px + env(safe-area-inset-top, 0px)); /* גובה הסרגל העליון המקובע */
   --cream: #FBF4E4; --cream-line: #E0D5BA; --cream-track: #E6DCC3; --ink-soft: #55607F;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -31,7 +32,9 @@ body { isolation: isolate; }
 .tap:hover .hop { transform: translateY(-8px); }
 
 /* Header */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 1360px; margin: 0 auto; padding: 16px 40px; }
+/* מקובע: תמיד רואים כמה מטבעות יש. הרקע ברוחב מלא, התוכן ברוחב הדף */
+html { scroll-padding-top: var(--bar); }
+.top { position: sticky; top: 0; z-index: 10; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; height: var(--bar); padding: env(safe-area-inset-top, 0px) max(40px, calc(50% - 640px)) 0; background: var(--ground); }
 .brand { min-height: 48px; display: flex; align-items: center; color: var(--gold); font-size: 26px; font-weight: 900; letter-spacing: -.3px; white-space: nowrap; }
 .nav { display: flex; gap: 6px; }
 .nav a { display: flex; align-items: center; height: 52px; padding: 0 22px; border-radius: 26px; font-size: 18px; font-weight: 700; }
@@ -43,6 +46,7 @@ body { isolation: isolate; }
 .mute[aria-pressed="true"] .off { display: inline; }
 .face { position: relative; display: block; flex: none; overflow: hidden; border-radius: 50%; width: var(--size, 84px); height: var(--size, 84px); background: var(--c); }
 .face img { position: absolute; max-width: none; width: auto; }
+.face b { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--size, 84px) * .56); line-height: 1; }
 .me-chip { --size: 52px; border: 3px solid var(--gold); display: grid; place-items: center; font-size: 26px; }
 
 /* Layout */
@@ -59,9 +63,9 @@ h2 { font-size: 28px; line-height: 1.15; font-weight: 900; }
 .media { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; overflow: hidden; border: 2px dashed var(--d); background: var(--l); font-size: 15px; font-weight: 700; }
 .media.filled { border-color: transparent; }
 .media img, .media video { width: 100%; height: 100%; object-fit: contain; }
-.media.guest { flex-direction: row; gap: 10%; }
-.media.guest img { width: auto; height: 94%; align-self: flex-end; }
-.media.guest b { font-size: 76px; line-height: 1; color: var(--ink); }
+/* הציור המקורי של המשחק או הדלת: אמוג'י גדול על מעבר הצבעים שלו */
+.media.emoji { container-type: size; border: 0; background: linear-gradient(135deg, var(--g1), var(--g2)); }
+.media.emoji b { font-size: 62cqh; line-height: 1; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .2)); }
 
 /* Stand: hero on a gold plate in front of the moon */
 .stand { position: relative; display: block; }
@@ -73,12 +77,14 @@ h2 { font-size: 28px; line-height: 1.15; font-weight: 900; }
 @media (max-width: 1000px) {
   .nav { display: none; }
   .tabs { display: flex; }
-  .top { padding: 14px 24px; }
+  :root { --bar: calc(80px + env(safe-area-inset-top, 0px)); }
+  .top { padding-inline: 24px; }
   .wrap { padding: 4px 24px 24px; }
   .stand:not(.mini)::before { height: auto; width: 88%; }
 }
 @media (max-width: 760px) {
-  .top { padding: 12px 16px; gap: 8px; }
+  :root { --bar: calc(72px + env(safe-area-inset-top, 0px)); }
+  .top { padding-inline: 16px; gap: 8px; }
   .brand { font-size: 20px; }
   .tools { gap: 8px; }
   .coins { gap: 6px; padding: 0 10px; }

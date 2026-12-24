@@ -5,15 +5,16 @@
 //   ?next=games.html      לאן ממשיכים אחר כך
 //
 // הדמות נשמרת ב-avatar.v1 של השחקן, אותו מקום שהחנות והמשחקים קוראים.
-import { $, esc, el, heroOval, drawFigure, drawStand } from './portal.js?v=1';
+import { $, esc, el, heroOval, drawFigure, drawStand } from './portal.js?v=2';
 import { listProfiles, getActiveProfile, setActiveProfile, createProfile } from './profiles.js?v=2';
 import { AVATAR_NS, readAvatar, writeAvatar, resolveAvatar, hasAvatar } from './avatar-state.js?v=2';
 import { loadCatalog } from './avatar-view.js?v=2';
 import { readFor, migrateLegacyData } from './storage.js?v=2';
-import { heroesFor, lookOf } from './heroes.js?v=1';
+import { heroesFor, lookOf } from './heroes.js?v=2';
 import { WALLET_NS } from './avatar-wallet.js?v=5';
 import { playSynth } from './synth.js?v=1';
 
+const LONG_NAME = 8; // מעל זה הכתב קטן יותר, כדי שהשם לא ייגע בשולי הכרטיס
 const PAGES = ['index.html', 'games.html', 'stats.html', 'dashboard.html', 'avatar-store.html'];
 const asked = new URLSearchParams(location.search).get('next');
 const goOn = () => { location.href = PAGES.includes(asked) ? asked : 'index.html'; };
@@ -30,7 +31,7 @@ async function drawPlayers() {
     const [state, wallet] = await Promise.all([readFor(p.id, AVATAR_NS, null), readFor(p.id, WALLET_NS, null)]);
     const btn = el('button', 'player tap');
     btn.type = 'button';
-    const name = el('strong', '', p.name);
+    const name = el('strong', p.name.length > LONG_NAME ? 'long' : '', p.name);
     if (state?.v === 1 && state.character) {
       const { char, worn } = resolveAvatar(catalog, { character: state.character, worn: state.worn || {} });
       const look = lookOf(char.id);
@@ -48,7 +49,7 @@ async function drawPlayers() {
       await setActiveProfile(p.id);
       playSynth('hello');
       if (await hasAvatar()) setTimeout(goOn, 260);
-      else show('hero', p);
+      else show('hero');
     });
     return btn;
   }));
@@ -78,7 +79,7 @@ function choose(id) {
   drawStand($('newStand'), char, new Set(), { label: char.label });
 }
 
-function show(next, profile = null) {
+function show(next) {
   mode = next;
   $('pick').hidden = mode !== 'pick';
   $('create').hidden = mode === 'pick';
@@ -86,7 +87,6 @@ function show(next, profile = null) {
   const isNew = mode === 'new';
   $('nameRow').hidden = !isNew;
   $('nm').required = isNew;
-  $('heroTitle').textContent = isNew ? 'ובוחרים דמות' : `${profile.name}, בוחרים דמות!`;
   $('heroTitle').classList.toggle('ask', !isNew);
   $('back').hidden = !players.length;
   if (!hero) choose(heroesFor(catalog)[0].id);
@@ -136,7 +136,7 @@ async function init() {
   const active = await getActiveProfile();
   if (!players.length) show('new');
   else {
-    if (location.hash === '#hero' && active && !(await hasAvatar())) show('hero', active);
+    if (location.hash === '#hero' && active && !(await hasAvatar())) show('hero');
     else show('pick');
     await drawPlayers();
   }

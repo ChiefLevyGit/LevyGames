@@ -1,14 +1,9 @@
 // בית: ברכה, שתי דלתות, "ממשיכים" למשחק האחרון, חנות ואוצרות.
-import { $, currentPlayer, paintPlayer, drawStand, gameFace, gameMedia, watchVideos, esc, PLAY } from './portal.js?v=1';
-import { PORTAL_GAMES } from './games-data.js?v=20';
+import { $, currentPlayer, paintPlayer, drawStand, gameFace, esc, PLAY } from './portal.js?v=2';
+import { PORTAL_GAMES } from './games-data.js?v=21';
 import { readAllProgress } from './storage.js?v=2';
 
-const DOOR_GAME = 'double-trouble'; // הקליפ שבדלת "לשחק"
 const MAX_STEPS = 12;
-
-const doors = $('doorGames');
-doors.innerHTML = gameMedia(PORTAL_GAMES.find((g) => g.id === DOOR_GAME));
-watchVideos(doors);
 
 // המשחק האחרון שעוד יש מה להמשיך בו. סיימו את כולו = לא מציעים
 function gameToContinue(progress) {

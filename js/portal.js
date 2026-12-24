@@ -8,7 +8,7 @@ import { loadCatalog, mountAvatar } from './avatar-view.js?v=2';
 import { readAvatar, resolveAvatar, hasAvatar } from './avatar-state.js?v=2';
 import { frameAvatar, PET_SLOTS } from './avatar-frame.js?v=1';
 import { peek } from './avatar-wallet.js?v=5';
-import { lookOf, THUMB_HEIGHT } from './heroes.js?v=1';
+import { lookOf, THUMB_HEIGHT } from './heroes.js?v=2';
 import { playSynth, isMuted, setMuted } from './synth.js?v=1';
 
 export const $ = (id) => document.getElementById(id);
@@ -46,7 +46,9 @@ const windowed = (src, height, [cx, cy, d], ratio = 1) => `<img src="${src}" alt
 export const heroFace = (id) => windowed(thumbOf(id), THUMB_HEIGHT, lookOf(id).face);
 export function gameFace(game) {
   const { hero, face, colors } = game.card;
-  const inner = hero ? heroFace(hero) : windowed(url(game.poster), 320, face);
+  let inner = `<b aria-hidden="true">${game.emoji}</b>`;
+  if (hero) inner = heroFace(hero);
+  else if (face) inner = windowed(url(game.poster), 320, face);
   return `<span class="face" style="--c:${hero ? lookOf(hero).l : colors[2]}">${inner}</span>`;
 }
 
@@ -88,7 +90,8 @@ export function gameMedia(game) {
     return `<span class="media filled"><video data-src="${url(game.video)}" poster="${url(game.poster)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>`;
   }
   if (game.poster) return `<span class="media filled"><img src="${url(game.poster)}" alt="" loading="lazy"></span>`;
-  return `<span class="media filled guest"><img src="${thumbOf(game.card.hero)}" alt=""><b aria-hidden="true">${game.emoji}</b></span>`;
+  const [from, to] = game.gradient;
+  return `<span class="media emoji" style="--g1:${from};--g2:${to}" aria-hidden="true"><b>${game.emoji}</b></span>`;
 }
 
 let observer = null;

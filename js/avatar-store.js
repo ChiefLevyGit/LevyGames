@@ -1,4 +1,4 @@
-// חנות הדמויות: בוחרים דמות, קונים לה אביזרים, ורואים אותם עליה מיד.
+// החנות: קונים אביזרים לדמות של השחקן, ורואים אותם עליה מיד. את הדמות בוחרים ב-players.html.
 // מה קנוי ובכמה: js/avatar-wallet.js. מי הדמות ומה היא לובשת: js/avatar-state.js.
 // המחירים והפריטים: assets/avatars/catalog.json (נבנה ב-scripts/avatar-publish.py).
 
@@ -6,8 +6,7 @@ import { mountAvatar, wearItem, takeOffItem } from './avatar-view.js?v=2';
 import { frameAvatar } from './avatar-frame.js?v=1';
 import { writeAvatar, resolveAvatar } from './avatar-state.js?v=2';
 import { collect, buyItem, balanceOf } from './avatar-wallet.js?v=5';
-import { heroesFor } from './heroes.js?v=1';
-import { currentPlayer, paintCoins, paintChip, heroOval } from './portal.js?v=1';
+import { currentPlayer, paintCoins, paintChip } from './portal.js?v=2';
 import { playSynth } from './synth.js?v=1';
 
 const $ = (id) => document.getElementById(id);
@@ -46,19 +45,7 @@ function drawHero() {
   $('setCount').textContent = mine === view.char.items.length ? 'הסט שלם! 👑' : `${mine} מתוך ${view.char.items.length}`;
 }
 
-function drawPicker() {
-  $('picker').replaceChildren(...heroesFor(catalog, { character: state.character, owned: wallet.owned }).map((ch) => {
-    const btn = el('button', { type: 'button', className: 'pick tap' });
-    btn.innerHTML = heroOval(ch.id);
-    btn.append(el('span', { textContent: ch.label }));
-    btn.dataset.hero = ch.id;
-    btn.setAttribute('aria-pressed', String(ch.id === view.char.id));
-    btn.addEventListener('click', () => chooseCharacter(ch.id));
-    return btn;
-  }));
-}
-
-// המצב של כפתור אחד: מה כתוב, מה קורה בלחיצה, ואיך הוא נראה
+// המצב של כפתור אחד: מה כתוב, מה קורה בלחיצה, ואיך הוא נראה. price = המחיר הוא הכפתור
 function buttonState(item) {
   if (wallet.owned.includes(item.id)) {
     return view.worn.has(item.id)
@@ -68,10 +55,10 @@ function buttonState(item) {
   const parent = item.parent && view.char.items.find((i) => i.id === item.parent);
   if (parent && !wallet.owned.includes(parent.id)) return { text: `קודם ${parent.label}`, kind: 'off' };
   const missing = item.price - balanceOf(wallet);
-  if (missing > 0) return { text: `חסרים ${missing}`, kind: 'off' };
+  if (missing > 0) return { price: true, text: `${item.price} מטבעות, חסרים ${missing}`, kind: 'off' };
   return asking === item.id
     ? { text: 'בטוח? כן!', kind: 'sure', act: () => purchase(item) }
-    : { text: 'רכישה', kind: 'can', act: () => ask(item) };
+    : { price: true, text: `לקנות ב-${item.price} מטבעות`, kind: 'can', act: () => ask(item) };
 }
 
 function drawItems() {
@@ -79,26 +66,24 @@ function drawItems() {
   $('items').replaceChildren(...view.char.items.map((item) => {
     const st = buttonState(item);
     const owned = wallet.owned.includes(item.id);
-    const btn = el('button', { type: 'button', className: `buy ${st.kind}`, textContent: st.text, disabled: st.kind === 'off' });
+    const btn = el('button', { type: 'button', className: `buy ${st.kind}`, disabled: st.kind === 'off' });
+    if (st.price) btn.append(coin(), el('b', { textContent: item.price }));
+    else btn.textContent = st.text;
     btn.dataset.id = item.id;
     btn.setAttribute('aria-label', `${item.label}: ${st.text}`);
     if (st.act) btn.addEventListener('click', st.act);
-    const price = owned ? el('p', { className: 'price owned', textContent: 'שלך ✓' }) : el('p', { className: 'price' }, coin(), el('b', { textContent: item.price }));
     return el('article', { className: `item${item.price === 180 ? ' flag' : ''}${owned ? ' mine' : ''}` },
       el('h2', { textContent: item.label }),
       el('div', { className: 'pic' }, el('img', { src: item.icon, alt: '', loading: 'lazy' })),
-      price, btn);
+      btn);
   }));
   if (focused) $('items').querySelector(`[data-id="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
 }
 
 function drawAll() {
-  const focused = document.activeElement?.dataset?.hero;
   paintCoins(balanceOf(wallet));
   paintChip(view.char.id);
   drawHero();
-  drawPicker();
-  if (focused) $('picker').querySelector(`[data-hero="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
   drawItems();
 }
 
@@ -111,18 +96,6 @@ function show(char, worn) {
 
 async function saveWorn() {
   state.worn[view.char.id] = [...view.worn];
-  await writeAvatar(state);
-}
-
-async function chooseCharacter(id) {
-  if (id === view.char.id) return;
-  clearAsk();
-  state.character = id;
-  const next = resolveAvatar(catalog, state);
-  show(next.char, next.worn);
-  playSynth('select');
-  say('');
-  drawAll();
   await writeAvatar(state);
 }
 

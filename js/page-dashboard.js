@@ -1,7 +1,7 @@
 // הישגים: זמן מסך ב-14 הימים האחרונים, איפה הזמן הולך, וטבלה של כל הילדים.
-import { $, currentPlayer, paintPlayer, el } from './portal.js?v=1';
+import { $, currentPlayer, paintPlayer, el } from './portal.js?v=2';
 import { listProfiles } from './profiles.js?v=2';
-import { loadStats, fmtTime, fmtAgo, fmtDays, lastDays, gameName, WEEKDAYS } from './player-stats.js?v=1';
+import { loadStats, fmtTime, fmtAgo, fmtDays, lastDays, gameName, WEEKDAYS } from './player-stats.js?v=2';
 import { playSynth } from './synth.js?v=1';
 
 const CHART_DAYS = 14;

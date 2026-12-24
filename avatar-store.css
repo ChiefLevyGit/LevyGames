@@ -1,14 +1,11 @@
-/* חנות הדמויות. הכותרת, הצבעים ומסגרות האליפסה ב-shell.css. */
+/* החנות. הכותרת והצבעים ב-shell.css. */
 .store { padding-bottom: 32px; }
-.store-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 24px; }
+.store-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 18px; }
 .status { flex: 1; min-height: 1.4em; font-size: 20px; font-weight: 800; color: var(--gold); }
-
-.picker { display: flex; justify-content: center; gap: 26px; margin: 14px 0 26px; }
-.picker .pick { width: 96px; gap: 10px; font-size: 16px; white-space: nowrap; }
 
 /* הדמות נשארת במקום, האביזרים נגללים לידה */
 .store-grid { display: grid; gap: 28px; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); align-items: start; }
-.hero-card { grid-column: 2; grid-row: 1; position: sticky; top: 12px; height: calc(100dvh - 24px); max-height: 680px; min-height: 360px; display: flex; flex-direction: column; padding: 14px 14px 18px; border-radius: 32px; background: var(--panel); text-align: center; }
+.hero-card { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--bar) + 8px); height: calc(100dvh - var(--bar) - 24px); max-height: 680px; min-height: 360px; display: flex; flex-direction: column; padding: 14px 14px 18px; border-radius: 32px; background: var(--panel); text-align: center; }
 .shelf-side { grid-column: 1; grid-row: 1; min-width: 0; }
 .hero-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 22px; }
 .hero-stage::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(86%, 440px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--moon); }
@@ -25,48 +22,42 @@
 .name span { font-size: 17px; font-weight: 700; color: var(--muted); }
 
 /* אביזרים */
-.items { display: grid; gap: 22px 18px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.item { display: flex; flex-direction: column; padding: 8px 8px 14px; border-radius: 26px; background: #9CCBF0; color: var(--ink); box-shadow: 0 7px 0 #5285AE; text-align: center; }
-.item .pic { order: -1; display: grid; place-items: center; height: 124px; border-radius: 19px; background: #C7E3F8; }
-.item .pic img { max-width: 78%; height: 104px; object-fit: contain; }
-.item h2 { display: grid; place-items: center; min-height: 2.5em; margin-top: 8px; font-size: 18px; line-height: 1.15; }
+.items { display: grid; gap: 20px 14px; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.item { display: flex; flex-direction: column; padding: 6px 6px 8px; border-radius: 22px; background: #9CCBF0; color: var(--ink); box-shadow: 0 7px 0 #5285AE; text-align: center; }
+.item .pic { order: -1; display: grid; place-items: center; height: 100px; border-radius: 17px; background: #C7E3F8; }
+.item .pic img { max-width: 82%; height: 86px; object-fit: contain; }
+.item h2 { flex: 1; display: grid; place-items: center; padding: 6px 0; font-size: 16px; line-height: 1.1; }
 .item.flag { background: var(--lilac); box-shadow: 0 7px 0 var(--lilac-dark); }
 .item.flag .pic { background: var(--lilac-light); }
 .item.mine { background: var(--teal); box-shadow: 0 7px 0 var(--teal-dark); }
 .item.mine .pic { background: var(--teal-light); }
-.price { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.price b { font-weight: 900; }
-.price.owned { font-size: 17px; }
-.coin { width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--gold); box-shadow: inset 0 0 0 3px #D99A2B; }
-.buy { min-height: 48px; margin: 0 4px; border-radius: 24px; font-size: 18px; font-weight: 900; transition: transform .12s ease-out; }
+.coin { width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--gold); box-shadow: inset 0 0 0 3px #D99A2B; }
+/* המחיר הוא הכפתור. חסרים מטבעות = כפתור כבוי; כמה יש רואים תמיד בסרגל העליון */
+.buy { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 4px; border-radius: 17px; font-size: 17px; line-height: 1.1; font-weight: 900; font-variant-numeric: tabular-nums; transition: transform .12s ease-out; }
 .buy:not(:disabled):active { transform: translateY(3px); }
 .buy.can { background: var(--gold); box-shadow: 0 4px 0 var(--gold-dark); }
+.buy.can .coin { background: var(--gold-light); box-shadow: inset 0 0 0 3px var(--gold-dark); }
 .buy.sure { background: #B5D88F; box-shadow: 0 4px 0 #74984E; }
 .buy.own { background: var(--cream); box-shadow: 0 4px 0 var(--teal-dark); }
 .buy.on { background: var(--ink); color: var(--text); }
-.buy.off { background: rgb(20 32 63 / .12); font-size: 16px; font-weight: 700; cursor: default; }
-.earn { margin-top: 28px; font-size: 18px; color: var(--muted); }
+.buy.off { min-height: 32px; background: none; font-weight: 800; cursor: default; }
+.earn { grid-column: 1 / -1; font-size: 18px; color: var(--muted); }
 .earn a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 2px; color: var(--gold); font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 1000px) {
-  .hero-card { height: calc(100dvh - 110px); max-height: 620px; }
+  .hero-card { height: calc(100dvh - var(--bar) - 110px); max-height: 620px; }
 }
 /* טלפון: אותו סידור. הדמות מקבלת יותר מחצי, והאביזרים בטור אחד */
 @media (max-width: 760px) {
   .store.wrap { padding-inline: 10px; }
-  .picker { gap: 10px; margin: 10px 0 18px; }
-  .picker .pick { width: auto; flex: 1; max-width: 84px; }
-  .picker .pick > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .picker .oval { border-width: 4px; }
-  .store-grid { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); gap: 10px; }
-  .hero-card { padding: 8px 8px 12px; border-radius: 26px; height: calc(100dvh - 104px); max-height: 560px; }
+  .store-head { margin-bottom: 12px; }
+  .store-grid { grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); gap: 10px; }
+  .hero-card { padding: 8px 8px 12px; border-radius: 26px; height: calc(100dvh - var(--bar) - 104px); max-height: 560px; }
   .name { flex-direction: column; align-items: center; gap: 2px; margin-top: 8px; }
   .name strong { font-size: 21px; }
-  .items { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .item .pic { height: 96px; }
-  .item .pic img { height: 80px; }
-  .item h2 { min-height: 0; font-size: 17px; }
-  .buy.off { font-size: 15px; }
+  .items { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .item .pic { height: 77px; }
+  .item .pic img { height: 65px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-stage.cheer .hero-avatar, .hero-stage.cheer::after { animation: none; }

@@ -14,8 +14,9 @@
 // card (חובה): איך המשחק נראה בפורטל.
 //   name    שם קצר לכרטיס          topic   הסינון בדף המשחקים
 //   level   כוכבי קושי: 1 או 2       colors  [כרטיס, צל, רקע בהיר]
-//   hero    דמות מ-js/heroes.js לעיגול, ולכרטיס כשאין תמונה. או:
-//   face    [מרכז x, מרכז y, קוטר] - עיגול מתוך ה-poster (640x320)
+//   מה בעיגול הקטן של המשחק: hero = דמות מ-js/heroes.js, או face = [מרכז x, מרכז y, קוטר]
+//   מתוך ה-poster (640x320). בלי שניהם: האמוג'י.
+// בלי poster הכרטיס מציג את ה-emoji על ה-gradient.
 // later: true = לא בגרסה הזו. הכרטיס מוסתר, אבל הכתובת, ההתקדמות וזמן המשחק ממשיכים לעבוד.
 // להחזיר משחק לפורטל = למחוק את השורה.
 export const GAMES = [
@@ -33,7 +34,7 @@ export const GAMES = [
   },
   {
     id: 'tasks',
-    card: { name: 'משחק המשימות', topic: 'כיף', level: 1, colors: ['#F2A3BE', '#B0607E', '#F9CCDB'], hero: 'ballerina' },
+    card: { name: 'משחק המשימות', topic: 'כיף', level: 1, colors: ['#F2A3BE', '#B0607E', '#F9CCDB'] },
     emoji: '🃏',
     name: 'משחק המשימות',
     description: '54 משימות מצחיקות: להגריל אחת במסך, או לשלוף קלף מחפיסה אמיתית ולמצוא אותו כאן. קפיצות, פנטומימה וחיבוקים.',
@@ -45,7 +46,7 @@ export const GAMES = [
   },
   {
     id: 'spaceinvaders',
-    card: { name: 'פולשי החלל', topic: 'כיף', level: 2, colors: ['#97A7EE', '#5363AD', '#BDC8F7'], hero: 'navigator' },
+    card: { name: 'פולשי החלל', topic: 'כיף', level: 2, colors: ['#97A7EE', '#5363AD', '#BDC8F7'] },
     emoji: '👾',
     name: 'פולשי החלל',
     description: 'קרב חלל קלאסי: עצרי את פלישת החייזרים לפני שהם מגיעים לספינה שלך. מגנים, ניקוד ושיא אישי.',
@@ -76,7 +77,7 @@ export const GAMES = [
     card: { name: 'מבוך הטירה', topic: 'היגיון', level: 1, colors: ['#B5D88F', '#74984E', '#D6EBBF'], hero: 'guardian' },
     emoji: '🏰',
     name: 'מבוך הטירה',
-    description: 'הדמות שלך הולכת לאיבוד בטירה! בחרי לה צעדים, עקפי בארות וחיות ישנות, והגיעי לשער. בכל שער מחכים מטבעות לחנות הדמויות.',
+    description: 'הדמות שלך הולכת לאיבוד בטירה! בחרי לה צעדים, עקפי בארות וחיות ישנות, והגיעי לשער. בכל שער מחכים מטבעות לחנות.',
     playUrl: 'games/prophecy-maze/index.html',
     instructionsUrl: 'games/prophecy-maze/instructions.html',
     playLabel: 'לטירה!',
