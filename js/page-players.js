@@ -5,12 +5,12 @@
 //   ?next=games.html      לאן ממשיכים אחר כך
 //
 // הדמות נשמרת ב-avatar.v1 של השחקן, אותו מקום שהחנות והמשחקים קוראים.
-import { $, esc, el, heroOval, drawFigure, drawStand } from './portal.js?v=2';
+import { $, esc, el, heroOval, drawFigure, drawStand } from './portal.js?v=3';
 import { listProfiles, getActiveProfile, setActiveProfile, createProfile } from './profiles.js?v=2';
 import { AVATAR_NS, readAvatar, writeAvatar, resolveAvatar, hasAvatar } from './avatar-state.js?v=2';
 import { loadCatalog } from './avatar-view.js?v=2';
 import { readFor, migrateLegacyData } from './storage.js?v=2';
-import { heroesFor, lookOf } from './heroes.js?v=3';
+import { heroesFor, lookOf } from './heroes.js?v=4';
 import { WALLET_NS } from './avatar-wallet.js?v=5';
 import { playSynth } from './synth.js?v=1';
 

@@ -2,8 +2,8 @@
 // הדמויות עצמן והפריטים שלהן: assets/avatars/catalog.json (js/avatar-view.js).
 
 // הדמויות של הגרסה הזו, לפי סדר התצוגה (החלטת אלעד, 24/12/2026).
-// להוסיף דמות מאושרת = להוסיף אותה כאן. האלכימאי והפיראטית כבר מוכנים בקטלוג.
-export const HERO_IDS = ['witch', 'dancer', 'ballerina', 'navigator', 'guardian'];
+// להוסיף דמות מאושרת = להוסיף אותה כאן. האלכימאי כבר מוכן בקטלוג. הפיראטית נוספה בבקשת אלעד, 24/12.
+export const HERO_IDS = ['witch', 'dancer', 'ballerina', 'navigator', 'guardian', 'pirate'];
 
 // c/d/l = צבע, צל, רקע. face = [מרכז x, מרכז y, קוטר] בפיקסלים של thumb.webp (גובה 400).
 // body = מרכז הגוף ב-x, למסגרת האליפסה. התמונה לא נחתכת, רק מוצגת מתוך חלון.

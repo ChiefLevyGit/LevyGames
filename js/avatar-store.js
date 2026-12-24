@@ -6,7 +6,7 @@ import { mountAvatar, wearItem, takeOffItem } from './avatar-view.js?v=2';
 import { frameAvatar } from './avatar-frame.js?v=1';
 import { writeAvatar, resolveAvatar } from './avatar-state.js?v=2';
 import { collect, buyItem, balanceOf } from './avatar-wallet.js?v=5';
-import { currentPlayer, paintCoins, paintChip } from './portal.js?v=2';
+import { currentPlayer, paintCoins, paintChip } from './portal.js?v=3';
 import { playSynth } from './synth.js?v=1';
 
 const $ = (id) => document.getElementById(id);
