@@ -116,8 +116,19 @@ async function save(e) {
   }
 }
 
+// מכשיר חדש עם חשבון משפחתי מחובר: השחקנים כבר בענן. מחכים לסנכרון (עד 5 שניות) לפני
+// ששואלים "איך קוראים לך", אחרת ייווצר שחקן כפול. בלי חשבון זה חוזר מיד.
+async function playersFromCloud() {
+  const synced = await Promise.race([
+    import('./cloud-sync.js?v=1').then((m) => m.start()).catch(() => false),
+    new Promise((resolve) => { setTimeout(() => resolve(false), 5000); }),
+  ]);
+  return synced ? listProfiles() : [];
+}
+
 async function init() {
   [catalog, players] = await Promise.all([loadCatalog(), listProfiles()]);
+  if (!players.length) players = await playersFromCloud();
   drawHeroes();
   $('addPlayer').addEventListener('click', () => { playSynth('select'); show('new'); });
   $('back').addEventListener('click', () => { playSynth('select'); show('pick'); });
