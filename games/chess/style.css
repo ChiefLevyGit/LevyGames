@@ -422,6 +422,59 @@ html:has(.menu:not(.hidden)), html:has(.menu:not(.hidden)) body { background: #1
   100% { filter: drop-shadow(0 3px 2px rgba(0,0,0,0.35)); transform: scale(1); }
 }
 
+/* --- הלוח התלת־ממדי ---
+   .is-3d = מוכן, .is-loading = בדרך. בלי שתיהן רואים את הלוח השטוח. */
+.icon-btn { display: grid; place-items: center; color: var(--ink); }
+.piece-icon { display: block; width: 100%; height: 100%; object-fit: contain; }
+.stage3d, .stage-loading, .game-tools { display: none; }
+.is-loading .board-wrap, .is-loading .keyboard-hint { visibility: hidden; }
+.is-loading .stage-loading { display: block; position: fixed; inset: 48% 0 auto; margin: 0; text-align: center; color: #fff; font-size: 22px; font-weight: 800; }
+
+.is-3d { position: fixed; inset: 0; z-index: 1; max-width: none; padding: calc(8px + env(safe-area-inset-top, 0px)) 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.is-3d > .sky-bg, .is-3d > .hub-link, .is-3d > .topbar, .is-3d > .keyboard-hint { display: none; }
+.is-3d > .stage3d { display: block; position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.stage3d canvas { position: absolute; inset: 0; display: block; }
+.stage3d-sky { position: absolute; inset: 0; background-repeat: no-repeat; background-position: center top; }
+.stage3d-sky.bottom { background-position: center bottom; }
+/* הלוח השטוח: לא נראה ולא נלחץ, אבל מקבל מיקוד מקלדת ומוקרא */
+.is-3d .board-wrap { display: contents; }
+.is-3d .board-frame { position: absolute; top: 25%; left: 50%; width: 240px; transform: translateX(-50%); opacity: 0; pointer-events: none; }
+.is-3d .game-top, .is-3d .captured-tray, .is-3d .game-tools { position: relative; z-index: 1; }
+.is-3d .game-top { flex: none; margin: 0 0 6px; }
+.is-3d .icon-btn { width: 48px; height: 48px; background: rgba(255, 255, 255, .92); }
+.is-3d .turn-indicator { background: rgba(255, 255, 255, .92); }
+.is-3d .captured-tray { flex: none; width: auto; max-width: 100%; min-height: 36px; justify-content: center; background: rgba(255, 255, 255, .6); }
+.is-3d .captured-tray:empty { visibility: hidden; }
+.is-3d .mini-piece { width: 28px; height: 30px; margin-inline: -3px; opacity: 1; filter: none; }
+.is-3d #capturedBottom { margin-top: auto; }
+.is-3d .game-tools { flex: none; display: flex; gap: 12px; margin-top: 8px; }
+.is-3d #themeBtn[aria-expanded="true"] { background: var(--ink); color: #fff; }
+.theme-panel { position: absolute; z-index: 2; inset-inline: 0; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); width: min(94vw, 440px); margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; border-radius: 22px; background: rgba(255, 255, 255, .95); box-shadow: 0 8px 24px rgba(58, 43, 82, .3); }
+.theme-panel[hidden] { display: none; }
+.theme-panel button { padding: 4px 4px 7px; border: 0; border-radius: 16px; background: transparent; color: var(--ink); font: 500 14px/1.25 'Rubik', sans-serif; cursor: pointer; }
+.theme-panel img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 5px; }
+.theme-panel button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.is-3d button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* מסך רחב: הכפתורים והכלים שנתפסו בצדדים, וכל הגובה ללוח */
+@media (min-aspect-ratio: 5/4) {
+  .is-3d .game-top { position: absolute; inset: calc(12px + env(safe-area-inset-top, 0px)) 16px auto; width: auto; max-width: none; margin: 0; align-items: flex-start; pointer-events: none; }
+  .is-3d .game-top > * { pointer-events: auto; }
+  .is-3d .turn-indicator { position: absolute; inset-inline-start: 0; top: 60px; max-width: min(17vw, 210px); padding: 8px 14px; font-size: clamp(.75rem, 1.15vw, 1.05rem); }
+  .is-3d .game-tools { position: absolute; inset-inline-end: 16px; top: calc(72px + env(safe-area-inset-top, 0px)); gap: 8px; margin: 0; }
+  .is-3d .top-actions { gap: 8px; }
+  .is-3d .captured-tray { position: absolute; bottom: 14px; width: min(13vw, 150px); padding: 8px; border-radius: 18px; }
+  .is-3d #capturedBottom { inset-inline-start: 16px; margin: 0; }
+  .is-3d #capturedTop { inset-inline-end: 16px; }
+  .theme-panel { inset-inline: auto 16px; bottom: auto; top: 132px; width: min(44vw, 400px); }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  .is-3d .mini-piece { width: 20px; height: 22px; }
+  .is-3d .turn-indicator { gap: 6px; max-width: none; padding: 8px 10px; white-space: nowrap; }
+  .theme-panel { top: 8px; inset-inline-end: 130px; width: 330px; }
+  .theme-panel img { aspect-ratio: 2 / 1; }
+}
+
 /* --- מודלים --- */
 .modal {
   position: fixed;

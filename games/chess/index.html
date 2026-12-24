@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div id="app">
@@ -69,6 +69,9 @@
     </section>
 
     <section id="gameScreen" class="screen hidden">
+      <!-- הלוח התלת־ממדי (board3d/). הלוח השטוח נשאר מתחתיו: גיבוי, מקלדת וקוראי מסך -->
+      <div id="stage3d" class="stage3d" aria-hidden="true"></div>
+      <p id="stageLoading" class="stage-loading" aria-hidden="true">מסדרים את הלוח…</p>
   <div class="sky-bg" aria-hidden="true">
     <div class="cloud c1"></div>
     <div class="cloud c2"></div>
@@ -81,11 +84,11 @@
     <h1 class="logo">♛ ממלכת הקסמים <span class="logo-sub" id="logoSub">שחמט</span> ♞</h1>
   </header>
       <div class="game-top">
-        <button id="backBtn" class="icon-btn" title="חזרה לתפריט" aria-label="חזרה לתפריט">🏠</button>
+        <button id="backBtn" class="icon-btn" title="חזרה לתפריט" aria-label="חזרה לתפריט"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8.500a1 1 0 0 1-1 1h-4.500v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></button>
         <div id="turnIndicator" class="turn-indicator"></div>
         <div class="top-actions">
-          <button id="undoBtn" class="icon-btn" title="ביטול המהלך האחרון" aria-label="ביטול המהלך האחרון">↩️</button>
-          <button id="resetBtn" class="icon-btn" title="התחלה מחדש" aria-label="התחלה מחדש">🔄</button>
+          <button id="undoBtn" class="icon-btn" title="ביטול המהלך האחרון" aria-label="ביטול המהלך האחרון"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-4"/></svg></button>
+          <button id="resetBtn" class="icon-btn" title="התחלה מחדש" aria-label="התחלה מחדש"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.400-5.700M20 3v5h-5"/></svg></button>
         </div>
       </div>
       <div class="board-wrap">
@@ -96,6 +99,11 @@
         </div>
         <div id="capturedBottom" class="captured-tray" aria-hidden="true"></div>
       </div>
+      <div class="game-tools">
+        <button id="viewBtn" class="icon-btn" type="button" title="מבט אחר על הלוח" aria-label="מבט אחר על הלוח"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <button id="themeBtn" class="icon-btn" type="button" title="בחירת רקע" aria-label="בחירת רקע" aria-expanded="false" aria-controls="themePanel"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M3.500 17l5-5.500 4 4 2.500-2.500 5.500 5"/><circle cx="15.500" cy="9" r="1.400"/></svg></button>
+      </div>
+      <div id="themePanel" class="theme-panel" role="group" aria-label="בחירת רקע" hidden></div>
       <p class="keyboard-hint">אפשר לשחק גם עם המקלדת: חצים להזזת הסמן, Enter לבחירה, Esc לביטול בחירה.</p>
     </section>
   </main>
@@ -118,6 +126,6 @@
   </div>
 </div>
 
-<script type="module" src="js/main.js?v=7"></script>
+<script type="module" src="js/main.js?v=8"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ import {
 } from './chessEngine.js?v=3';
 import { pieceSVG, PIECE_NAMES_HE } from './pieceArt.js?v=3';
 import { unlockAudio, playSelect, playMove, playCapture, playIllegal, playCheck, playWin } from './sounds.js?v=3';
-import { saveGame, loadGame, clearGame } from './storage.js?v=5';
+import { saveGame, loadGame, clearGame, saveLook, loadLook } from './storage.js?v=6';
 import { chooseAIMove } from './chessAI.js?v=3';
 import { getActiveProfile } from '../../../js/profiles.js?v=2';
 
@@ -31,11 +31,17 @@ const endTitleEl = document.getElementById('endTitle');
 const endSubtitleEl = document.getElementById('endSubtitle');
 const playAgainBtn = document.getElementById('playAgainBtn');
 const menuFromEndBtn = document.getElementById('menuFromEndBtn');
+const stageEl = document.getElementById('stage3d');
+const viewBtn = document.getElementById('viewBtn');
+const themeBtn = document.getElementById('themeBtn');
+const themePanelEl = document.getElementById('themePanel');
 
 const FILES = 'abcdefgh';
 const MAX_UNDO = 50;
 const AI_COLOR = 'b';
-const AI_THINK_MS = 550;
+const BOARD3D_VERSION = 1; // להעלות אחרי כל build של src-games/chess-board3d
+const BOARD3D_WAIT_MS = 10000;
+const BOARD3D_TRIES = 3;
 
 let mode = null;
 let gameState = null;
@@ -71,6 +77,132 @@ function announce(text) {
   if (liveRegionEl) liveRegionEl.textContent = text;
 }
 
+/* ---------- הלוח התלת־ממדי ---------- */
+
+// הלוח השטוח ממשיך להתעדכן תמיד. התלת־ממד מצויר מעליו כשהוא מוכן, וכשהוא
+// לא זמין (מכשיר בלי WebGL, קובץ שלא ירד) פשוט רואים את השטוח.
+let board3d = null;
+let kit = null; // המודול שנטען: THEMES, VIEWS
+let look = {};
+let tries = 0;
+let waiting = 0;
+
+// השהיה אחרי מהלך: בתלת־ממד הכלי עף באוויר, ומחכים שינחת
+const beat = (flatMs, deepMs) => (board3d ? deepMs : flatMs);
+
+async function loadBoard3D() {
+  tries += 1;
+  try {
+    const base = new URL('../board3d/', import.meta.url).href;
+    kit = await import(`../board3d/board3d.js?v=${BOARD3D_VERSION}`);
+    look = await loadLook();
+    board3d = await kit.createBoard({
+      host: stageEl,
+      base,
+      version: BOARD3D_VERSION,
+      insets: stageInsets,
+      calm: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      onSquare: (r, c) => {
+        closeThemes();
+        focusedSquare = { r, c };
+        updateRovingTabindex();
+        onSquareClick(r, c);
+      },
+      onLost: () => {
+        // הדפדפן לקח את הזיכרון הגרפי (קורה בטלפון ברקע): השטוח עכשיו, ומנסים להקים שוב
+        board3d?.dispose();
+        board3d = null;
+        showBoard();
+        updateCapturedTray();
+        if (tries < BOARD3D_TRIES) loadBoard3D();
+      },
+    });
+    look.theme = board3d.setTheme(look.theme);
+    look.view = board3d.setView(look.view);
+    if (gameState) sync3D();
+  } catch (err) {
+    console.warn('הלוח התלת־ממדי לא נטען, משחקים על הלוח השטוח', err);
+    tries = BOARD3D_TRIES;
+  }
+  showBoard();
+}
+
+// שלושה מצבים: תלת־ממד, טוען, או שטוח
+function showBoard() {
+  clearTimeout(waiting);
+  const loading = !board3d && tries < BOARD3D_TRIES;
+  gameScreenEl.classList.toggle('is-3d', Boolean(board3d));
+  gameScreenEl.classList.toggle('is-loading', loading);
+  if (loading) waiting = setTimeout(() => gameScreenEl.classList.remove('is-loading'), BOARD3D_WAIT_MS);
+  board3d?.refresh();
+}
+
+function sync3D() {
+  board3d.setPosition(gameState.board);
+  renderHighlights();
+  updateCheckHighlight();
+  updateCapturedTray();
+}
+
+// כמה מקום הכפתורים תופסים סביב הלוח (המבנה עצמו ב-style.css)
+function stageInsets() {
+  const h = gameScreenEl.clientHeight;
+  const w = gameScreenEl.clientWidth;
+  if (matchMedia('(min-aspect-ratio: 5/4)').matches) return { top: 8, bottom: 8, side: Math.min(170, w * 0.17) };
+  return { top: capturedTopEl.offsetTop + capturedTopEl.offsetHeight + 4, bottom: h - capturedBottomEl.offsetTop + 4, side: 4 };
+}
+
+function closeThemes() {
+  themePanelEl.hidden = true;
+  themeBtn.setAttribute('aria-expanded', 'false');
+}
+
+function openThemes() {
+  if (!themePanelEl.childElementCount) {
+    kit.THEMES.forEach(({ id, name }) => {
+      const btn = document.createElement('button');
+      const img = document.createElement('img');
+      btn.type = 'button';
+      btn.dataset.theme = id;
+      img.src = board3d.image(id);
+      img.alt = '';
+      btn.append(img, name);
+      themePanelEl.appendChild(btn);
+    });
+  }
+  markTheme();
+  themePanelEl.hidden = false;
+  themeBtn.setAttribute('aria-expanded', 'true');
+}
+
+function markTheme() {
+  themePanelEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === look.theme)));
+}
+
+themeBtn.addEventListener('click', () => (themePanelEl.hidden ? openThemes() : closeThemes()));
+themePanelEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn || !board3d) return;
+  look.theme = board3d.setTheme(btn.dataset.theme);
+  markTheme();
+  saveLook(look);
+  unlockAudio();
+  playSelect();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || themePanelEl.hidden) return;
+  closeThemes();
+  themeBtn.focus();
+});
+viewBtn.addEventListener('click', () => {
+  if (!board3d) return;
+  const i = kit.VIEWS.findIndex((v) => v.id === look.view);
+  const next = kit.VIEWS[(i + 1) % kit.VIEWS.length];
+  look.view = board3d.setView(next.id);
+  saveLook(look);
+  announce(`מבט ${next.name}`);
+});
+
 /* ---------- בניית הלוח ---------- */
 
 function initBoardDOM() {
@@ -92,7 +224,9 @@ function initBoardDOM() {
       div.addEventListener('focus', () => {
         focusedSquare = { r, c };
         updateRovingTabindex();
+        if (div.matches(':focus-visible')) board3d?.focus({ r, c });
       });
+      div.addEventListener('blur', () => board3d?.focus(null));
       boardEl.appendChild(div);
       squareEls[r][c] = div;
     }
@@ -146,6 +280,7 @@ function transformFor(r, c) {
 }
 
 function rebuildPiecesFromState(state) {
+  board3d?.setPosition(state.board);
   piecesLayerEl.innerHTML = '';
   pieceEls = [];
   for (let r = 0; r < 8; r++) {
@@ -154,6 +289,11 @@ function rebuildPiecesFromState(state) {
       if (p) createPieceEl(r, c, p.type, p.color);
     }
   }
+}
+
+// בתלת־ממד: תמונה קטנה שצולמה מאותו מודל
+function pieceIcon(type, color) {
+  return board3d ? `<img class="piece-icon" src="${board3d.icons[color + type]}" alt="">` : pieceSVG(type, color);
 }
 
 function createPieceEl(r, c, type, color) {
@@ -168,6 +308,7 @@ function createPieceEl(r, c, type, color) {
 }
 
 function movePieceEl(fromR, fromC, toR, toC) {
+  board3d?.move({ r: fromR, c: fromC }, { r: toR, c: toC });
   const pe = pieceEls.find((p) => p.r === fromR && p.c === fromC);
   if (!pe) return;
   pe.r = toR;
@@ -176,6 +317,7 @@ function movePieceEl(fromR, fromC, toR, toC) {
 }
 
 function removePieceEl(r, c) {
+  board3d?.remove(r, c);
   const idx = pieceEls.findIndex((p) => p.r === r && p.c === c);
   if (idx === -1) return;
   const pe = pieceEls[idx];
@@ -185,6 +327,7 @@ function removePieceEl(r, c) {
 }
 
 function swapPieceType(r, c, type, color) {
+  board3d?.promote(r, c, type);
   const pe = pieceEls.find((p) => p.r === r && p.c === c);
   if (!pe) return;
   pe.type = type;
@@ -234,6 +377,7 @@ function renderHighlights() {
   legalTargets.forEach((t) => {
     squareEls[t.r][t.c].classList.add(t.capture ? 'capture-hint' : 'move-hint');
   });
+  board3d?.highlight(selected, legalTargets);
   refreshSquareLabels();
 }
 
@@ -241,14 +385,14 @@ function updateCheckHighlight() {
   for (let r = 0; r < 8; r++) {
     for (let c = 0; c < 8; c++) squareEls[r][c].classList.remove('in-check');
   }
-  if ((mode === 'rules' || mode === 'ai') && !gameOver && isInCheck(gameState, gameState.turn)) {
-    const kp = gameState.kings[gameState.turn];
-    squareEls[kp.r][kp.c].classList.add('in-check');
-  }
+  const inCheck = (mode === 'rules' || mode === 'ai') && !gameOver && isInCheck(gameState, gameState.turn);
+  const kp = inCheck ? gameState.kings[gameState.turn] : null;
+  if (kp) squareEls[kp.r][kp.c].classList.add('in-check');
+  board3d?.check(kp);
 }
 
 function miniIcon(piece) {
-  return `<span class="mini-piece">${pieceSVG(piece.type, piece.color)}</span>`;
+  return `<span class="mini-piece">${pieceIcon(piece.type, piece.color)}</span>`;
 }
 
 function updateCapturedTray() {
@@ -368,6 +512,8 @@ async function resumeGame() {
 
   startScreenEl.classList.add('hidden');
   gameScreenEl.classList.remove('hidden');
+  closeThemes();
+  showBoard();
   endModalEl.classList.add('hidden');
   unlockAudio();
   announce(`המשחק הקודם נטען. תור ${kingdomNamePlain(gameState.turn)}`);
@@ -448,6 +594,16 @@ const DRAW_REASONS = {
   },
 };
 
+function playLanding(captured) {
+  setTimeout(captured ? playCapture : playMove, beat(0, 330));
+}
+
+// חלון הסיום מחכה שהמהלך האחרון ייראה. אם בינתיים ביטלו או יצאו, הוא לא נפתח
+function endSoon(show) {
+  const final = gameState;
+  setTimeout(() => { if (gameState === final && mode) show(); }, beat(260, 1100));
+}
+
 function performRulesMove(from, to, promotionType) {
   const moverColor = gameState.turn;
   pushUndoSnapshot();
@@ -481,15 +637,14 @@ function performRulesMove(from, to, promotionType) {
   updateTurnIndicator();
   updateUndoBtn();
 
-  if (capturedPiece) playCapture();
-  else playMove();
+  playLanding(capturedPiece);
 
   if (status === 'checkmate') {
-    setTimeout(() => { playWin(); showEndModal('checkmate'); }, 260);
+    endSoon(() => { playWin(); showEndModal('checkmate'); });
   } else if (DRAW_REASONS[status]) {
-    setTimeout(() => showEndModal(status), 260);
+    endSoon(() => showEndModal(status));
   } else if (status === 'check') {
-    setTimeout(() => playCheck(), 200);
+    setTimeout(() => playCheck(), beat(200, 560));
     announce(`שח! תור ${kingdomNamePlain(gameState.turn)}`);
   } else {
     announce(`תור ${kingdomNamePlain(gameState.turn)}`);
@@ -510,7 +665,7 @@ function triggerAIMove() {
     const aiMove = chooseAIMove(gameState, AI_COLOR);
     if (!aiMove) return;
     performRulesMove(aiMove.from, aiMove.to, aiMove.promotionType);
-  }, AI_THINK_MS);
+  }, beat(550, 1000));
 }
 
 function performFreeMove(from, to) {
@@ -537,11 +692,10 @@ function performFreeMove(from, to) {
   updateTurnIndicator();
   updateUndoBtn();
 
-  if (capturedPiece) playCapture();
-  else playMove();
+  playLanding(capturedPiece);
 
   if (status === 'kingCaptured') {
-    setTimeout(() => { playWin(); showEndModal('kingCaptured', moverColor); }, 260);
+    endSoon(() => { playWin(); showEndModal('kingCaptured', moverColor); });
   } else {
     announce(`תור ${kingdomNamePlain(gameState.turn)}`);
   }
@@ -557,7 +711,7 @@ function openPromotionModal(color, callback) {
     const btn = document.createElement('button');
     btn.className = 'promo-btn';
     btn.setAttribute('aria-label', PIECE_NAMES_HE[type]);
-    btn.innerHTML = pieceSVG(type, color);
+    btn.innerHTML = pieceIcon(type, color);
     btn.addEventListener('click', () => {
       promotionModalEl.classList.add('hidden');
       callback(type);
@@ -645,6 +799,8 @@ function startGame(chosenMode) {
 
   startScreenEl.classList.add('hidden');
   gameScreenEl.classList.remove('hidden');
+  closeThemes();
+  showBoard();
   endModalEl.classList.add('hidden');
   promotionModalEl.classList.add('hidden');
   unlockAudio();
@@ -682,3 +838,4 @@ async function greetPlayer() {
 initBoardDOM();
 refreshResumeCard();
 greetPlayer();
+loadBoard3D(); // כבר בדף הכניסה, כדי שהלוח יהיה מוכן כשבוחרים משחק

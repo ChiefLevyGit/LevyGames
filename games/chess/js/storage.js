@@ -31,6 +31,14 @@ export async function saveGame(data) {
   await reportProgress(GAME_ID, { kind: 'session', hasSave: true });
 }
 
+// הרקע והמבט שנבחרו. שייך לשחקן ולא למכשיר: כל אחת והלוח שלה
+const LOOK_NS = 'chess.look.v1';
+export const saveLook = (look) => write(LOOK_NS, look);
+export async function loadLook() {
+  const look = await read(LOOK_NS, null);
+  return look && typeof look === 'object' ? look : {};
+}
+
 export async function loadGame() {
   const data = await read(NS, null);
   if (!data) return null;

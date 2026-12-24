@@ -21,6 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | התקנה למשחקי build | `cd src-games && npm install` (רק כאן) |
 | build לכולם | `cd src-games && npm run build:all` |
 | dev / build למשחק אחד | `cd src-games/<id> && npm run dev` / `npm run build` |
+| לוח השחמט התלת־ממדי | `cd src-games/chess-board3d && npm run build` (נכתב ישר ל-`games/chess/board3d/`), ואז `npm run smoke` (Chrome אמיתי, ~70 בדיקות) |
 | פריסת cipher-rogue | `cd src-games/cipher-rogue && npm run build && npm run deploy` |
 | lint | `npm run lint` (oxlint; קיים ב-`alfa-town`, `code-a-bot`) |
 | ולידציית שלבים | `cd src-games/<id> && npm run validate` (בכל שלושת משחקי ה-build) |
@@ -310,6 +311,17 @@ rm -rf ../../games/<id>/assets     # שם הבנדל כולל hash - למחוק 
 cp -r dist/. ../../games/<id>/
 ```
 בלי המחיקה נשארים בנדלים מתים ב-`games/<id>/assets/` לנצח.
+
+### שחמט: משחק סטטי עם לוח תלת־ממדי שנבנה
+
+`games/chess/js/` נשאר סטטי ומחזיק את החוקים, התורות והשמירה. רק הציור נבנה:
+`src-games/chess-board3d/` (three.js) → `games/chess/board3d/`, ונטען ב-`import()` דינמי.
+- **הלוח השטוח תמיד מתעדכן מתחת.** הוא הגיבוי (בלי WebGL, קובץ שלא ירד, זיכרון גרפי שאבד)
+  והשכבה של המקלדת וקוראי המסך. לא למחוק אותו ואת `pieceArt.js`.
+- **אחרי build להעלות את `BOARD3D_VERSION`** ב-`main.js`. הוא ה-`?v=` של הספרייה, המודל והרקעים.
+- מציירים רק כשמשהו זז. תנועה חדשה עוברת דרך `animate()`, אחרת לא יהיו פריימים.
+- המודל נבנה ב-Blender: `scripts/set3d.py` → `public/set.glb`. שם חומר = תפקיד, והצבעים ב-`src/themes.js`.
+- הרקע והמבט נשמרים לפי שחקן (`chess.look.v1`).
 
 ### מלכודת: Vite "מאמץ" קבצים משותפים עם הפורטל
 
