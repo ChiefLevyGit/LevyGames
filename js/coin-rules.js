@@ -14,6 +14,7 @@ export const WELCOME_GIFT = 50;
 // כמה לכל שלב, ובונוס חד-פעמי כשמסיימים שלב מסוים
 const LEVEL_RULES = {
   'prophecy-maze': { isNew: true, perLevel: 3, bonus: { 4: 5, 8: 7, 12: 10, 15: 10, 20: 10 } }, // 20 שלבים = 102
+  'math-quiz': { isNew: true, perLevel: 3, bonus: {} }, // 100 שאלות = 300
 };
 
 // סך המטבעות ששווים done שלבים ראשונים. ההפרש בין שני ערכים = התשלום על מה שנוסף.

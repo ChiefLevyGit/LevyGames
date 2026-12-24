@@ -2,7 +2,7 @@
 // שולם, ומשלמים רק על מה שנוסף, ורק על משחק שיש לו כלל ב-coin-rules.js.
 
 import { read, write, readAllProgress } from './storage.js?v=2';
-import { coinsForLevels, payFrom, WELCOME_GIFT } from './coin-rules.js?v=3';
+import { coinsForLevels, payFrom, WELCOME_GIFT } from './coin-rules.js?v=4';
 
 export const WALLET_NS = 'wallet.v1';
 const MAX_LOG = 60;

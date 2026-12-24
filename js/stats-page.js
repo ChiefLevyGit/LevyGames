@@ -4,7 +4,7 @@
 //
 // שמות פרופילים הם קלט משתמשת -> textContent בלבד, אף פעם לא innerHTML.
 
-import { GAMES, RETIRED_GAMES } from './games-data.js?v=17';
+import { GAMES, RETIRED_GAMES } from './games-data.js?v=19';
 import { ensureProfile } from './profile-gate.js?v=2';
 import { listProfiles } from './profiles.js?v=2';
 import { readAllProgress, readFor, write, STATS_NS, dayKey } from './storage.js?v=2';

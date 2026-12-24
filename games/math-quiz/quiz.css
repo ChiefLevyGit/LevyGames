@@ -1,0 +1,184 @@
+/* מח טורבו: לוח מחיק. טוש כחול, ירוק לתשובה, פתקים דביקים. */
+:root {
+  --board: #fff; --panel: #fff; --edge: #b9c2cc; --ink: #1446c8; --soft: #56627a;
+  --star: #ff9f1c; --orange: #c96a00; --good: #0f8a46; --pink: #d6246e;
+  --hand: 'Playpen Sans Hebrew', 'Comic Sans MS', cursive;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100dvh; padding: 6px; color: var(--ink); font-family: var(--hand);
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(115deg, #fff 40%, #f1f6fa 52%, #fff 64%) fixed, var(--board);
+}
+/* מסגרת האלומיניום של הלוח */
+body::before { content: ''; position: fixed; inset: 0; z-index: 9; pointer-events: none; border: 7px solid var(--edge); border-radius: 16px; }
+button, a, input { font: inherit; color: inherit; touch-action: manipulation; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+[hidden] { display: none !important; }
+h1, h2 { margin: 0; font-weight: 800; }
+bdi { unicode-bidi: isolate; white-space: nowrap; }
+
+header { display: flex; align-items: center; gap: 6px; max-width: 1040px; margin: 0 auto; padding: max(8px, env(safe-area-inset-top)) 10px 4px; }
+.title { flex: 1; min-width: 0; }
+.title h1 { font-size: clamp(1.05rem, 4.6vw, 1.7rem); color: var(--ink); line-height: 1.3; white-space: nowrap; }
+.title p { margin: 0; color: var(--soft); font-size: .9rem; white-space: nowrap; }
+.sq { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border-radius: 14px 9px 13px 8px; border: 2px solid var(--edge); background: var(--panel); text-decoration: none; font-size: 1.1rem; }
+.purse { display: flex; align-items: center; gap: 5px; flex: none; height: 40px; padding: 0 10px; border-radius: 99px; border: 2px solid var(--edge); background: var(--panel); text-decoration: none; font-weight: 800; color: var(--orange); }
+.purse i, .fly { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--star); background: #ffe96b; }
+.fly { position: fixed; z-index: 10; pointer-events: none; animation: fly .9s cubic-bezier(.4, 0, .7, 1) backwards; opacity: 0; }
+@keyframes fly { 0% { opacity: 1; transform: none; } 100% { opacity: 1; transform: translate(var(--dx), var(--dy)); } }
+
+/* ---------- ציורים וכתב יד ---------- */
+.art, .sky, .written { overflow: visible; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.art { display: block; width: 100%; height: 100%; stroke: var(--ink); }
+.art .gold, .sky .gold { stroke: var(--orange); }
+.art .teal { stroke: var(--ink); }
+.art .pink, .sky .pink { stroke: var(--pink); }
+.art .dim { stroke: #9aa4b6; }
+.art .thin { stroke-width: 1.4; }
+.art .dash { stroke-dasharray: 5 6; }
+.art .fill { stroke: none; fill: var(--star); }
+.art .grid { stroke: #dbe3ee; stroke-width: 1; }
+.art .num path { stroke-width: 2.2; }
+.art .stick .face { stroke-width: 1.3; }
+.art text[font-size] { stroke: none; fill: var(--ink); font-family: var(--hand); font-weight: 700; }
+.art text[font-size].gold { fill: var(--orange); }
+.art text[font-size].pink { fill: var(--pink); }
+.written { display: block; max-width: 100%; height: auto; margin: 0 auto; stroke: var(--ink); stroke-width: 2; }
+.marker { position: fixed; left: 0; top: 0; z-index: 20; line-height: 0; opacity: 0; pointer-events: none; }
+.w { display: inline-block; }
+
+/* ---------- מפה ---------- */
+#chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; max-width: 1040px; margin: 0 auto; padding: 8px 12px 24px; }
+.chapter { padding: 10px 8px 6px; border-radius: 22px 14px 20px 16px; border: 2px solid var(--edge); background: #fff; text-align: center; }
+.chapter.here { border-color: var(--ink); box-shadow: 0 3px 8px #0002; }
+.chapter.locked { opacity: .45; }
+.chapter h2 { font-size: 1.05rem; color: var(--soft); }
+.chapter p { margin: 0 0 4px; font-size: .85rem; color: var(--pink); }
+.sky { display: block; width: 100%; direction: ltr; }
+.sky .link { stroke: var(--ink); stroke-width: .9; }
+.star path { stroke: #9aa4b6; stroke-width: .8; }
+.star .hit { fill: transparent; stroke: none; }
+.star.lit path { fill: var(--star); stroke: var(--orange); }
+.star.hollow path { stroke: var(--pink); stroke-width: 1.1; }
+.star.next, .star.retry { cursor: pointer; }
+.star.next path { stroke: var(--ink); fill: #ffe96b; stroke-width: 1.3; animation: pulse 1.3s ease-in-out infinite; }
+.star.retry path { animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.35); } }
+
+/* ---------- שאלה ---------- */
+#play, #done { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(620px, 100%); margin: 0 auto; padding: 4px 12px 110px; text-align: center; }
+.dots { display: flex; gap: 6px; direction: rtl; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #9aa4b6; }
+.dots .lit { background: var(--star); border-color: var(--orange); }
+.dots .hollow { border-color: var(--pink); }
+.dots .now { border-color: var(--ink); background: #ffe96b; }
+#prompt { font-weight: 700; font-size: clamp(1.15rem, 4.8vw, 1.6rem); line-height: 1.5; }
+#prompt.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.board { width: 100%; height: clamp(170px, 36dvh, 340px); }
+#answers { width: 100%; }
+#choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 4px; }
+/* פתקים דביקים */
+.tile { display: grid; place-items: center; min-height: 68px; padding: 8px; border: 0; border-radius: 4px; background: #ffe96b; box-shadow: 0 3px 6px #0003; rotate: -1.5deg; font-size: clamp(1rem, 4.2vw, 1.3rem); font-weight: 700; line-height: 1.4; }
+.tile:nth-child(2) { background: #a8ecff; rotate: 1.3deg; }
+.tile:nth-child(3) { background: #ffc4dd; rotate: 1deg; }
+.tile:nth-child(4) { background: #c9f59d; rotate: -1.2deg; }
+.tile.out { opacity: .3; box-shadow: none; }
+.tile { position: relative; }
+.tile.right { opacity: 1; }
+.tile > .ring { position: absolute; inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); overflow: visible; fill: none; stroke: var(--good); stroke-width: 4; stroke-linecap: round; pointer-events: none; }
+#typing { display: flex; justify-content: center; gap: 10px; }
+#field { width: 9ch; height: 58px; text-align: center; font-size: 1.8rem; font-weight: 800; border-radius: 16px 10px 15px 11px; border: 3px solid var(--ink); background: #fff; }
+#field.right { border-color: var(--good); color: var(--good); }
+#check, .main { min-height: 56px; padding: 8px 30px; border-radius: 30px 10px 26px 12px / 12px 26px 10px 30px; border: 0; background: var(--ink); color: #fff; font-size: 1.25rem; font-weight: 800; }
+.plain { padding: 8px 20px; border: 0; background: none; color: var(--soft); text-decoration: underline; }
+#note { min-height: 1.4em; margin: 0; color: var(--pink); font-weight: 700; font-size: 1.1rem; }
+.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+
+#explain { width: 100%; padding: 4px 0; }
+.explaining #typing { display: none; }
+.explaining #note { display: none; }
+#verdict { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 6px; font-size: 1.45rem; color: var(--good); }
+#verdict strong { color: var(--good); }
+.tick .written { width: 34px; height: 44px; stroke: var(--good); stroke-width: 2.6; }
+.pay { color: var(--orange); font-weight: 800; }
+#solution { display: grid; justify-items: center; gap: 4px; margin: 0 0 14px; }
+.line { max-width: 100%; margin: 0; font-size: 1.35rem; font-weight: 500; line-height: 1.55; }
+.line .written { stroke-width: 2.1; }
+.line:last-child { font-weight: 700; color: var(--good); }
+.line:last-child .written { stroke: var(--good); }
+
+#buddy { position: fixed; inset-inline-end: 4px; bottom: 4px; width: 92px; height: 92px; pointer-events: none; }
+#avatar { position: relative; width: 100%; height: 100%; }
+#buddy.jump { animation: jump .7s ease-out; }
+@keyframes jump { 35% { transform: translateY(-34px); } 70% { transform: translateY(0); } 85% { transform: translateY(-10px); } }
+.explaining #buddy { opacity: 0; }
+.explaining #buddy.jump { opacity: 1; animation: jump .7s ease-out, leave .4s 1.4s forwards; }
+@keyframes leave { to { opacity: 0; } }
+
+#done h2 { font-size: 2rem; color: var(--ink); }
+#done p { margin: 0; font-size: 1.15rem; }
+#done b { color: var(--orange); }
+#doneArt { height: auto; }
+#doneArt .sky { max-height: 38dvh; }
+#doneArt .dancers { height: 90px; }
+
+@media (min-width: 700px) { #buddy { width: 150px; height: 150px; inset-inline-end: 16px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .explaining #buddy.jump { opacity: 0; }
+}
+
+/* מקלדת פתוחה: הדמות לא מכסה את "בדיקה" */
+@media (pointer: coarse) { #play:has(#field:focus) #buddy { visibility: hidden; } }
+@media (max-height: 560px) { #buddy { display: none; } }
+
+/* ---------- סגנון לכל פרק. ברירת המחדל למעלה = לוח מחיק ---------- */
+/* ספרות לא נלקחות מגברת לוין: ה-7 שלה נקראת כמו 9 */
+@font-face { font-family: 'Gveret Levin'; src: url(../../assets/fonts/GveretLevinAlefAlefAlef-Regular.woff2) format('woff2'); font-display: swap; unicode-range: U+0020-0022, U+0027-0029, U+002C, U+002E, U+003B, U+003F, U+0590-05FF; }
+[data-style="white"] { --ink: #1446c8; --good: #0f8a46; --star: #ff9f1c; --orange: #c96a00; --pink: #d6246e; --edge: #b9c2cc; --soft: #56627a; --hand: 'Playpen Sans Hebrew', cursive; }
+[data-style="note"] { --ink: #1c2a4a; --good: #c2206a; --star: #ffd93d; --orange: #b35c00; --pink: #e0337f; --edge: #bcd6f5; --soft: #55617d; --hand: 'Gveret Levin', 'Playpen Sans Hebrew', cursive; }
+[data-style="chalk"] { --ink: #14306e; --good: #b4105c; --star: #ffcc00; --orange: #9a4d00; --pink: #b4105c; --edge: #fff; --soft: #3d4a70; --hand: 'Amatic SC', 'Playpen Sans Hebrew', cursive; }
+body[data-style], .chapter[data-style] { color: var(--ink); font-family: var(--hand); }
+
+/* מחברת חשבון */
+body[data-style="note"], .chapter[data-style="note"] {
+  background: linear-gradient(#bcd6f5 1.2px, transparent 1.2px) 0 0 / 24px 24px, linear-gradient(90deg, #bcd6f5 1.2px, transparent 1.2px) 0 0 / 24px 24px, #fff;
+}
+body[data-style="note"]::before { border: 0; border-radius: 0; border-right: 2px solid #f0879b; inset: 0 14px 0 0; }
+[data-style="note"] .tile { background: #fff; border-bottom: 4px solid #bcd6f5; border-radius: 30px 8px 26px 10px / 10px 26px 8px 30px; rotate: none; }
+
+/* גיר על מדרכה */
+body[data-style="chalk"], .chapter[data-style="chalk"] {
+  background: radial-gradient(#0000001c 1px, transparent 1.4px) 0 0 / 9px 9px, radial-gradient(#ffffffb0 1px, transparent 1.6px) 4px 5px / 13px 13px, #e2ddd3;
+}
+body[data-style="chalk"]::before { content: none; }
+/* Amatic קטן מטבעו */
+[data-style="chalk"] #prompt { font-size: clamp(1.6rem, 6.6vw, 2.1rem); line-height: 1.25; }
+[data-style="chalk"] .title h1 { font-size: clamp(1.5rem, 6.4vw, 2.2rem); line-height: 1.1; }
+[data-style="chalk"] .title p { font-size: 1.15rem; }
+[data-style="chalk"] #verdict { font-size: 2rem; }
+[data-style="chalk"] .line { font-size: 1.85rem; font-weight: 700; line-height: 1.35; }
+[data-style="chalk"] #note { font-size: 1.6rem; }
+[data-style="chalk"] :is(#check, .main) { font-size: 1.7rem; }
+[data-style="chalk"] #done p, [data-style="chalk"] .plain { font-size: 1.6rem; }
+[data-style="chalk"] #done h2 { font-size: 2.8rem; }
+[data-style="chalk"] .chapter h2, .chapter[data-style="chalk"] h2 { font-size: 1.6rem; }
+[data-style="chalk"] .art text[font-size] { font-size: 1.15em; }
+/* לא על .sky: הכוכב המהבהב היה מצייר את הגרעיניות מחדש בכל פריים */
+[data-style="chalk"] :is(.written, .art) { filter: url(#grain); }
+/* ספרות ותרגילים בפונט ברור: ב-Amatic הם צרים מדי */
+[data-style="chalk"] :is(bdi, #field, #coins, .pay) { font-family: 'Playpen Sans Hebrew', cursive; }
+[data-style="chalk"] bdi { font-size: .75em; }
+/* משבצות קלאס */
+[data-style="chalk"] #choices { gap: 0; padding: 0; border: 4px solid #fff; rotate: -1deg; }
+[data-style="chalk"] .tile { min-height: 80px; border: 2px solid #fff; border-radius: 0; background: #ff8fb8aa; box-shadow: none; rotate: none; font-size: 1.7rem; }
+[data-style="chalk"] .tile:nth-child(2) { background: #7fd0ffaa; }
+[data-style="chalk"] .tile:nth-child(3) { background: #ffe066aa; }
+[data-style="chalk"] .tile:nth-child(4) { background: #9be58faa; }
+/* נקודות לספירה: צהוב על נייר בהיר כמעט לא נראה */
+:is([data-style="note"], [data-style="chalk"]) .art .fill { fill: var(--orange); }
